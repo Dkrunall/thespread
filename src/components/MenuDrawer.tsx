@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Plus } from "lucide-react";
-import Cutout from "./Cutout";
+import ProductArt from "./ProductArt";
 import Drawer from "./Drawer";
 import { useCart } from "@/context/CartContext";
 import { collections, products } from "@/data/products";
@@ -49,8 +49,8 @@ export default function MenuDrawer({ open, onClose }: { open: boolean; onClose: 
                 .map((p) => (
                   <li key={p.id} className="sheet flex items-center gap-3 p-2 pr-3">
                     <Link href={`/spreads/${p.id}`} onClick={onClose} className="flex flex-1 items-center gap-3 min-w-0 group">
-                      <span className="grid place-items-center size-14 shrink-0 rounded-sm" style={{ background: p.color }}>
-                        <Cutout name={`jars/${p.id}`} className="h-12 w-auto" sizes="48px" />
+                      <span className="relative size-14 shrink-0 overflow-hidden rounded-sm">
+                        <ProductArt product={p} variant="thumb" sizes="56px" />
                       </span>
                       <span className="min-w-0">
                         <span className="block font-semibold leading-tight group-hover:text-pink-deep">{p.name}</span>

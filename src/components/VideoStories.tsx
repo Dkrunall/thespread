@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Cutout from "./Cutout";
+import ProductArt, { hasPhoto } from "./ProductArt";
 import { useCart } from "@/context/CartContext";
 import { getProduct } from "@/data/products";
 
@@ -28,9 +29,15 @@ export default function VideoStories() {
               <li key={s.productId} className={`relative flex flex-col bg-white p-4 pb-6 shadow-paper ${s.tilt} transition-transform duration-300 hover:rotate-0`}>
                 <Link href={`/spreads/${s.productId}`} className="block">
                   <div className="relative aspect-[4/5] overflow-hidden" style={{ background: s.bg }}>
+                    {hasPhoto(s.productId) ? (
+                      <ProductArt product={product} variant="thumb" sizes="(min-width: 1024px) 22vw, 90vw" />
+                    ) : (
+                      <>
                     <Cutout name={`art/${s.art[0]}`} className="absolute -bottom-[4%] -left-[6%] w-[70%] h-auto -rotate-6" sizes="240px" />
                     <Cutout name={`jars/${s.productId}`} alt={product.name} className="absolute right-[6%] top-[8%] h-[62%] w-auto rotate-6" sizes="220px" />
                     <Cutout name={`art/${s.art[1]}`} className="absolute bottom-[3%] right-[4%] max-h-[40%] max-w-[46%] w-auto h-auto rotate-12" sizes="160px" />
+                      </>
+                    )}
                   </div>
                   <h3 className="hand mt-4 text-4xl">{s.title}</h3>
                   <p className="mt-1 text-lg leading-snug">{s.text}</p>
@@ -42,10 +49,8 @@ export default function VideoStories() {
             );
           })}
           <li className="relative flex flex-col bg-white p-4 pb-6 shadow-paper rotate-3 lg:translate-y-6 transition-transform duration-300 hover:rotate-0">
-            <div className="relative aspect-[4/5] overflow-hidden gingham">
-              <Cutout name="jars/raspberry" className="absolute left-[4%] top-[16%] h-[52%] w-auto -rotate-6" sizes="200px" />
-              <Cutout name="jars/herb-garlic" className="absolute right-[4%] top-[12%] h-[52%] w-auto rotate-6" sizes="200px" />
-              <Cutout name="jars/bourbon" className="absolute bottom-[4%] left-[26%] h-[54%] w-auto" sizes="200px" />
+            <div className="relative aspect-[4/5] overflow-hidden">
+              <ProductArt product={getProduct("date-miso")!} variant="thumb" sizes="(min-width: 1024px) 22vw, 90vw" />
             </div>
             <h3 className="hand mt-4 text-4xl">Unboxing the collection</h3>
             <p className="mt-1 mb-5 text-lg leading-snug">A gift box made for hampers.</p>

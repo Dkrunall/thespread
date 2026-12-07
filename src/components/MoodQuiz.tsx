@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
-import Cutout from "./Cutout";
+import ProductArt from "./ProductArt";
 import { useCart } from "@/context/CartContext";
 import { getProduct, products } from "@/data/products";
 
@@ -101,8 +101,8 @@ export default function MoodQuiz() {
 
       {match && (
         <div className="mt-4 text-center">
-          <div className="grid place-items-center rounded-sm py-6" style={{ background: match.color }}>
-            <Cutout name={`jars/${match.id}`} className="h-56 w-auto -rotate-3" sizes="220px" />
+          <div className="relative mx-auto aspect-square w-64 max-w-full overflow-hidden rounded-sm">
+            <ProductArt product={match} variant="thumb" sizes="256px" />
           </div>
           <h2 className="display text-green mt-6 text-5xl md:text-6xl">{match.name}</h2>
           <p className="mt-3 text-xl">{match.description}</p>

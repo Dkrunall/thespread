@@ -347,7 +347,7 @@ async function paper() {
 /* ---------- jars ---------- */
 const JAR = {
   "herb-garlic": ["#F1E7B2", ["#5E9147", "#3F7A3E"], "HERB & GARLIC"],
-  "spicy-thai": ["#F2B68C", ["#D22B22", "#5E9147"], "SPICY THAI"],
+  "spicy-thai": ["#F2B68C", ["#D22B22", "#5E9147"], "ZESTY THAI"],
   "sundried-tomatoes": ["#E8A07A", ["#9E2418", "#7A1714"], "SUNDRIED TOMATO"],
   "curry-cumin": ["#E6C878", ["#6A4A1A", "#2F6B43"], "CURRY LEAF & CUMIN"],
   raspberry: ["#EFA3BA", ["#B0174E", "#D22C62"], "RASPBERRY"],

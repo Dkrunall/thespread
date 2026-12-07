@@ -4,6 +4,7 @@ import Link from "next/link";
 import Cutout from "@/components/Cutout";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import ProductArt from "@/components/ProductArt";
 import Quantity from "@/components/Quantity";
 import Receipt from "@/components/Receipt";
 import { useCart } from "@/context/CartContext";
@@ -44,10 +45,9 @@ export default function CartPage() {
                         href={`/spreads/${product.id}`}
                         aria-hidden
                         tabIndex={-1}
-                        className="grid w-24 md:w-32 shrink-0 place-items-center rounded-sm py-3"
-                        style={{ background: product.color }}
+                        className="relative w-24 md:w-32 h-28 md:h-36 shrink-0 overflow-hidden rounded-sm"
                       >
-                        <Cutout name={`jars/${product.id}`} className="h-24 md:h-28 w-auto" sizes="100px" />
+                        <ProductArt product={product} variant="thumb" sizes="128px" />
                       </Link>
                       <div className="flex min-w-0 flex-1 flex-col justify-between gap-3">
                         <div className="flex flex-wrap justify-between gap-x-4">

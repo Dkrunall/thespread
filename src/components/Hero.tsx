@@ -3,7 +3,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import Image from "next/image";
 import Cutout from "./Cutout";
+import { hasPhoto } from "./ProductArt";
 
 /**
  * Every object on the breakfast table. Positions are the object's centre, as a
@@ -235,7 +237,26 @@ export default function Hero() {
             "--r": `${it.r}deg`,
             "--z": i + 1,
           } as React.CSSProperties;
-          const picture = <Cutout name={it.name} sizes={`(min-width: 768px) ${it.d[2]}vw, ${it.m[2]}vw`} eager={i < 5} />;
+          const sizes = `(min-width: 768px) ${it.d[2]}vw, ${it.m[2]}vw`;
+          const id = it.name.replace("jars/", "");
+          const picture =
+            it.name.startsWith("jars/") && hasPhoto(id) ? (
+              <span className="relative block bg-white p-[5%] pb-[14%] shadow-paper">
+                <span aria-hidden className="absolute -top-[4%] left-1/2 z-10 h-[7%] w-[46%] -translate-x-1/2 -rotate-3 bg-aqua/80" />
+                <Image
+                  src={`/photos/${id}.webp`}
+                  alt=""
+                  width={1200}
+                  height={1600}
+                  sizes={sizes}
+                  draggable={false}
+                  loading={i < 5 ? "eager" : "lazy"}
+                  className="aspect-[4/5] w-full object-cover object-[50%_62%]"
+                />
+              </span>
+            ) : (
+              <Cutout name={it.name} sizes={sizes} eager={i < 5} />
+            );
           return it.href ? (
             <a
               key={it.name}

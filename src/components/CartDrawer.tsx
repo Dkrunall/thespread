@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Cutout from "./Cutout";
 import Drawer from "./Drawer";
+import ProductArt from "./ProductArt";
 import Quantity from "./Quantity";
 import { useCart } from "@/context/CartContext";
 
@@ -25,8 +26,8 @@ export default function CartDrawer() {
           <ul className="flex-1 overflow-y-auto p-5 grid gap-3 content-start">
             {cart.map(({ product, quantity }) => (
               <li key={product.id} className="sheet flex gap-4 p-3">
-                <span className="grid place-items-center w-20 shrink-0 rounded-sm" style={{ background: product.color }}>
-                  <Cutout name={`jars/${product.id}`} className="h-20 w-auto" sizes="70px" />
+                <span className="relative w-20 h-24 shrink-0 overflow-hidden rounded-sm">
+                  <ProductArt product={product} variant="thumb" sizes="80px" />
                 </span>
                 <div className="flex-1 min-w-0">
                   <div className="flex justify-between gap-3">

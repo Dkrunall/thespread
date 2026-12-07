@@ -22,7 +22,7 @@ export const products: Product[] = [
   },
   {
     id: "spicy-thai",
-    name: "Spicy Thai",
+    name: "Zesty Thai",
     price: 28,
     description: "Bold, zesty and slightly spicy.",
     category: "savory",
