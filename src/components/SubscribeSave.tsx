@@ -1,19 +1,25 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import Cutout from "./Cutout";
-import { FREE_DELIVERY_FROM, pct, SUBSCRIBE_EVERY, SUBSCRIBE_SAVE } from "@/data/offers";
+import { useCatalog } from "@/context/CatalogContext";
+import { FREE_DELIVERY_FROM, pct, SUBSCRIBE_SAVE } from "@/data/offers";
 
 const steps = [
   { title: "Pick your spreads", text: "Any jar on the menu. Mix sweet and savoury if you like.", art: "art/knife" },
   {
-    title: `Every ${SUBSCRIBE_EVERY.join(" or ")} weeks`,
+    title: "On your schedule",
     text: "Choose how often a fresh batch lands at your door.",
     art: "art/stamp",
   },
   { title: `Save ${pct(SUBSCRIBE_SAVE)}`, text: "Off every single delivery, for as long as you subscribe.", art: "art/flower" },
 ];
 
+/** Shown only once Shopify has subscription plans to sell. */
 export default function SubscribeSave() {
+  const { subscriptions } = useCatalog();
+  if (!subscriptions) return null;
   return (
     <section id="subscribe" className="overflow-x-clip scroll-mt-24">
       <div className="mx-auto grid max-w-[1400px] items-center gap-12 px-5 py-20 md:px-12 md:py-28 lg:grid-cols-[1fr_1.15fr] lg:gap-16">

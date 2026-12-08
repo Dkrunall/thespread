@@ -1,106 +1,146 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
-import { getProduct, products, type Product } from "@/data/products";
-import { subscriptionPrice, summarize, type Every } from "@/data/offers";
+import { createContext, useCallback, useContext, useEffect, useState, useTransition } from "react";
+import { addToCart as addAction, applyCode as applyAction, loadCart, pendingCode, removeCodes, updateLineQuantity } from "@/app/actions/cart";
+import { useCatalog } from "@/context/CatalogContext";
+import type { Cart, CartLine } from "@/lib/shopify";
+import type { Product } from "@/data/products";
 
-export { products };
 export type { Product };
 
-export interface CartItem {
-  product: Product;
-  quantity: number;
-  /** Set when the jar is on Subscribe & Save: repeat every N weeks. */
-  every?: Every;
-}
+/** A basket line from Shopify, with the site's product details for display. */
+export type CartItem = CartLine & { product: Product };
 
-/** A spread bought once and the same spread on a subscription are separate lines. */
-export const itemKey = (item: { product: { id: string }; every?: Every }) => (item.every ? `${item.product.id}:every${item.every}` : item.product.id);
-export const unitPrice = (item: CartItem) => (item.every ? subscriptionPrice(item.product.price) : item.product.price);
-
-interface CartContextType {
+type CartContextType = {
+  /** False until the Shopify token is set; buying is then switched off. */
+  enabled: boolean;
   cart: CartItem[];
-  addToCart: (product: Product, quantity?: number, every?: Every) => void;
-  removeFromCart: (key: string) => void;
-  updateQuantity: (key: string, quantity: number) => void;
-  clearCart: () => void;
+  /** Raw Shopify cart (totals, codes, checkout link). */
+  shopifyCart: Cart | null;
+  addToCart: (product: Product, quantity?: number, planId?: string) => Promise<boolean>;
+  removeFromCart: (lineId: string) => void;
+  updateQuantity: (lineId: string, quantity: number) => void;
+  /** Resolves true if Shopify accepts the code for this basket, null if it waits for the first jar. */
+  applyCode: (code: string) => Promise<boolean | null>;
+  removeCode: () => void;
+  /** A code saved for when the first jar goes in. */
+  waitingCode: string | null;
   isCartOpen: boolean;
   setIsCartOpen: (open: boolean) => void;
   cartCount: number;
-  /** Goods total after Subscribe & Save and any promo code, before delivery. */
-  cartTotal: number;
-  code: string | null;
-  setCode: (code: string | null) => void;
-}
+  pending: boolean;
+  error: string | null;
+};
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
-const CART_KEY = "thedailyspread_cart";
-const CODE_KEY = "thedailyspread_code";
-
 export function CartProvider({ children }: { children: React.ReactNode }) {
-  const [cart, setCart] = useState<CartItem[]>([]);
-  const [code, setCode] = useState<string | null>(null);
+  const { getProduct, ordering } = useCatalog();
+  const [shopifyCart, setShopifyCart] = useState<Cart | null>(null);
+  const [waitingCode, setWaitingCode] = useState<string | null>(null);
   const [isCartOpen, setIsCartOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [pending, startTransition] = useTransition();
 
-  // Load the saved basket. Product details are refreshed from the catalogue,
-  // so renamed or re-priced spreads show their current name and price, and
-  // flavours taken off sale drop out.
   useEffect(() => {
-    try {
-      const saved: CartItem[] = JSON.parse(localStorage.getItem(CART_KEY) ?? "[]");
-      setCart(
-        saved
-          .map((i) => ({ ...i, product: getProduct(i.product?.id)! }))
-          .filter((i) => i.product && i.quantity > 0)
-      );
-      setCode(localStorage.getItem(CODE_KEY));
-    } catch (e) {
-      console.error("Failed to read the saved basket", e);
-    }
-    setMounted(true);
+    if (!ordering) return;
+    loadCart()
+      .then(setShopifyCart)
+      .catch(() => setShopifyCart(null));
+    pendingCode()
+      .then(setWaitingCode)
+      .catch(() => {});
+  }, [ordering]);
+
+  const cart: CartItem[] = (shopifyCart?.lines ?? []).map((line) => ({
+    ...line,
+    product: getProduct(line.handle) ?? {
+      id: line.handle,
+      name: line.title,
+      price: line.unitPrice,
+      description: "",
+      category: "specialty",
+      color: "#BDD39E",
+      tags: [],
+      imageBg: "bg-lime",
+      image: line.image ?? undefined,
+    },
+  }));
+
+  const addToCart = useCallback(
+    async (product: Product, quantity = 1, planId?: string) => {
+      setError(null);
+      // Not connected for ordering yet: the drawer explains that ordering opens soon.
+      if (!ordering || !product.variantId) {
+        setIsCartOpen(true);
+        return false;
+      }
+      try {
+        setShopifyCart(await addAction(product.variantId, quantity, planId));
+        setWaitingCode(null);
+        setIsCartOpen(true);
+        return true;
+      } catch {
+        setError("Sorry, we couldn't add that to your basket. Please try again.");
+        setIsCartOpen(true);
+        return false;
+      }
+    },
+    [ordering],
+  );
+
+  const updateQuantity = useCallback((lineId: string, quantity: number) => {
+    setError(null);
+    startTransition(async () => {
+      try {
+        setShopifyCart(await updateLineQuantity(lineId, Math.max(0, quantity)));
+      } catch {
+        setError("Sorry, we couldn't update your basket. Please try again.");
+      }
+    });
   }, []);
 
-  useEffect(() => {
-    if (!mounted) return;
+  const removeFromCart = useCallback((lineId: string) => updateQuantity(lineId, 0), [updateQuantity]);
+
+  const applyCode = useCallback(async (code: string) => {
+    setError(null);
     try {
-      localStorage.setItem(CART_KEY, JSON.stringify(cart));
-      if (code) localStorage.setItem(CODE_KEY, code);
-      else localStorage.removeItem(CODE_KEY);
+      const { cart, applicable } = await applyAction(code);
+      if (cart) setShopifyCart(cart);
+      else if (applicable === null) setWaitingCode(code.trim().toUpperCase());
+      return applicable;
     } catch {
-      // Storage can be unavailable (private mode); the basket still works for this visit.
+      setError("Sorry, we couldn't apply that code. Please try again.");
+      return false;
     }
-  }, [cart, code, mounted]);
+  }, []);
 
-  const addToCart = (product: Product, quantity = 1, every?: Every) => {
-    const key = itemKey({ product, every });
-    setCart((prev) =>
-      prev.some((i) => itemKey(i) === key)
-        ? prev.map((i) => (itemKey(i) === key ? { ...i, quantity: i.quantity + quantity } : i))
-        : [...prev, { product, quantity, ...(every ? { every } : {}) }]
-    );
-    setIsCartOpen(true);
-  };
-
-  const removeFromCart = (key: string) => setCart((prev) => prev.filter((i) => itemKey(i) !== key));
-
-  const updateQuantity = (key: string, quantity: number) => {
-    if (quantity <= 0) return removeFromCart(key);
-    setCart((prev) => prev.map((i) => (itemKey(i) === key ? { ...i, quantity } : i)));
-  };
-
-  const clearCart = () => {
-    setCart([]);
-    setCode(null);
-  };
-
-  const cartCount = cart.reduce((n, i) => n + i.quantity, 0);
-  const cartTotal = summarize(cart, code).goods;
+  const removeCode = useCallback(() => {
+    startTransition(async () => {
+      setWaitingCode(null);
+      const cart = await removeCodes();
+      if (cart) setShopifyCart(cart);
+    });
+  }, []);
 
   return (
     <CartContext.Provider
-      value={{ cart, addToCart, removeFromCart, updateQuantity, clearCart, isCartOpen, setIsCartOpen, cartCount, cartTotal, code, setCode }}
+      value={{
+        enabled: ordering,
+        cart,
+        shopifyCart,
+        addToCart,
+        removeFromCart,
+        updateQuantity,
+        applyCode,
+        removeCode,
+        waitingCode,
+        isCartOpen,
+        setIsCartOpen,
+        cartCount: shopifyCart?.totalQuantity ?? 0,
+        pending,
+        error,
+      }}
     >
       {children}
     </CartContext.Provider>

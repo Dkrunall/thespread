@@ -1,0 +1,72 @@
+import "server-only";
+import { canReadCatalog, fetchBrandProducts, type ShopifyProduct } from "@/lib/shopify";
+import { catalogue, products as localProducts, type Product, type SellingPlan } from "@/data/products";
+
+/**
+ * Every page's product list.
+ *
+ * With Shopify connected, Shopify decides what is on sale and its name, price,
+ * description, availability and subscription plans. This site adds its own look
+ * (colour, collection, illustrations, pairings) by matching the Shopify handle to
+ * src/data/products.ts. A product added in Shopify that the site doesn't know yet
+ * still shows, with its Shopify photo and defaults.
+ *
+ * Without Shopify (no SHOPIFY_STORE_DOMAIN) the local list is used.
+ */
+
+const DEFAULT_LOOK = { color: "#BDD39E", imageBg: "bg-lime", category: "specialty" as const };
+
+/** First paragraph of Shopify's description, as plain text. */
+function firstParagraph(html: string) {
+  const first = html.match(/<p[^>]*>([\s\S]*?)<\/p>/i)?.[1] ?? html;
+  return first
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&#39;|&rsquo;/g, "’")
+    .replace(/&quot;/g, '"')
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function plansOf(p: ShopifyProduct): SellingPlan[] {
+  return p.sellingPlanGroups.nodes.flatMap((g) =>
+    g.sellingPlans.nodes.map((plan) => {
+      const pct = plan.priceAdjustments.find((a) => a.adjustmentValue.__typename === "SellingPlanPercentagePriceAdjustment")?.adjustmentValue
+        .adjustmentPercentage;
+      return { id: plan.id, name: plan.name, off: pct ? pct / 100 : 0 };
+    }),
+  );
+}
+
+function fromShopify(p: ShopifyProduct): Product {
+  const local = catalogue.find((l) => l.id === p.handle);
+  const variant = p.variants.nodes[0];
+  return {
+    ...(local ?? { ...DEFAULT_LOOK, tags: p.productType ? [p.productType] : [] }),
+    id: p.handle,
+    name: p.title,
+    price: Number(variant?.price.amount ?? p.priceRange.minVariantPrice.amount),
+    description: firstParagraph(p.descriptionHtml) || local?.description || "",
+    variantId: variant?.id,
+    available: p.availableForSale && Boolean(variant?.availableForSale),
+    image: p.featuredImage?.url,
+    plans: plansOf(p),
+  };
+}
+
+export async function getCatalog(): Promise<Product[]> {
+  if (!canReadCatalog) return localProducts;
+  try {
+    const shop = (await fetchBrandProducts()).map(fromShopify);
+    // Keep the site's own order (it numbers the jars); new products go last.
+    const order = (id: string) => {
+      const i = catalogue.findIndex((p) => p.id === id);
+      return i === -1 ? Number.MAX_SAFE_INTEGER : i;
+    };
+    return shop.sort((a, b) => order(a.id) - order(b.id));
+  } catch (e) {
+    // Never take the whole site down because Shopify had a hiccup.
+    console.error("Could not load products from Shopify; using the local list", e);
+    return localProducts;
+  }
+}

@@ -6,17 +6,17 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import CartLine from "@/components/CartLine";
 import Receipt from "@/components/Receipt";
-import { itemKey, useCart } from "@/context/CartContext";
+import { useCart } from "@/context/CartContext";
 
 const pairingIdeas: Record<string, string> = {
   "saffron-honey": "pancakes",
   "herb-garlic": "fresh pasta",
-  "smoked-chilli": "fried eggs",
-  raspberry: "pastries",
+  "spicy-thai": "fried eggs",
+  "chocolate-hazelnut": "pastries",
 };
 
 export default function CartPage() {
-  const { cart } = useCart();
+  const { cart, shopifyCart, enabled, error } = useCart();
   const ideas = cart.map((i) => pairingIdeas[i.product.id]).filter(Boolean);
 
   return (
@@ -26,10 +26,16 @@ export default function CartPage() {
         <div className="mx-auto max-w-6xl">
           <h1 className="display text-green text-6xl md:text-8xl">Your basket</h1>
 
-          {cart.length === 0 ? (
+          {error && (
+            <p role="alert" className="mt-6 rounded-sm bg-pink/25 px-4 py-3 font-mono">
+              {error}
+            </p>
+          )}
+
+          {cart.length === 0 || !shopifyCart ? (
             <div className="grid justify-items-center gap-6 py-20 text-center">
               <Cutout name="art/toast" className="w-56 h-auto -rotate-6" sizes="224px" />
-              <p className="hand text-5xl">Nothing on your toast yet.</p>
+              <p className="hand text-5xl">{enabled ? "Nothing on your toast yet." : "Ordering opens soon."}</p>
               <Link href="/#shop" className="btn">
                 See the menu
               </Link>
@@ -39,7 +45,7 @@ export default function CartPage() {
               <div>
                 <ul className="grid gap-4">
                   {cart.map((item) => (
-                    <CartLine key={itemKey(item)} item={item} size="lg" />
+                    <CartLine key={item.id} item={item} size="lg" />
                   ))}
                 </ul>
                 {ideas.length > 0 && (
@@ -48,9 +54,9 @@ export default function CartPage() {
               </div>
 
               <Receipt>
-                <Link href="/checkout" className="btn">
+                <a href={shopifyCart.checkoutUrl} className="btn">
                   Check out
-                </Link>
+                </a>
                 <Link href="/#shop" className="btn btn-line">
                   Keep shopping
                 </Link>

@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import ProductArt from "./ProductArt";
 import { useCart } from "@/context/CartContext";
-import { getProduct, products } from "@/data/products";
+import { useCatalog } from "@/context/CatalogContext";
+import type { Product } from "@/data/products";
 
 const questions: { text: string; options: { text: string; points: Record<string, number> }[] }[] = [
   {
@@ -36,16 +37,19 @@ const questions: { text: string; options: { text: string; points: Record<string,
   },
 ];
 
-function bestMatch(answers: Record<string, number>[]) {
+/** Highest-scoring spread that is actually on sale. */
+function bestMatch(answers: Record<string, number>[], products: Product[]) {
+  const onSale = (id: string) => products.find((p) => p.id === id && p.available !== false);
   const totals: Record<string, number> = {};
   for (const points of answers)
-    for (const [id, n] of Object.entries(points)) if (getProduct(id)) totals[id] = (totals[id] ?? 0) + n;
+    for (const [id, n] of Object.entries(points)) if (onSale(id)) totals[id] = (totals[id] ?? 0) + n;
   const [id] = Object.entries(totals).sort((a, b) => b[1] - a[1])[0] ?? [];
-  return getProduct(id ?? "") ?? products[0];
+  return onSale(id ?? "") ?? products[0];
 }
 
 export default function MoodQuiz() {
   const { addToCart } = useCart();
+  const { products } = useCatalog();
   const dialog = useRef<HTMLDialogElement>(null);
   const [answers, setAnswers] = useState<Record<string, number>[]>([]);
 
@@ -64,7 +68,7 @@ export default function MoodQuiz() {
 
   const close = () => dialog.current?.close();
   const question = questions[answers.length];
-  const match = question ? null : bestMatch(answers);
+  const match = question ? null : bestMatch(answers, products);
 
   return (
     <dialog

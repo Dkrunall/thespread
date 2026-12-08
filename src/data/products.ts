@@ -7,6 +7,23 @@ export interface Product {
   color: string;
   tags: string[];
   imageBg: string; // Tailwind class for the brand colour behind the product
+
+  /* Filled in from Shopify when the store is connected (see src/lib/catalog.ts). */
+  /** Shopify variant to put in the cart. */
+  variantId?: string;
+  /** False when Shopify says it can't be bought right now. */
+  available?: boolean;
+  /** Shopify product photo, used when the site has no artwork of its own. */
+  image?: string;
+  /** Subscription plans set up in Shopify (Subscriptions app). Empty when there are none. */
+  plans?: SellingPlan[];
+}
+
+export interface SellingPlan {
+  id: string;
+  name: string;
+  /** Discount as a fraction, e.g. 0.15 for 15% off. */
+  off: number;
 }
 
 /** Every flavour we have details for, on sale or not. */
@@ -154,25 +171,28 @@ export const catalogue: Product[] = [
 ];
 
 /**
- * Flavours that are not on sale yet. They are hidden from the shop, menu,
- * quiz and basket, and their pages don't exist. Delete an id to bring it back.
+ * Flavours that are not on sale yet, used only when Shopify isn't connected.
+ * With Shopify connected, the shop shows whatever is in the the-daily-spread
+ * collection instead.
  */
 export const comingLater = new Set(["raspberry", "peanut-butter", "vegan-butter", "vegan-garlic-butter", "smoked-chilli", "bourbon"]);
 
-/** The flavours on sale. */
+/** The flavours on sale when Shopify isn't connected. */
 export const products = catalogue.filter((p) => !comingLater.has(p.id));
 
 export type CollectionId = "herb" | "sweet" | "specialty" | "smoke";
 
-const allCollections: { id: CollectionId; label: string; tag: string }[] = [
+export const allCollections: { id: CollectionId; label: string; tag: string }[] = [
   { id: "herb", label: "Herb & Savory", tag: "Herb & Savory" },
   { id: "sweet", label: "Sweet & Indulgent", tag: "Sweet & Indulgent" },
   { id: "specialty", label: "Specialty", tag: "Specialty" },
   { id: "smoke", label: "Salt & Smoke", tag: "Salt & Smoke" },
 ];
 
-/** Collections with at least one flavour on sale. */
-export const collections = allCollections.filter((c) => products.some((p) => p.tags.includes(c.tag)));
+/** Collections with at least one of these flavours in them. */
+export const collectionsFor = (list: Product[]) => allCollections.filter((c) => list.some((p) => p.tags.includes(c.tag)));
+
+export const collections = collectionsFor(products);
 
 export const pairings: { id: string; label: string; pairsWith: string[] }[] = [
   {
@@ -203,7 +223,7 @@ export const pairings: { id: string; label: string; pairsWith: string[] }[] = [
 ];
 
 /** Cut-outs shown around each jar. Names match files in /public/art. */
-export const productArt: Record<string, string[]> = {
+export const productArt: Record<string, string[] | undefined> = {
   "herb-garlic": ["garlic", "basil"],
   "spicy-thai": ["chilli", "lime"],
   "sundried-tomatoes": ["tomato", "basil"],

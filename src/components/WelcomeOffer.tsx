@@ -11,12 +11,14 @@ const DELAY_MS = 10_000;
 
 /**
  * First-order offer: shown once per browser, a few seconds into the first visit.
+ * The code is a Shopify discount (WELCOME25); it is added to the Shopify basket,
+ * or kept until the first jar goes in.
  *
  * NOTE: the email address is not saved anywhere yet. Connect a mailing-list
  * service in `handleSubmit` before relying on this to collect sign-ups.
  */
 export default function WelcomeOffer() {
-  const { setCode } = useCart();
+  const { applyCode } = useCart();
   const dialog = useRef<HTMLDialogElement>(null);
   const [email, setEmail] = useState("");
   const [claimed, setClaimed] = useState(false);
@@ -46,7 +48,7 @@ export default function WelcomeOffer() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     // TODO: send `email` to the mailing list here.
-    setCode(WELCOME.code);
+    applyCode(WELCOME.code);
     setClaimed(true);
     try {
       localStorage.setItem(SEEN_KEY, "claimed");
@@ -108,7 +110,7 @@ export default function WelcomeOffer() {
             </h2>
             <p className="typed mx-auto mt-6 w-fit border-2 border-dashed border-green bg-white px-6 py-3 text-3xl tracking-widest">{WELCOME.code}</p>
             <p className="mx-auto mt-5 max-w-[32ch] text-xl leading-snug">
-              It’s already in your basket: {pct(WELCOME.off)} off one-off jars on your first order.
+              We’ve added it to your basket: {pct(WELCOME.off)} off your first order.
             </p>
             <a href="#shop" onClick={close} className="btn mt-7 w-full">
               Shop the spreads

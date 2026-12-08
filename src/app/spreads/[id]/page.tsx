@@ -6,16 +6,21 @@ import ProductArt, { hasPhoto } from "@/components/ProductArt";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import ProductCard from "@/components/ProductCard";
-import { collections, getProduct, pairings, products } from "@/data/products";
+import { aed } from "@/data/offers";
+import { collectionsFor, pairings } from "@/data/products";
+import { getCatalog } from "@/lib/catalog";
 
-export const dynamicParams = false;
+// Spreads added in Shopify later get a page without a rebuild.
+export const dynamicParams = true;
+export const revalidate = 60;
 
-export function generateStaticParams() {
-  return products.map((p) => ({ id: p.id }));
+export async function generateStaticParams() {
+  return (await getCatalog()).map((p) => ({ id: p.id }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
-  const product = getProduct((await params).id);
+  const { id } = await params;
+  const product = (await getCatalog()).find((p) => p.id === id);
   if (!product) return {};
   return {
     title: `${product.name} | The Daily Spread`,
@@ -24,10 +29,12 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 }
 
 export default async function SpreadPage({ params }: { params: Promise<{ id: string }> }) {
-  const product = getProduct((await params).id);
+  const { id } = await params;
+  const products = await getCatalog();
+  const product = products.find((p) => p.id === id);
   if (!product) notFound();
 
-  const collection = collections.find((c) => product.tags.includes(c.tag));
+  const collection = collectionsFor(products).find((c) => product.tags.includes(c.tag));
   const goesOn = pairings.filter((p) => p.pairsWith.includes(product.id)).map((p) => p.label);
   const related = products
     .filter((p) => p.id !== product.id)
@@ -55,7 +62,7 @@ export default async function SpreadPage({ params }: { params: Promise<{ id: str
             <h1 className="display text-green mt-3 text-6xl md:text-8xl">{product.name}</h1>
             <p className="mt-5 text-2xl leading-snug">{product.description}</p>
             <p className="typed mt-6 text-2xl">
-              AED {product.price} <span className="font-normal text-lg">/ 200g jar</span>
+              {aed(product.price)} <span className="font-normal text-lg">/ 200g jar</span>
             </p>
 
             <AddToBasket product={product} />
@@ -77,7 +84,7 @@ export default async function SpreadPage({ params }: { params: Promise<{ id: str
               </div>
               <div className="py-3">
                 <dt className="typed">Delivery</dt>
-                <dd>Chilled, across the UAE. Dubai express is free.</dd>
+                <dd>Chilled, across the UAE. Free on orders over AED 99.</dd>
               </div>
             </dl>
           </div>

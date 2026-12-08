@@ -3,15 +3,15 @@
 import Link from "next/link";
 import ProductArt from "./ProductArt";
 import Quantity from "./Quantity";
-import { itemKey, unitPrice, useCart, type CartItem } from "@/context/CartContext";
-import { aed, pct, SUBSCRIBE_SAVE } from "@/data/offers";
+import { useCart, type CartItem } from "@/context/CartContext";
+import { aed } from "@/data/offers";
 
 /** One line of the basket, used in the basket drawer and on the basket page. */
 export default function CartLine({ item, size = "sm", onNavigate }: { item: CartItem; size?: "sm" | "lg"; onNavigate?: () => void }) {
-  const { updateQuantity, removeFromCart } = useCart();
-  const { product, quantity, every } = item;
-  const key = itemKey(item);
+  const { updateQuantity, removeFromCart, pending } = useCart();
+  const { product, quantity, plan } = item;
   const lg = size === "lg";
+  const discounted = item.total < item.subtotal;
 
   return (
     <li className={`sheet flex ${lg ? "gap-5 p-4" : "gap-4 p-3"}`}>
@@ -34,25 +34,21 @@ export default function CartLine({ item, size = "sm", onNavigate }: { item: Cart
             >
               {product.name}
             </Link>
-            <p className={`font-mono text-ink/75 ${lg ? "" : "text-sm"}`}>
-              200g jar, {aed(unitPrice(item))}
-              {every && <s className="ml-1.5">{aed(product.price)}</s>}
-            </p>
-            {every && (
-              <p className={`font-mono text-green ${lg ? "" : "text-sm"}`}>
-                ↻ Every {every} weeks, save {pct(SUBSCRIBE_SAVE)}
-              </p>
-            )}
+            <p className={`font-mono text-ink/75 ${lg ? "" : "text-sm"}`}>200g jar, {aed(item.unitPrice)}</p>
+            {plan && <p className={`font-mono text-green ${lg ? "" : "text-sm"}`}>↻ {plan.name}</p>}
           </div>
-          <p className={`typed whitespace-nowrap ${lg ? "text-xl" : ""}`}>{aed(unitPrice(item) * quantity)}</p>
+          <p className={`typed whitespace-nowrap text-right ${lg ? "text-xl" : ""}`}>
+            {discounted && <s className="mr-1.5 font-normal text-ink/60">{aed(item.subtotal)}</s>}
+            {aed(item.total)}
+          </p>
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
-          <Quantity name={product.name} value={quantity} onChange={(n) => updateQuantity(key, n)} />
+        <div className={`flex flex-wrap items-center justify-between gap-x-6 gap-y-1 ${pending ? "opacity-60" : ""}`}>
+          <Quantity name={product.name} value={quantity} onChange={(n) => updateQuantity(item.id, n)} />
           <button
             type="button"
             className={`font-mono underline underline-offset-4 py-2 hover:text-pink-deep ${lg ? "" : "text-sm"}`}
-            aria-label={`Remove ${product.name}${every ? " subscription" : ""}`}
-            onClick={() => removeFromCart(key)}
+            aria-label={`Remove ${product.name}${plan ? " subscription" : ""}`}
+            onClick={() => removeFromCart(item.id)}
           >
             Remove
           </button>

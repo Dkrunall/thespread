@@ -1,8 +1,10 @@
+"use client";
+
+import { useCatalog } from "@/context/CatalogContext";
 import { FREE_DELIVERY_FROM, pct, SUBSCRIBE_SAVE } from "@/data/offers";
 
-const items = [
+const baseItems = [
   `Free delivery over AED ${FREE_DELIVERY_FROM}`,
-  `Subscribe & save ${pct(SUBSCRIBE_SAVE)}`,
   "Made in Dubai",
   "Small batches",
   "Zero preservatives",
@@ -11,6 +13,8 @@ const items = [
 
 /** Scrolling strip of promises between sections. */
 export default function Marquee() {
+  const { subscriptions } = useCatalog();
+  const items = subscriptions ? [baseItems[0], `Subscribe & save ${pct(SUBSCRIBE_SAVE)}`, ...baseItems.slice(1)] : baseItems;
   const row = (hidden: boolean) => (
     <ul aria-hidden={hidden || undefined} className="flex shrink-0 items-center">
       {items.map((t) => (

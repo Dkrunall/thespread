@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Menu, ShoppingBag } from "lucide-react";
 import { useCart } from "@/context/CartContext";
+import { useCatalog } from "@/context/CatalogContext";
 import { FREE_DELIVERY_FROM, pct, SUBSCRIBE_SAVE } from "@/data/offers";
 import CartDrawer from "./CartDrawer";
 import Logo from "./Logo";
@@ -14,6 +15,7 @@ const BAR = 36;
 
 export default function Header() {
   const { setIsCartOpen, cartCount } = useCart();
+  const { subscriptions } = useCatalog();
   const [scrolled, setScrolled] = useState(false);
   const [barLeft, setBarLeft] = useState(BAR);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -34,12 +36,16 @@ export default function Header() {
         <span>
           Free delivery on orders over <span className="text-butter">AED {FREE_DELIVERY_FROM}</span>
         </span>
-        <span aria-hidden className="hidden text-pink sm:inline">
-          ✦
-        </span>
-        <Link href="/#subscribe" className="hidden underline decoration-butter underline-offset-4 hover:text-butter sm:inline">
-          Subscribe &amp; save {pct(SUBSCRIBE_SAVE)}
-        </Link>
+        {subscriptions && (
+          <>
+            <span aria-hidden className="hidden text-pink sm:inline">
+              ✦
+            </span>
+            <Link href="/#subscribe" className="hidden underline decoration-butter underline-offset-4 hover:text-butter sm:inline">
+              Subscribe &amp; save {pct(SUBSCRIBE_SAVE)}
+            </Link>
+          </>
+        )}
       </p>
       <header className="fixed inset-x-0 z-40 pointer-events-none" style={{ top: barLeft }}>
         <div

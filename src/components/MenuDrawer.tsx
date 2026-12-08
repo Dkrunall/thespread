@@ -6,12 +6,11 @@ import { Plus } from "lucide-react";
 import ProductArt from "./ProductArt";
 import Drawer from "./Drawer";
 import { useCart } from "@/context/CartContext";
-import { collections, products } from "@/data/products";
+import { useCatalog } from "@/context/CatalogContext";
 import { pct, SUBSCRIBE_SAVE } from "@/data/offers";
 
 const links = [
   { href: "/#shop", label: "All the spreads" },
-  { href: "/#subscribe", label: `Subscribe & save ${pct(SUBSCRIBE_SAVE)}` },
   { href: "/#process", label: "How we make it" },
   { href: "/#use-everywhere", label: "Ways to use it" },
   { href: "/#stories", label: "Good moments" },
@@ -20,6 +19,10 @@ const links = [
 
 export default function MenuDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { addToCart } = useCart();
+  const { products, collections, subscriptions } = useCatalog();
+  const menuLinks = subscriptions
+    ? [links[0], { href: "/#subscribe", label: `Subscribe & save ${pct(SUBSCRIBE_SAVE)}` }, ...links.slice(1)]
+    : links;
   const pathname = usePathname();
 
   const openQuiz = () => {
@@ -32,7 +35,7 @@ export default function MenuDrawer({ open, onClose }: { open: boolean; onClose: 
     <Drawer open={open} onClose={onClose} side="left" title="On the menu">
       <div className="flex-1 overflow-y-auto px-5 pb-8">
         <nav aria-label="Main" className="grid gap-1 py-5 border-b-2 border-dashed border-ink/25">
-          {links.map((l) => (
+          {menuLinks.map((l) => (
             <Link key={l.href} href={l.href} onClick={onClose} className="typed text-lg py-2 hover:text-pink-deep">
               {l.label}
             </Link>

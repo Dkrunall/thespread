@@ -2,9 +2,11 @@
 
 import { useState } from "react";
 import ProductCard from "./ProductCard";
-import { collections, pairings, products } from "@/data/products";
+import { useCatalog } from "@/context/CatalogContext";
+import { pairings } from "@/data/products";
 
 export default function ProductGrid() {
+  const { products, collections } = useCatalog();
   const [collection, setCollection] = useState("all");
   const [pairing, setPairing] = useState("anything");
 

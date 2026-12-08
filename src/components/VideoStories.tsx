@@ -4,7 +4,7 @@ import Link from "next/link";
 import Cutout from "./Cutout";
 import ProductArt, { hasPhoto } from "./ProductArt";
 import { useCart } from "@/context/CartContext";
-import { getProduct } from "@/data/products";
+import { useCatalog } from "@/context/CatalogContext";
 
 const stories = [
   { title: "Saffron honey drizzle", text: "Golden butter melting over croissants.", productId: "saffron-honey", art: ["croissant", "dipper"], bg: "#87d1cc", tilt: "-rotate-3" },
@@ -14,6 +14,8 @@ const stories = [
 
 export default function VideoStories() {
   const { addToCart } = useCart();
+  const { getProduct } = useCatalog();
+  const giftJar = getProduct("date-miso");
 
   return (
     <section id="stories" className="overflow-x-clip">
@@ -24,7 +26,8 @@ export default function VideoStories() {
         </div>
         <ul className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
           {stories.map((s) => {
-            const product = getProduct(s.productId)!;
+            const product = getProduct(s.productId);
+            if (!product) return null;
             return (
               <li key={s.productId} className={`relative flex flex-col bg-white p-4 pb-6 shadow-paper ${s.tilt} transition-transform duration-300 hover:rotate-0`}>
                 <Link href={`/spreads/${s.productId}`} className="block">
@@ -50,7 +53,7 @@ export default function VideoStories() {
           })}
           <li className="relative flex flex-col bg-white p-4 pb-6 shadow-paper rotate-3 lg:translate-y-6 transition-transform duration-300 hover:rotate-0">
             <div className="relative aspect-[4/5] overflow-hidden">
-              <ProductArt product={getProduct("date-miso")!} variant="thumb" sizes="(min-width: 1024px) 22vw, 90vw" />
+              {giftJar && <ProductArt product={giftJar} variant="thumb" sizes="(min-width: 1024px) 22vw, 90vw" />}
             </div>
             <h3 className="hand mt-4 text-4xl">Unboxing the collection</h3>
             <p className="mt-1 mb-5 text-lg leading-snug">A gift box made for hampers.</p>

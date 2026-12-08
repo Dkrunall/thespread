@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Courier_Prime, Fraunces, Reenie_Beanie } from "next/font/google";
 import { CartProvider } from "@/context/CartContext";
+import { CatalogProvider } from "@/context/CatalogContext";
+import { getCatalog } from "@/lib/catalog";
+import { canOrder } from "@/lib/shopify";
 import "./globals.css";
 
 const serif = Fraunces({
@@ -41,7 +44,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const products = await getCatalog();
   return (
     <html
       lang="en"
@@ -49,7 +53,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       className={`${serif.variable} ${type.variable} ${hand.variable} h-full scroll-smooth`}
     >
       <body className="min-h-full flex flex-col selection:bg-pink selection:text-ink">
-        <CartProvider>{children}</CartProvider>
+        <CatalogProvider products={products} ordering={canOrder}>
+          <CartProvider>{children}</CartProvider>
+        </CatalogProvider>
       </body>
     </html>
   );

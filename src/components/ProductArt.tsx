@@ -1,9 +1,11 @@
 import Image from "next/image";
 import Cutout from "./Cutout";
+import { artSizes } from "@/data/art-sizes";
 import { productPhotos } from "@/data/product-photos";
 import { productArt, type Product } from "@/data/products";
 
 export const hasPhoto = (id: string) => id in productPhotos;
+const hasJar = (id: string) => `jars/${id}` in artSizes;
 
 /**
  * Fills a positioned box with the product: the real photo when we have one,
@@ -39,6 +41,23 @@ export default function ProductArt({
     );
   }
 
+  // A product only Shopify knows about: show its Shopify photo.
+  if (!hasJar(product.id)) {
+    return product.image ? (
+      <Image
+        src={product.image}
+        alt={product.name}
+        fill
+        sizes={sizes}
+        loading={loading}
+        draggable={false}
+        className={`object-cover ${hover ? "transition-transform duration-500 group-hover:scale-[1.04]" : ""}`}
+      />
+    ) : (
+      <span className="absolute inset-0" style={{ background: product.color }} />
+    );
+  }
+
   if (variant === "thumb") {
     return (
       <span className="absolute inset-0 grid place-items-center" style={{ background: product.color }}>
@@ -47,7 +66,7 @@ export default function ProductArt({
     );
   }
 
-  const [a, b] = productArt[product.id];
+  const [a, b] = productArt[product.id] ?? ["toast", "knife"];
   return (
     <span className="absolute inset-0" style={{ background: product.color }}>
       <Cutout
