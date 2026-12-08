@@ -31,7 +31,7 @@ export const catalogue: Product[] = [
   {
     id: "herb-garlic",
     name: "Herb & Garlic",
-    price: 26,
+    price: 35,
     description: "Classic, aromatic and perfect on everything.",
     category: "savory",
     color: "#BCD49A", /* Lime Accent Alternative */
@@ -41,7 +41,7 @@ export const catalogue: Product[] = [
   {
     id: "spicy-thai",
     name: "Zesty Thai",
-    price: 28,
+    price: 35,
     description: "Bold, zesty and slightly spicy.",
     category: "savory",
     color: "#F587B2", /* Pink Accent Alternative */
@@ -51,7 +51,7 @@ export const catalogue: Product[] = [
   {
     id: "sundried-tomatoes",
     name: "Sundried Tomatoes",
-    price: 27,
+    price: 35,
     description: "Rich, tangy and full of flavour.",
     category: "savory",
     color: "#418764", /* Secondary Green */
@@ -101,7 +101,7 @@ export const catalogue: Product[] = [
   {
     id: "date-miso",
     name: "Date Miso Butter",
-    price: 34,
+    price: 35,
     description: "Sweet, umami and naturally unique.",
     category: "sweet",
     color: "#04AE97", /* Accent Teal */
@@ -111,7 +111,7 @@ export const catalogue: Product[] = [
   {
     id: "saffron-honey",
     name: "Saffron Honey",
-    price: 32,
+    price: 38,
     description: "Luxurious, floral and delicately sweet.",
     category: "specialty",
     color: "#8BD2CE", /* Light Aqua Alternative */
@@ -121,7 +121,7 @@ export const catalogue: Product[] = [
   {
     id: "karak-chai",
     name: "Karak Chai Butter",
-    price: 30,
+    price: 35,
     description: "Warm, spiced and full of nostalgic comfort.",
     category: "specialty",
     color: "#418764", /* Secondary Green */
@@ -175,7 +175,7 @@ export const catalogue: Product[] = [
  * With Shopify connected, the shop shows whatever is in the the-daily-spread
  * collection instead.
  */
-export const comingLater = new Set(["raspberry", "peanut-butter", "vegan-butter", "vegan-garlic-butter", "smoked-chilli", "bourbon"]);
+export const comingLater = new Set(["raspberry", "peanut-butter", "vegan-butter", "vegan-garlic-butter", "smoked-chilli", "bourbon", "curry-cumin", "chocolate-hazelnut"]);
 
 /** The flavours on sale when Shopify isn't connected. */
 export const products = catalogue.filter((p) => !comingLater.has(p.id));
