@@ -55,6 +55,7 @@ export default function Footer() {
         ))}
       </nav>
       <p className="mt-6 font-mono text-sm">© {new Date().getFullYear()} The Spread Ltd. All rights reserved.</p>
+      <p className="mt-2 font-mono text-sm opacity-75">Managed by Peninsula Hospitality Group</p>
     </footer>
   );
 }
