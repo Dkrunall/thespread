@@ -53,9 +53,9 @@ export default function CartDrawer() {
               {toFreeDelivery > 0 ? `Add ${aed(toFreeDelivery)} more for free delivery` : `Free delivery on orders over AED ${FREE_DELIVERY_FROM}`}
             </p>
             <div className="grid gap-2.5">
-              <a href={shopifyCart.checkoutUrl} className="btn">
+              <Link href="/checkout" onClick={close} className="btn">
                 Check out
-              </a>
+              </Link>
               <Link href="/cart" onClick={close} className="btn btn-line">
                 View basket
               </Link>

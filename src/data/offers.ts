@@ -12,6 +12,9 @@ export const WELCOME = { code: "WELCOME25", off: 0.25 };
 
 /** Delivery promise shown on the site (Shopify shipping rates decide the real charge). */
 export const FREE_DELIVERY_FROM = 99;
+export const DELIVERY_FEE = 15;
+/** Matches the "Standard delivery" rate set on the UAE market in Shopify. */
+export const DELIVERY_TIME = "1 to 2 business days";
 
 export const pct = (n: number) => `${Math.round(n * 100)}%`;
 export const round = (n: number) => Math.round(n * 100) / 100;
