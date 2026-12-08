@@ -183,7 +183,7 @@ export default function Hero() {
               ["24 jars", "the most we make in one batch"],
               ["82%", "butterfat, and proud of it"],
               ["0", "preservatives"],
-              ["7", "spreads to argue over"],
+              ["6", "spreads to argue over"],
             ].map(([n, t]) => (
               <div
                 key={t}
