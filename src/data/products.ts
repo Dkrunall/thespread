@@ -9,7 +9,8 @@ export interface Product {
   imageBg: string; // Tailwind class for the brand colour behind the product
 }
 
-export const products: Product[] = [
+/** Every flavour we have details for, on sale or not. */
+export const catalogue: Product[] = [
   {
     id: "herb-garlic",
     name: "Herb & Garlic",
@@ -152,14 +153,26 @@ export const products: Product[] = [
   },
 ];
 
+/**
+ * Flavours that are not on sale yet. They are hidden from the shop, menu,
+ * quiz and basket, and their pages don't exist. Delete an id to bring it back.
+ */
+export const comingLater = new Set(["raspberry", "peanut-butter", "vegan-butter", "vegan-garlic-butter", "smoked-chilli", "bourbon"]);
+
+/** The flavours on sale. */
+export const products = catalogue.filter((p) => !comingLater.has(p.id));
+
 export type CollectionId = "herb" | "sweet" | "specialty" | "smoke";
 
-export const collections: { id: CollectionId; label: string; tag: string }[] = [
+const allCollections: { id: CollectionId; label: string; tag: string }[] = [
   { id: "herb", label: "Herb & Savory", tag: "Herb & Savory" },
   { id: "sweet", label: "Sweet & Indulgent", tag: "Sweet & Indulgent" },
   { id: "specialty", label: "Specialty", tag: "Specialty" },
   { id: "smoke", label: "Salt & Smoke", tag: "Salt & Smoke" },
 ];
+
+/** Collections with at least one flavour on sale. */
+export const collections = allCollections.filter((c) => products.some((p) => p.tags.includes(c.tag)));
 
 export const pairings: { id: string; label: string; pairsWith: string[] }[] = [
   {

@@ -38,7 +38,8 @@ const questions: { text: string; options: { text: string; points: Record<string,
 
 function bestMatch(answers: Record<string, number>[]) {
   const totals: Record<string, number> = {};
-  for (const points of answers) for (const [id, n] of Object.entries(points)) totals[id] = (totals[id] ?? 0) + n;
+  for (const points of answers)
+    for (const [id, n] of Object.entries(points)) if (getProduct(id)) totals[id] = (totals[id] ?? 0) + n;
   const [id] = Object.entries(totals).sort((a, b) => b[1] - a[1])[0] ?? [];
   return getProduct(id ?? "") ?? products[0];
 }

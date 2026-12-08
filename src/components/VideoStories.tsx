@@ -9,7 +9,7 @@ import { getProduct } from "@/data/products";
 const stories = [
   { title: "Saffron honey drizzle", text: "Golden butter melting over croissants.", productId: "saffron-honey", art: ["croissant", "dipper"], bg: "#87d1cc", tilt: "-rotate-3" },
   { title: "Karak chai moment", text: "Cardamom, chai and warm toast.", productId: "karak-chai", art: ["toast", "chai"], bg: "#bdd39e", tilt: "rotate-2 lg:translate-y-6" },
-  { title: "Smoked chilli sizzle", text: "A bold butter for eggs and noodles.", productId: "smoked-chilli", art: ["tomato", "chilli"], bg: "#f283ae", tilt: "-rotate-1" },
+  { title: "Zesty Thai sizzle", text: "A bold butter for eggs and noodles.", productId: "spicy-thai", art: ["tomato", "chilli"], bg: "#f283ae", tilt: "-rotate-1" },
 ];
 
 export default function VideoStories() {

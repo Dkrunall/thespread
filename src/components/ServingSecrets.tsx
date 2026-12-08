@@ -3,24 +3,24 @@ import Cutout from "./Cutout";
 
 const notes = [
   {
-    question: "Why should double-whipped butter be served at 21°C room temperature?",
+    question: "Why serve it at room temperature?",
     answer:
-      "Whipped butter contains microscopic air pockets. When chilled, these fats contract and tighten. Leaving the jar at room temperature (21°C) for 15-20 minutes allows the air bubbles to expand, releasing aromatic flavor molecules and creating an effortless, creamy spreadability.",
+      "Straight from the fridge, butter is firm and its flavours stay quiet. Leave the jar out at room temperature (about 21°C) for 15-20 minutes and it softens enough to spread easily, and the flavours come through properly.",
   },
   {
     question: "How long do the artisanal spreads remain fresh?",
     answer:
-      "We churn in small batches and add zero chemical preservatives. Sealed jars stay fresh for up to 90 days refrigerated, or up to 6 months frozen. Once opened, we recommend enjoying within 3 weeks for peak sensory flavor.",
+      "We make every jar in small batches and add zero preservatives. Sealed jars stay fresh for up to 90 days refrigerated, or up to 6 months frozen. Once opened, we recommend enjoying within 3 weeks for peak sensory flavor.",
   },
   {
-    question: "Are the butterfat and ingredients sourced locally in the UAE?",
+    question: "Is the butter sourced locally in the UAE?",
     answer:
-      "Yes! Our high-fat organic dairy base is sourced from premium pasture-fed cows here in the UAE. For flavor infusions, we source organic local herbs, while specialty items like our premium saffron are imported directly from artisan growers in Iran.",
+      "Yes. We use locally sourced A2 butter from a UAE farm. For flavours we source local herbs, while specialty items like our saffron are imported directly from artisan growers in Iran.",
   },
   {
     question: "Do you offer plant-based or dairy-free spread options?",
     answer:
-      "Absolutely. We offer Vegan Butter (made from cold-pressed olive oils, organic coconut butter, and cashew milk) and Vegan Garlic Butter. You will find both under Specialty on the daily menu.",
+      "Our vegan butter will be launching soon.",
   },
   {
     question: "How are delivery temperature constraints managed during UAE shipping?",

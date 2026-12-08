@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   if (!product) return {};
   return {
     title: `${product.name} | The Daily Spread`,
-    description: `${product.description} A 200g jar, double-whipped in Dubai. AED ${product.price}.`,
+    description: `${product.description} A 200g jar, made in small batches in Dubai. AED ${product.price}.`,
   };
 }
 

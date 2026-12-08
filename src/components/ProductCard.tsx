@@ -6,6 +6,7 @@ import { Check, Plus } from "lucide-react";
 import ProductArt from "./ProductArt";
 import { useCart } from "@/context/CartContext";
 import { products, type Product } from "@/data/products";
+import { aed, subscriptionPrice } from "@/data/offers";
 
 export default function ProductCard({ product }: { product: Product }) {
   const { addToCart } = useCart();
@@ -21,7 +22,8 @@ export default function ProductCard({ product }: { product: Product }) {
         </div>
         <h3 className="mt-3 pr-12 text-lg md:text-xl font-semibold leading-tight group-hover:text-pink-deep">{product.name}</h3>
       </Link>
-      <p className="typed mt-1 pr-12 min-h-8">AED {product.price}</p>
+      <p className="typed mt-1 pr-12">{aed(product.price)}</p>
+      <p className="pr-12 font-mono text-sm text-green">or {aed(subscriptionPrice(product.price))} on subscription</p>
       <button
         type="button"
         className="absolute right-0 bottom-0 grid place-items-center size-11 rounded-full bg-green text-card hover:bg-green-deep transition-colors"

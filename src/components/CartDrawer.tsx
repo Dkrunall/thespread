@@ -3,12 +3,13 @@
 import Link from "next/link";
 import Cutout from "./Cutout";
 import Drawer from "./Drawer";
-import ProductArt from "./ProductArt";
-import Quantity from "./Quantity";
-import { useCart } from "@/context/CartContext";
+import CartLine from "./CartLine";
+import { itemKey, useCart } from "@/context/CartContext";
+import { aed, summarize, WELCOME } from "@/data/offers";
 
 export default function CartDrawer() {
-  const { cart, isCartOpen, setIsCartOpen, updateQuantity, removeFromCart, cartTotal } = useCart();
+  const { cart, isCartOpen, setIsCartOpen, code } = useCart();
+  const s = summarize(cart, code);
   const close = () => setIsCartOpen(false);
 
   return (
@@ -24,43 +25,28 @@ export default function CartDrawer() {
       ) : (
         <>
           <ul className="flex-1 overflow-y-auto p-5 grid gap-3 content-start">
-            {cart.map(({ product, quantity }) => (
-              <li key={product.id} className="sheet flex gap-4 p-3">
-                <span className="relative w-20 h-24 shrink-0 overflow-hidden rounded-sm">
-                  <ProductArt product={product} variant="thumb" sizes="80px" />
-                </span>
-                <div className="flex-1 min-w-0">
-                  <div className="flex justify-between gap-3">
-                    <Link href={`/spreads/${product.id}`} onClick={close} className="font-semibold leading-tight hover:text-pink-deep">
-                      {product.name}
-                    </Link>
-                    <span className="typed whitespace-nowrap">AED {product.price * quantity}</span>
-                  </div>
-                  <p className="font-mono text-sm text-ink/75">200g jar</p>
-                  <div className="mt-2 flex items-center justify-between">
-                    <Quantity name={product.name} value={quantity} onChange={(n) => updateQuantity(product.id, n)} />
-                    <button
-                      type="button"
-                      className="font-mono text-sm underline underline-offset-4 py-2 hover:text-pink-deep"
-                      aria-label={`Remove ${product.name}`}
-                      onClick={() => removeFromCart(product.id)}
-                    >
-                      Remove
-                    </button>
-                  </div>
-                </div>
-              </li>
+            {cart.map((item) => (
+              <CartLine key={itemKey(item)} item={item} onNavigate={close} />
             ))}
           </ul>
           <div className="p-5 border-t-2 border-dashed border-ink/25 font-mono">
+            {s.codeSaving > 0 && (
+              <div className="flex justify-between text-green">
+                <span>{WELCOME.code}</span>
+                <span>-{aed(s.codeSaving)}</span>
+              </div>
+            )}
             <div className="flex justify-between">
-              <span>Dubai express delivery</span>
-              <span>Free</span>
+              <span>Delivery</span>
+              <span>{s.delivery ? aed(s.delivery) : "Free"}</span>
             </div>
-            <div className="typed flex justify-between text-xl mt-1 mb-4">
+            <div className="typed flex justify-between text-xl mt-1">
               <span>Total</span>
-              <span>AED {cartTotal}</span>
+              <span>{aed(s.total)}</span>
             </div>
+            <p className="mt-3 mb-4 rounded-sm bg-butter/60 px-3 py-2 text-center text-sm">
+              {s.toFreeDelivery > 0 ? `Add ${aed(s.toFreeDelivery)} more for free delivery` : "Free delivery unlocked"}
+            </p>
             <div className="grid gap-2.5">
               <Link href="/checkout" onClick={close} className="btn">
                 Check out

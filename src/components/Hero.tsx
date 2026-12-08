@@ -42,9 +42,9 @@ const items: TableItem[] = [
   { name: "art/lime", d: [72, 68.5, 6.5], m: [67, 555, 14], r: 0 },
   { name: "art/stamp", d: [93, 66.5, 8], m: [90, 556, 16], r: 12 },
   // by the method
-  { name: "art/dipper", d: [53.5, 73.5, 8.5], m: [82, 632, 15], r: 34 },
+  { name: "art/dipper", d: [43, 74, 8.5], m: [82, 632, 15], r: 34 },
   { name: "art/list", d: [9, 75.5, 14], m: [17, 644, 31], r: -6 },
-  { name: "jars/smoked-chilli", d: [26, 81, 11.5], m: [50, 636, 27], r: 9, href: "/spreads/smoked-chilli", label: "Smoked Chilli" },
+  { name: "jars/sundried-tomatoes", d: [26, 81, 11.5], m: [50, 636, 27], r: 9, href: "/spreads/sundried-tomatoes", label: "Sundried Tomatoes" },
   { name: "art/olive", d: [40, 85, 11], m: [26, 683, 20], r: -16 },
   { name: "art/whisk", d: [93.5, 85.5, 7], m: [92, 674, 14], r: 38 },
   { name: "art/belief", d: [80.5, 88, 13], m: [62, 674, 31], r: 6 },
@@ -162,25 +162,28 @@ export default function Hero() {
             <em className="text-pink-deep">cinematic.</em>
           </h1>
           <p className="mx-auto mt-[6vw] md:mt-8 max-w-[28ch] md:max-w-[38ch] text-[5.4vw] md:text-[clamp(1.15rem,1.75vw,1.9rem)] leading-snug">
-            Double-whipped flavoured butters and sweet spreads, made in small batches in Dubai.
+            Flavoured butters and sweet spreads, made in small batches in Dubai.
           </p>
         </div>
 
-        <div className="mt-[70vw] md:mt-[14vw] grid md:grid-cols-12 gap-y-[58vw] md:gap-y-0 md:gap-x-[2vw]">
+        <div className="mt-[70vw] md:mt-[14vw] grid md:grid-cols-12 gap-y-[74vw] md:gap-y-0 md:gap-x-[2vw]">
           <div className="md:col-span-4 max-md:pr-[21vw]">
-            <h2 className="typed text-[5.4vw] leading-tight md:text-[clamp(1.1rem,1.7vw,1.9rem)]">Made in Dubai. Eaten at 21°C.</h2>
+            <h2 className="typed text-[5.4vw] leading-tight md:text-[clamp(1.1rem,1.7vw,1.9rem)]">Made in Dubai. Inspired by everywhere.</h2>
             <div className="mt-[5vw] md:mt-6 grid gap-[4vw] md:gap-5 text-[4.7vw] md:text-[clamp(1rem,1.25vw,1.4rem)] leading-relaxed">
-              <p>It starts with high-fat organic cream from UAE pasture farms, cultured slowly for a full day until it tastes like something.</p>
-              <p>Then we whip it. Then we whip it again, cold, so it holds enough air to melt the second it meets warm toast.</p>
-              <p>Honey, saffron, garlic and chilli go in last, folded through by hand. No powders, no flavourings.</p>
+              <p>
+                We start with locally sourced A2 butter from a UAE farm, blending it in small batches with bold ingredients and unexpected flavours
+                inspired by cuisines around the world.
+              </p>
+              <p>Spread it, melt it, cook with it or enjoy it straight from the jar.</p>
+              <p>Because life’s too short for boring butter.</p>
             </div>
           </div>
           <dl className="md:col-span-4 md:col-start-9 font-mono grid gap-[4vw] md:gap-5 content-start md:pt-[12vw]">
             {[
-              ["24 jars", "the most we make in one churn"],
+              ["24 jars", "the most we make in one batch"],
               ["82%", "butterfat, and proud of it"],
               ["0", "preservatives"],
-              ["14", "spreads to argue over"],
+              ["7", "spreads to argue over"],
             ].map(([n, t]) => (
               <div
                 key={t}
@@ -211,15 +214,15 @@ export default function Hero() {
         </div>
 
         <div className="mt-[62vw] md:mt-[10vw] grid md:grid-cols-12 gap-x-[2vw]">
-          <ol className="md:col-span-5 md:col-start-8 display text-[9.6vw] md:text-[3.7vw] whitespace-nowrap grid gap-[2.4vw] md:gap-[1vw] text-green">
-            <li>Cultured for a day.</li>
-            <li className="md:pl-[4vw]">Whipped twice, cold.</li>
-            <li>Folded by hand.</li>
-            <li className="text-pink-deep md:pl-[4vw]">Gone by Thursday.</li>
+          <ol className="md:col-span-6 md:col-start-7 display text-[8vw] md:text-[3.3vw] whitespace-nowrap grid gap-[2.4vw] md:gap-[1vw] text-green">
+            <li>Made with local A2 butter.</li>
+            <li className="md:pl-[4vw]">Blended in small batches.</li>
+            <li>Big on flavour.</li>
+            <li className="text-pink-deep md:pl-[4vw]">Gone before you know it.</li>
           </ol>
         </div>
 
-        <p className="typed text-center mt-[84vw] md:mt-[15vw] text-[5vw] md:text-[clamp(1.1rem,1.6vw,1.8rem)] max-md:px-[8vw]">
+        <p className="typed text-center mt-[90vw] md:mt-[15vw] text-[5vw] md:text-[clamp(1.1rem,1.6vw,1.8rem)] max-md:px-[8vw]">
           Stir it in. Melt it down. Eat it off the spoon.
         </p>
       </div>

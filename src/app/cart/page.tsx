@@ -4,10 +4,9 @@ import Link from "next/link";
 import Cutout from "@/components/Cutout";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
-import ProductArt from "@/components/ProductArt";
-import Quantity from "@/components/Quantity";
+import CartLine from "@/components/CartLine";
 import Receipt from "@/components/Receipt";
-import { useCart } from "@/context/CartContext";
+import { itemKey, useCart } from "@/context/CartContext";
 
 const pairingIdeas: Record<string, string> = {
   "saffron-honey": "pancakes",
@@ -17,7 +16,7 @@ const pairingIdeas: Record<string, string> = {
 };
 
 export default function CartPage() {
-  const { cart, updateQuantity, removeFromCart, cartTotal, cartCount } = useCart();
+  const { cart } = useCart();
   const ideas = cart.map((i) => pairingIdeas[i.product.id]).filter(Boolean);
 
   return (
@@ -39,39 +38,8 @@ export default function CartPage() {
             <div className="mt-10 grid items-start gap-10 lg:grid-cols-[1fr_380px]">
               <div>
                 <ul className="grid gap-4">
-                  {cart.map(({ product, quantity }) => (
-                    <li key={product.id} className="sheet flex gap-5 p-4">
-                      <Link
-                        href={`/spreads/${product.id}`}
-                        aria-hidden
-                        tabIndex={-1}
-                        className="relative w-24 md:w-32 h-28 md:h-36 shrink-0 overflow-hidden rounded-sm"
-                      >
-                        <ProductArt product={product} variant="thumb" sizes="128px" />
-                      </Link>
-                      <div className="flex min-w-0 flex-1 flex-col justify-between gap-3">
-                        <div className="flex flex-wrap justify-between gap-x-4">
-                          <div>
-                            <Link href={`/spreads/${product.id}`} className="text-2xl font-semibold leading-tight hover:text-pink-deep">
-                              {product.name}
-                            </Link>
-                            <p className="font-mono text-ink/75">200g jar, AED {product.price}</p>
-                          </div>
-                          <p className="typed text-xl whitespace-nowrap">AED {product.price * quantity}</p>
-                        </div>
-                        <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
-                          <Quantity name={product.name} value={quantity} onChange={(n) => updateQuantity(product.id, n)} />
-                          <button
-                            type="button"
-                            className="font-mono underline underline-offset-4 py-2 hover:text-pink-deep"
-                            aria-label={`Remove ${product.name}`}
-                            onClick={() => removeFromCart(product.id)}
-                          >
-                            Remove
-                          </button>
-                        </div>
-                      </div>
-                    </li>
+                  {cart.map((item) => (
+                    <CartLine key={itemKey(item)} item={item} size="lg" />
                   ))}
                 </ul>
                 {ideas.length > 0 && (
@@ -79,20 +47,14 @@ export default function CartPage() {
                 )}
               </div>
 
-              <Receipt
-                lines={[
-                  ["Weight", `${(cartCount * 0.2).toFixed(1)} kg`],
-                  ["Dubai express delivery", "Free"],
-                ]}
-                total={cartTotal}
-              >
+              <Receipt>
                 <Link href="/checkout" className="btn">
                   Check out
                 </Link>
                 <Link href="/#shop" className="btn btn-line">
                   Keep shopping
                 </Link>
-                <p className="text-center text-sm leading-relaxed">Daily dispatch across Dubai. Orders before 2 PM delivered same day.</p>
+                <p className="text-center text-sm leading-relaxed">Daily dispatch across Dubai. Order before 2 PM for same-day delivery.</p>
               </Receipt>
             </div>
           )}

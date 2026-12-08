@@ -26,7 +26,7 @@ const hand = Reenie_Beanie({
 });
 
 const description =
-  "Butter, but make it cinematic. Double-whipped flavored butters and sweet spreads, made in small batches in Dubai.";
+  "Butter, but make it cinematic. Flavoured butters and sweet spreads, made in small batches in Dubai from local A2 butter.";
 
 export const metadata: Metadata = {
   title: "The Daily Spread | Dubai-Born Gourmet Flavored Butters & Spreads",

@@ -7,9 +7,11 @@ import ProductArt from "./ProductArt";
 import Drawer from "./Drawer";
 import { useCart } from "@/context/CartContext";
 import { collections, products } from "@/data/products";
+import { pct, SUBSCRIBE_SAVE } from "@/data/offers";
 
 const links = [
   { href: "/#shop", label: "All the spreads" },
+  { href: "/#subscribe", label: `Subscribe & save ${pct(SUBSCRIBE_SAVE)}` },
   { href: "/#process", label: "How we make it" },
   { href: "/#use-everywhere", label: "Ways to use it" },
   { href: "/#stories", label: "Good moments" },

@@ -7,12 +7,13 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Receipt from "@/components/Receipt";
 import { useCart } from "@/context/CartContext";
+import { DELIVERY_FEE, FREE_DELIVERY_FROM, pct, SAME_DAY_EXTRA, SUBSCRIBE_SAVE } from "@/data/offers";
 
 const steps = ["Details", "Delivery", "Payment"];
 const emirates = ["Dubai", "Abu Dhabi", "Sharjah", "Ajman", "Umm Al Quwain", "Ras Al Khaimah", "Fujairah"];
 const deliveryOptions = [
-  { id: "express", name: "Dubai express", note: "Delivered in 24 to 48 hours", cost: 0 },
-  { id: "vip", name: "VIP same-day", note: "Freshly churned to order", cost: 15 },
+  { id: "express", name: "Dubai express", note: "Delivered in 24 to 48 hours", cost: `Free over AED ${FREE_DELIVERY_FROM}, otherwise AED ${DELIVERY_FEE}` },
+  { id: "vip", name: "VIP same-day", note: "Made fresh, delivered today", cost: `+AED ${SAME_DAY_EXTRA}` },
 ] as const;
 
 function Field({ label, className, ...input }: { label: string } & React.InputHTMLAttributes<HTMLInputElement>) {
@@ -25,7 +26,8 @@ function Field({ label, className, ...input }: { label: string } & React.InputHT
 }
 
 export default function CheckoutPage() {
-  const { cart, cartTotal, clearCart } = useCart();
+  const { cart, clearCart } = useCart();
+  const subscriptions = cart.filter((i) => i.every);
   const form = useRef<HTMLFormElement>(null);
   const confirmation = useRef<HTMLDialogElement>(null);
   const [step, setStep] = useState(1);
@@ -47,7 +49,6 @@ export default function CheckoutPage() {
     if (orderPlaced) confirmation.current?.showModal();
   }, [orderPlaced]);
 
-  const shippingCost = deliveryOptions.find((o) => o.id === shippingMethod)!.cost;
   const digits = (v: string) => v.replace(/\D/g, "");
 
   // Only the current step's fields are mounted, so the form validates one step at a time.
@@ -155,10 +156,8 @@ export default function CheckoutPage() {
                             onChange={() => setShippingMethod(o.id)}
                           />
                           <span className="flex-1">
-                            <span className="flex justify-between gap-3 text-xl font-semibold leading-tight">
-                              {o.name}
-                              <span className="typed whitespace-nowrap text-base">{o.cost ? `AED ${o.cost}` : "Free"}</span>
-                            </span>
+                            <span className="block text-xl font-semibold leading-tight">{o.name}</span>
+                            <span className="typed mt-1 block text-green">{o.cost}</span>
                             <span className="mt-1 block">{o.note}</span>
                           </span>
                         </label>
@@ -229,13 +228,7 @@ export default function CheckoutPage() {
                 </div>
               </div>
 
-              <Receipt
-                lines={[
-                  ["Items", `AED ${cartTotal}`],
-                  ["Delivery", shippingCost ? `AED ${shippingCost}` : "Free"],
-                ]}
-                total={cartTotal + shippingCost}
-              >
+              <Receipt sameDay={shippingMethod === "vip"}>
                 <Link href="/cart" className="btn btn-line">
                   Edit basket
                 </Link>
@@ -253,11 +246,16 @@ export default function CheckoutPage() {
       >
         <Cutout name="art/flower" className="mx-auto w-40 h-auto -rotate-6" sizes="160px" />
         <h2 className="display text-green mt-5 text-5xl">Order confirmed</h2>
-        <p className="mt-4 text-xl leading-snug">Thank you, {fullName}. Your order is being double-whipped in our Dubai kitchen and will go to:</p>
+        <p className="mt-4 text-xl leading-snug">Thank you, {fullName}. Your order is being made fresh in our Dubai kitchen and will go to:</p>
         <p className="mt-4 font-mono">
           {address}, {apartment ? `${apartment}, ` : ""}
           {emirate}, UAE
         </p>
+        {subscriptions.length > 0 && (
+          <p className="mt-4 text-lg leading-snug">
+            Your subscription ({subscriptions.map((i) => `${i.product.name} every ${i.every} weeks`).join(", ")}) saves {pct(SUBSCRIBE_SAVE)} on every delivery.
+          </p>
+        )}
         <button type="button" className="btn mt-7 w-full" onClick={finish}>
           Back to the table
         </button>
