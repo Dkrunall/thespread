@@ -177,6 +177,63 @@ summary {
   }
 }
 
+/* ---------- scrollbars ----------
+   Chrome, Edge and Safari use the ::-webkit-scrollbar rules (rounded thumb with a
+   paper-coloured rim). Firefox only understands scrollbar-color/-width, so those
+   are applied only where the webkit rules aren't supported; Chrome would
+   otherwise let them override the richer styling. */
+::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+::-webkit-scrollbar-track {
+  background: var(--paper);
+  box-shadow: inset 1px 0 0 rgb(18 51 42 / 0.12);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--green);
+  border: 3px solid var(--paper);
+  border-radius: 999px;
+  min-height: 48px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--pink-deep);
+}
+::-webkit-scrollbar-thumb:active {
+  background: #055544;
+}
+::-webkit-scrollbar-corner {
+  background: var(--paper);
+}
+
+/* Scroll areas inside drawers and popups: slimmer, on a card-coloured track. */
+dialog ::-webkit-scrollbar,
+dialog::-webkit-scrollbar {
+  width: 10px;
+}
+dialog ::-webkit-scrollbar-track,
+dialog::-webkit-scrollbar-track {
+  background: transparent;
+  box-shadow: none;
+}
+dialog ::-webkit-scrollbar-thumb,
+dialog::-webkit-scrollbar-thumb {
+  border-width: 2px;
+  border-color: transparent;
+  background-clip: padding-box;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: var(--green) var(--paper);
+  }
+  dialog,
+  dialog * {
+    scrollbar-color: var(--green) transparent;
+    scrollbar-width: thin;
+  }
+}
+
 /* ---------- drawers and dialogs ---------- */
 dialog {
   color: inherit;
