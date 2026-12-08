@@ -54,9 +54,9 @@ export default function CartPage() {
               </div>
 
               <Receipt>
-                <Link href="/checkout" className="btn">
+                <a href={shopifyCart.checkoutUrl} className="btn">
                   Check out
-                </Link>
+                </a>
                 <Link href="/#shop" className="btn btn-line">
                   Keep shopping
                 </Link>
