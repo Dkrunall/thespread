@@ -283,7 +283,7 @@ export async function updateCartLines(cartId: string, lines: { id: string; quant
 export async function setDiscountCodes(cartId: string, codes: string[]) {
   const d = await shopifyFetch<{ cartDiscountCodesUpdate: Payload }>(
     `${CART_FIELDS}
-    mutation Codes($id: ID!, $codes: [String!]) { cartDiscountCodesUpdate(cartId: $id, discountCodes: $codes) { cart { ...CartFields } userErrors { message } } }`,
+    mutation Codes($id: ID!, $codes: [String!]!) { cartDiscountCodesUpdate(cartId: $id, discountCodes: $codes) { cart { ...CartFields } userErrors { message } } }`,
     { id: cartId, codes },
     { cache: false },
   );
