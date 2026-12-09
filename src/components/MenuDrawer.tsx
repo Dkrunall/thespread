@@ -43,6 +43,9 @@ export default function MenuDrawer({ open, onClose }: { open: boolean; onClose: 
           <button type="button" onClick={openQuiz} className="typed text-lg py-2 text-left hover:text-pink-deep">
             Which spread are you?
           </button>
+          <Link href="/account" prefetch={false} onClick={onClose} className="typed text-lg py-2 hover:text-pink-deep">
+            My account
+          </Link>
         </nav>
 
         {collections.map((c) => (

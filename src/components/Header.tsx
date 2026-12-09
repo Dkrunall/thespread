@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Menu, ShoppingBag } from "lucide-react";
+import { Menu, ShoppingBag, UserRound } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { useCatalog } from "@/context/CatalogContext";
 import { FREE_DELIVERY_FROM, pct, SUBSCRIBE_SAVE } from "@/data/offers";
@@ -34,44 +34,73 @@ export default function Header() {
     <>
       <p className="typed relative z-50 flex h-9 items-center justify-center gap-2 bg-green px-4 text-center text-sm text-card md:text-base">
         <span>
-          Free delivery on orders over <span className="text-butter">AED {FREE_DELIVERY_FROM}</span>
+          Free delivery on orders over{" "}
+          <span className="text-butter">AED {FREE_DELIVERY_FROM}</span>
         </span>
         {subscriptions && (
           <>
             <span aria-hidden className="hidden text-pink sm:inline">
               ✦
             </span>
-            <Link href="/#subscribe" className="hidden underline decoration-butter underline-offset-4 hover:text-butter sm:inline">
+            <Link
+              href="/#subscribe"
+              className="hidden underline decoration-butter underline-offset-4 hover:text-butter sm:inline"
+            >
               Subscribe &amp; save {pct(SUBSCRIBE_SAVE)}
             </Link>
           </>
         )}
       </p>
-      <header className="fixed inset-x-0 z-40 pointer-events-none" style={{ top: barLeft }}>
+      <header
+        className="fixed inset-x-0 z-40 pointer-events-none"
+        style={{ top: barLeft }}
+      >
         <div
           aria-hidden
           className={`absolute inset-x-0 top-0 h-28 backdrop-blur-md transition-opacity duration-300 [mask-image:linear-gradient(#000_55%,transparent)] ${scrolled ? "opacity-100" : "opacity-0"}`}
         />
         <div className="relative flex items-center justify-between px-4 md:px-12 pt-4">
-          <button type="button" className="round-btn pointer-events-auto" aria-label="Open menu" onClick={() => setMenuOpen(true)}>
-            <Menu className="size-5" />
-          </button>
-          <Link href="/" aria-label="The Daily Spread, home" className="pointer-events-auto">
-            <Logo eager className={`w-auto transition-[height] duration-300 ${scrolled ? "h-16" : "h-20 md:h-28"}`} />
-          </Link>
           <button
             type="button"
-            className="round-btn pointer-events-auto relative"
-            aria-label={`Open basket, ${cartCount} ${cartCount === 1 ? "item" : "items"}`}
-            onClick={() => setIsCartOpen(true)}
+            className="round-btn pointer-events-auto"
+            aria-label="Open menu"
+            onClick={() => setMenuOpen(true)}
           >
-            <ShoppingBag className="size-5" />
-            {cartCount > 0 && (
-              <span className="typed absolute -top-1 -right-1 grid place-items-center min-w-6 h-6 px-1 rounded-full bg-pink text-ink text-sm leading-none">
-                {cartCount}
-              </span>
-            )}
+            <Menu className="size-5" />
           </button>
+          <Link
+            href="/"
+            aria-label="The Daily Spread, home"
+            className="pointer-events-auto"
+          >
+            <Logo
+              eager
+              className={`w-auto transition-[height] duration-300 ${scrolled ? "h-16" : "h-20 md:h-28"}`}
+            />
+          </Link>
+          <div className="flex items-center gap-2">
+            <Link
+              href="/account"
+              prefetch={false}
+              className="round-btn pointer-events-auto hidden md:grid"
+              aria-label="My account"
+            >
+              <UserRound className="size-5" />
+            </Link>
+            <button
+              type="button"
+              className="round-btn pointer-events-auto relative"
+              aria-label={`Open basket, ${cartCount} ${cartCount === 1 ? "item" : "items"}`}
+              onClick={() => setIsCartOpen(true)}
+            >
+              <ShoppingBag className="size-5" />
+              {cartCount > 0 && (
+                <span className="typed absolute -top-1 -right-1 grid place-items-center min-w-6 h-6 px-1 rounded-full bg-pink text-ink text-sm leading-none">
+                  {cartCount}
+                </span>
+              )}
+            </button>
+          </div>
         </div>
       </header>
       <MenuDrawer open={menuOpen} onClose={() => setMenuOpen(false)} />
