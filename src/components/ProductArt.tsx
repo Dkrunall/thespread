@@ -2,7 +2,7 @@ import Image from "next/image";
 import Cutout from "./Cutout";
 import { artSizes } from "@/data/art-sizes";
 import { productPhotos } from "@/data/product-photos";
-import { productArt, type Product } from "@/data/products";
+import { flavourOf, productArt, type Product } from "@/data/products";
 
 export const hasPhoto = (id: string) => id in productPhotos;
 const hasJar = (id: string) => `jars/${id}` in artSizes;
@@ -41,8 +41,9 @@ export default function ProductArt({
     );
   }
 
-  // A product only Shopify knows about: show its Shopify photo.
+  // A product only Shopify knows about, or a butter stick: show its Shopify photo.
   if (!hasJar(product.id)) {
+    if (!product.image && product.format === "stick") return <StickArt product={product} variant={variant} sizes={sizes} eager={eager} hover={hover} />;
     return product.image ? (
       <Image
         src={product.image}
@@ -66,7 +67,7 @@ export default function ProductArt({
     );
   }
 
-  const [a, b] = productArt[product.id] ?? ["toast", "knife"];
+  const [a, b] = productArt[flavourOf(product)] ?? ["toast", "knife"];
   return (
     <span className="absolute inset-0" style={{ background: product.color }}>
       <Cutout
@@ -88,6 +89,49 @@ export default function ProductArt({
         eager={eager}
         className={`absolute left-1/2 top-1/2 h-[72%] w-auto max-w-none -translate-x-1/2 -translate-y-1/2 ${hover ? "transition-transform duration-500 group-hover:-rotate-3 group-hover:scale-[1.04]" : ""}`}
       />
+    </span>
+  );
+}
+
+/** A butter stick with no photo yet: its flavour's ingredients on its colour, with a label. */
+function StickArt({
+  product,
+  variant,
+  sizes,
+  eager,
+  hover,
+}: {
+  product: Product;
+  variant: "tile" | "thumb";
+  sizes: string;
+  eager: boolean;
+  hover: boolean;
+}) {
+  const [a, b] = productArt[flavourOf(product)] ?? ["toast", "knife"];
+  if (variant === "thumb") {
+    return (
+      <span className="absolute inset-0 grid place-items-center" style={{ background: product.color }}>
+        <Cutout name={`art/${a}`} sizes={sizes} eager={eager} className="w-[80%] h-auto -rotate-6" />
+      </span>
+    );
+  }
+  return (
+    <span className="absolute inset-0" style={{ background: product.color }}>
+      <Cutout
+        name={`art/${a}`}
+        sizes={sizes}
+        eager={eager}
+        className={`absolute left-[4%] top-[10%] w-[52%] h-auto -rotate-12 ${hover ? "transition-transform duration-500 group-hover:-rotate-[20deg]" : ""}`}
+      />
+      <Cutout
+        name={`art/${b}`}
+        sizes={sizes}
+        eager={eager}
+        className={`absolute right-[2%] bottom-[16%] w-[48%] h-auto rotate-12 ${hover ? "transition-transform duration-500 group-hover:rotate-[22deg]" : ""}`}
+      />
+      <span className="typed absolute bottom-[6%] left-1/2 -translate-x-1/2 -rotate-2 whitespace-nowrap bg-paper px-3 py-1 text-sm shadow-paper">
+        Butter stick
+      </span>
     </span>
   );
 }

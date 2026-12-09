@@ -17,6 +17,11 @@ export interface Product {
   image?: string;
   /** Subscription plans set up in Shopify (Subscriptions app). Empty when there are none. */
   plans?: SellingPlan[];
+
+  /** "stick" for butter sticks; jars leave it out. */
+  format?: "stick";
+  /** For a butter stick, the jar flavour it shares its look and pairings with. */
+  base?: string;
 }
 
 export interface SellingPlan {
@@ -26,8 +31,8 @@ export interface SellingPlan {
   off: number;
 }
 
-/** Every flavour we have details for, on sale or not. */
-export const catalogue: Product[] = [
+/** Every jar we have details for, on sale or not. */
+const jars: Product[] = [
   {
     id: "herb-garlic",
     name: "Herb & Garlic",
@@ -170,6 +175,37 @@ export const catalogue: Product[] = [
   },
 ];
 
+/** Butter sticks and their prices, keyed by the jar flavour they come from. */
+const stickPrices: Record<string, number> = {
+  "herb-garlic": 18,
+  "spicy-thai": 18,
+  "sundried-tomatoes": 18,
+  "date-miso": 18,
+  "saffron-honey": 22,
+  "karak-chai": 20,
+};
+
+const sticks: Product[] = jars
+  .filter((j) => j.id in stickPrices)
+  .map((j) => ({
+    ...j,
+    id: `${j.id}-stick`,
+    name: `${j.name.replace(/ Butter$/, "")} Butter Stick`,
+    price: stickPrices[j.id],
+    tags: ["Butter Sticks"],
+    format: "stick",
+    base: j.id,
+  }));
+
+/** Everything we have details for, on sale or not: jars first, then butter sticks. */
+export const catalogue: Product[] = [...jars, ...sticks];
+
+/** The flavour a product belongs to (a stick's jar), for pairings and illustrations. */
+export const flavourOf = (p: Product) => p.base ?? p.id;
+
+/** What one unit is, e.g. "200g jar". */
+export const unitOf = (p: Product) => (p.format === "stick" ? "butter stick" : "200g jar");
+
 /**
  * Flavours that are not on sale yet, used only when Shopify isn't connected.
  * With Shopify connected, the shop shows whatever is in the the-daily-spread
@@ -180,13 +216,14 @@ export const comingLater = new Set(["raspberry", "peanut-butter", "vegan-butter"
 /** The flavours on sale when Shopify isn't connected. */
 export const products = catalogue.filter((p) => !comingLater.has(p.id));
 
-export type CollectionId = "herb" | "sweet" | "specialty" | "smoke";
+export type CollectionId = "herb" | "sweet" | "specialty" | "smoke" | "sticks";
 
 export const allCollections: { id: CollectionId; label: string; tag: string }[] = [
   { id: "herb", label: "Herb & Savory", tag: "Herb & Savory" },
   { id: "sweet", label: "Sweet & Indulgent", tag: "Sweet & Indulgent" },
   { id: "specialty", label: "Specialty", tag: "Specialty" },
   { id: "smoke", label: "Salt & Smoke", tag: "Salt & Smoke" },
+  { id: "sticks", label: "Butter Sticks", tag: "Butter Sticks" },
 ];
 
 /** Collections with at least one of these flavours in them. */

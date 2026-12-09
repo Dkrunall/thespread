@@ -5,6 +5,7 @@ import ProductArt from "./ProductArt";
 import Quantity from "./Quantity";
 import { useCart, type CartItem } from "@/context/CartContext";
 import { aed } from "@/data/offers";
+import { unitOf } from "@/data/products";
 
 /** One line of the basket, used in the basket drawer and on the basket page. */
 export default function CartLine({ item, size = "sm", onNavigate }: { item: CartItem; size?: "sm" | "lg"; onNavigate?: () => void }) {
@@ -34,7 +35,7 @@ export default function CartLine({ item, size = "sm", onNavigate }: { item: Cart
             >
               {product.name}
             </Link>
-            <p className={`font-mono text-ink/75 ${lg ? "" : "text-sm"}`}>200g jar, {aed(item.unitPrice)}</p>
+            <p className={`font-mono text-ink/75 ${lg ? "" : "text-sm"}`}>{unitOf(product)}, {aed(item.unitPrice)}</p>
             {plan && <p className={`font-mono text-green ${lg ? "" : "text-sm"}`}>↻ {plan.name}</p>}
           </div>
           <p className={`typed whitespace-nowrap text-right ${lg ? "text-xl" : ""}`}>

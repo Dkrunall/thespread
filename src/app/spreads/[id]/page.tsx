@@ -7,7 +7,7 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import ProductCard from "@/components/ProductCard";
 import { aed } from "@/data/offers";
-import { collectionsFor, pairings } from "@/data/products";
+import { collectionsFor, flavourOf, pairings, unitOf } from "@/data/products";
 import { getCatalog } from "@/lib/catalog";
 
 // Spreads added in Shopify later get a page without a rebuild.
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   if (!product) return {};
   return {
     title: `${product.name} | The Daily Spread`,
-    description: `${product.description} A 200g jar, made in small batches in Dubai. AED ${product.price}.`,
+    description: `${product.description} A ${unitOf(product)}, made in small batches in Dubai. AED ${product.price}.`,
   };
 }
 
@@ -35,7 +35,7 @@ export default async function SpreadPage({ params }: { params: Promise<{ id: str
   if (!product) notFound();
 
   const collection = collectionsFor(products).find((c) => product.tags.includes(c.tag));
-  const goesOn = pairings.filter((p) => p.pairsWith.includes(product.id)).map((p) => p.label);
+  const goesOn = pairings.filter((p) => p.pairsWith.includes(flavourOf(product))).map((p) => p.label);
   const related = products
     .filter((p) => p.id !== product.id)
     .sort((a, b) => Number(b.tags.includes(collection?.tag ?? "")) - Number(a.tags.includes(collection?.tag ?? "")))
@@ -62,7 +62,7 @@ export default async function SpreadPage({ params }: { params: Promise<{ id: str
             <h1 className="display text-green mt-3 text-6xl md:text-8xl">{product.name}</h1>
             <p className="mt-5 text-2xl leading-snug">{product.description}</p>
             <p className="typed mt-6 text-2xl">
-              {aed(product.price)} <span className="font-normal text-lg">/ 200g jar</span>
+              {aed(product.price)} <span className="font-normal text-lg">/ {unitOf(product)}</span>
             </p>
 
             <AddToBasket product={product} />
@@ -76,7 +76,7 @@ export default async function SpreadPage({ params }: { params: Promise<{ id: str
               )}
               <div className="py-3">
                 <dt className="typed">Serve it</dt>
-                <dd>At 21°C. Leave the jar out for 15 to 20 minutes first.</dd>
+                <dd>At 21°C. Leave it out for 15 to 20 minutes first.</dd>
               </div>
               <div className="py-3">
                 <dt className="typed">Keep it</dt>

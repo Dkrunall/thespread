@@ -3,7 +3,7 @@
 import { useState } from "react";
 import ProductCard from "./ProductCard";
 import { useCatalog } from "@/context/CatalogContext";
-import { pairings } from "@/data/products";
+import { flavourOf, pairings } from "@/data/products";
 
 export default function ProductGrid() {
   const { products, collections } = useCatalog();
@@ -12,7 +12,7 @@ export default function ProductGrid() {
 
   const tag = collections.find((c) => c.id === collection)?.tag;
   const pair = pairings.find((p) => p.id === pairing);
-  const shown = products.filter((p) => (!tag || p.tags.includes(tag)) && (!pair || pair.pairsWith.includes(p.id)));
+  const shown = products.filter((p) => (!tag || p.tags.includes(tag)) && (!pair || pair.pairsWith.includes(flavourOf(p))));
   const reset = () => {
     setCollection("all");
     setPairing("anything");
