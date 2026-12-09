@@ -3,10 +3,10 @@ import Image from "next/image";
 export default function Logo({ className = "h-16 w-auto", eager = false }: { className?: string; eager?: boolean }) {
   return (
     <Image
-      src="/thesp.png"
+      src="/thesp.webp"
       alt="The Daily Spread"
-      width={1536}
-      height={800}
+      width={800}
+      height={417}
       sizes="260px"
       loading={eager ? "eager" : "lazy"}
       className={`${className} object-contain select-none`}

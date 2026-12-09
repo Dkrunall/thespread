@@ -34,7 +34,7 @@ const description =
 /** The live address, used to build full links in link previews. */
 const siteUrl =
   process.env.SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://thespread.vercel.app");
+  "https://thedailyspread.ae";
 
 export const viewport: Viewport = { themeColor: "#f8efcf" };
 
