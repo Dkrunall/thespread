@@ -22,9 +22,19 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const { id } = await params;
   const product = (await getCatalog()).find((p) => p.id === id);
   if (!product) return {};
+  const title = `${product.name} | The Daily Spread`;
+  const description = `${product.description} A ${unitOf(product)}, made in small batches in Dubai. AED ${product.price}.`;
+  const url = `/spreads/${product.id}`;
+  // Jars with a photo get their own preview card (public/og, made by scripts/build-brand-images.py).
+  const image = hasPhoto(product.id)
+    ? { url: `/og/${product.id}.jpg`, width: 1200, height: 630, alt: `${product.name} by The Daily Spread` }
+    : { url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "The Daily Spread" };
   return {
-    title: `${product.name} | The Daily Spread`,
-    description: `${product.description} A ${unitOf(product)}, made in small batches in Dubai. AED ${product.price}.`,
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { title, description, url, siteName: "The Daily Spread", type: "website", locale: "en_AE", images: [image] },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
   };
 }
 
