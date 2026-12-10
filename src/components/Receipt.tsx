@@ -3,10 +3,11 @@
 import { useState } from "react";
 import { useCart } from "@/context/CartContext";
 import { aed, FREE_DELIVERY_FROM } from "@/data/offers";
+import { gramsIn } from "@/data/products";
 
 /** Till-receipt summary of the Shopify basket, used on the basket page. */
 export default function Receipt({ children }: { children: React.ReactNode }) {
-  const { cart, cartCount, shopifyCart } = useCart();
+  const { cart, shopifyCart } = useCart();
   if (!shopifyCart) return null;
   const toFreeDelivery = Math.max(0, FREE_DELIVERY_FROM - shopifyCart.total);
 
@@ -34,7 +35,7 @@ export default function Receipt({ children }: { children: React.ReactNode }) {
       <dl className="mt-5 grid gap-2 border-t-2 border-dashed border-ink/30 pt-5">
         <div className="flex justify-between gap-4">
           <dt>Weight</dt>
-          <dd>{(cartCount * 0.2).toFixed(1)} kg</dd>
+          <dd>{(cart.reduce((g, item) => g + item.quantity * gramsIn(item.product), 0) / 1000).toFixed(2)} kg</dd>
         </div>
         {shopifyCart.discount > 0 && (
           <div className="flex justify-between gap-4 text-green">

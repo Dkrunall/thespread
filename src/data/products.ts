@@ -18,6 +18,9 @@ export interface Product {
   /** Subscription plans set up in Shopify (Subscriptions app). Empty when there are none. */
   plans?: SellingPlan[];
 
+  /** Weight of one unit in grams, from the variant's weight in Shopify. */
+  grams?: number;
+
   /** "stick" for butter sticks; jars leave it out. */
   format?: "stick";
   /** For a butter stick, the jar flavour it shares its look and pairings with. */
@@ -203,8 +206,12 @@ export const catalogue: Product[] = [...jars, ...sticks];
 /** The flavour a product belongs to (a stick's jar), for pairings and illustrations. */
 export const flavourOf = (p: Product) => p.base ?? p.id;
 
-/** What one unit is, e.g. "200g jar". */
-export const unitOf = (p: Product) => (p.format === "stick" ? "butter stick" : "200g jar");
+/** Grams in one unit: Shopify's weight, or a 200g jar when it isn't set. */
+export const gramsIn = (p: Product) => p.grams ?? 200;
+
+/** What one unit is, e.g. "200g jar". A stick without a weight in Shopify is just "butter stick". */
+export const unitOf = (p: Product) =>
+  p.format === "stick" ? (p.grams ? `${p.grams}g butter stick` : "butter stick") : `${gramsIn(p)}g jar`;
 
 /**
  * Flavours that are not on sale yet, used only when Shopify isn't connected.
