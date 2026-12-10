@@ -27,7 +27,7 @@ export default function TermsPage() {
               <h2 className="typed text-xl">2. Gourmet Food Products</h2>
               <p>
                 All of our flavored butters and spreads are freshly small-batched and require refrigerated storage. We outline product weight details
-                (standard 200g jars) and allergen declarations (contains dairy, tree nuts, and natural honey elements). Consuming raw or paired
+                (the weight of each jar and butter stick is shown on its product page) and allergen declarations (contains dairy, tree nuts, and natural honey elements). Consuming raw or paired
                 ingredients is at the discretion of the consumer.
               </p>
             </section>
