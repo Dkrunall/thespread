@@ -45,6 +45,7 @@ async function shopifyFetch<T>(query: string, variables: Record<string, unknown>
 /* ── Catalog ─────────────────────────────────────────────── */
 
 export type ShopifyProduct = {
+  id: string;
   handle: string;
   title: string;
   descriptionHtml: string;
@@ -74,6 +75,7 @@ export async function fetchBrandProducts() {
         collection(handle: $handle) {
           products(first: 250) {
             nodes {
+              id
               handle
               title
               descriptionHtml

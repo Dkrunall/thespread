@@ -9,6 +9,24 @@ const nextConfig: any = {
     unoptimized: true,
     remotePatterns: [{ protocol: "https", hostname: "cdn.shopify.com" }],
   },
+  env: {
+    // Changes with every build; an open staff dashboard reloads itself when it sees a new one.
+    DASHBOARD_BUILD: String(Date.now()),
+  },
+  async headers() {
+    return [
+      {
+        // The staff dashboard holds customer details: never cache it anywhere, never index it.
+        source: "/dashboard/:path*",
+        headers: [
+          { key: "Cache-Control", value: "private, no-store, max-age=0" },
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+          { key: "X-Frame-Options", value: "DENY" },
+        ],
+      },
+    ];
+  },
   turbopack: {
     // Set explicit root to this project folder
     root: path.resolve(__dirname),

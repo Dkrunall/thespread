@@ -41,7 +41,7 @@ function plansOf(p: ShopifyProduct): SellingPlan[] {
 const GRAMS_PER: Record<string, number> = { GRAMS: 1, KILOGRAMS: 1000, OUNCES: 28.3495, POUNDS: 453.592 };
 
 /** The variant's weight in Shopify, in grams; undefined when it isn't filled in. */
-function gramsOf(v: ShopifyProduct["variants"]["nodes"][number] | undefined) {
+export function gramsOf(v: ShopifyProduct["variants"]["nodes"][number] | undefined) {
   if (!v?.weight) return undefined;
   return Math.round(v.weight * (GRAMS_PER[v.weightUnit] ?? 1));
 }
