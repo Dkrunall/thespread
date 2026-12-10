@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useState, useTransition } from "react";
-import { addToCart as addAction, applyCode as applyAction, loadCart, pendingCode, removeCodes, updateLineQuantity } from "@/app/actions/cart";
+import { addToCart as addAction, applyCode as applyAction, loadCart, pendingCode, removeCodes, setDeliveryPin, updateLineQuantity } from "@/app/actions/cart";
 import { useCatalog } from "@/context/CatalogContext";
 import type { Cart, CartLine } from "@/lib/shopify";
 import type { Product } from "@/data/products";
@@ -23,6 +23,8 @@ type CartContextType = {
   /** Resolves true if Shopify accepts the code for this basket, null if it waits for the first jar. */
   applyCode: (code: string) => Promise<boolean | null>;
   removeCode: () => void;
+  /** Saves (or with null, clears) the delivery map pin. Resolves false if Shopify refused it. */
+  savePin: (pin: { lat: number; lng: number } | null) => Promise<boolean>;
   /** A code saved for when the first jar goes in. */
   waitingCode: string | null;
   isCartOpen: boolean;
@@ -123,6 +125,16 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
+  const savePin = useCallback(async (pin: { lat: number; lng: number } | null) => {
+    try {
+      const cart = await setDeliveryPin(pin);
+      if (cart) setShopifyCart(cart);
+      return Boolean(cart);
+    } catch {
+      return false;
+    }
+  }, []);
+
   return (
     <CartContext.Provider
       value={{
@@ -134,6 +146,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         updateQuantity,
         applyCode,
         removeCode,
+        savePin,
         waitingCode,
         isCartOpen,
         setIsCartOpen,

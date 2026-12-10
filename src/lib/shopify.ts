@@ -120,6 +120,7 @@ const CART_FIELDS = /* GraphQL */ `
     buyerIdentity { countryCode }
     cost { subtotalAmount { amount } totalAmount { amount } }
     discountCodes { code applicable }
+    attributes { key value }
     discountAllocations { discountedAmount { amount } }
     lines(first: 100) {
       nodes {
@@ -147,6 +148,7 @@ type ShopifyCart = {
   buyerIdentity: { countryCode: string | null };
   cost: { subtotalAmount: Amount; totalAmount: Amount };
   discountCodes: { code: string; applicable: boolean }[];
+  attributes: { key: string; value: string }[];
   discountAllocations: { discountedAmount: Amount }[];
   lines: {
     nodes: {
@@ -186,8 +188,20 @@ export type Cart = {
   total: number;
   discount: number;
   codes: { code: string; applicable: boolean }[];
+  /** Where the customer pinned their delivery on the map, if they did. */
+  pin: { lat: number; lng: number } | null;
   lines: CartLine[];
 };
+
+/** Cart attribute names. They show under "Additional details" on the Shopify order. */
+export const PIN_LINK = "Delivery pin";
+export const PIN_COORDS = "Delivery pin (lat, lng)";
+
+function readPin(attributes: { key: string; value: string }[]) {
+  const raw = attributes.find((a) => a.key === PIN_COORDS)?.value;
+  const [lat, lng] = (raw ?? "").split(",").map((n) => Number(n.trim()));
+  return raw && Number.isFinite(lat) && Number.isFinite(lng) ? { lat, lng } : null;
+}
 
 const num = (a: Amount) => Number(a.amount);
 
@@ -214,6 +228,7 @@ function toCart(c: ShopifyCart): Cart {
     total,
     discount: Math.max(0, Math.round((subtotal - total) * 100) / 100),
     codes: c.discountCodes,
+    pin: readPin(c.attributes),
     lines,
   };
 }
@@ -288,4 +303,15 @@ export async function setDiscountCodes(cartId: string, codes: string[]) {
     { cache: false },
   );
   return unwrap(d.cartDiscountCodesUpdate);
+}
+
+/** Replaces the cart's attributes; an empty list clears them. */
+export async function setCartAttributes(cartId: string, attributes: { key: string; value: string }[]) {
+  const d = await shopifyFetch<{ cartAttributesUpdate: Payload }>(
+    `${CART_FIELDS}
+    mutation Attrs($id: ID!, $attributes: [AttributeInput!]!) { cartAttributesUpdate(cartId: $id, attributes: $attributes) { cart { ...CartFields } userErrors { message } } }`,
+    { id: cartId, attributes },
+    { cache: false },
+  );
+  return unwrap(d.cartAttributesUpdate);
 }

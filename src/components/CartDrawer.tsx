@@ -60,6 +60,11 @@ export default function CartDrawer() {
                 View basket
               </Link>
             </div>
+            {!shopifyCart.pin && (
+              <Link href="/cart#pin-title" onClick={close} className="mt-3 block text-center font-mono text-sm underline underline-offset-4 hover:text-pink-deep">
+                Add a map pin for the rider
+              </Link>
+            )}
           </div>
         </>
       )}

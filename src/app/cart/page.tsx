@@ -5,6 +5,7 @@ import Cutout from "@/components/Cutout";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import CartLine from "@/components/CartLine";
+import DeliveryPin from "@/components/DeliveryPin";
 import Receipt from "@/components/Receipt";
 import { useCart } from "@/context/CartContext";
 
@@ -51,6 +52,7 @@ export default function CartPage() {
                 {ideas.length > 0 && (
                   <p className="hand mt-8 text-4xl text-pink-deep">Goes beautifully with {ideas.join(" & ")}.</p>
                 )}
+                <DeliveryPin />
               </div>
 
               <Receipt>

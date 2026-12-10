@@ -6,6 +6,9 @@ import {
   canOrder,
   createCart,
   getCart,
+  PIN_COORDS,
+  PIN_LINK,
+  setCartAttributes,
   setCartCountry,
   setDiscountCodes,
   shopCountry,
@@ -101,4 +104,21 @@ export async function removeCodes(): Promise<Cart | null> {
 /** A code waiting for the first jar, if any. */
 export async function pendingCode(): Promise<string | null> {
   return (await cookies()).get(CODE_COOKIE)?.value ?? null;
+}
+
+/** Rough box around the UAE, so a stray tap in the sea or abroad is refused. */
+const inUae = (lat: number, lng: number) => lat > 22 && lat < 26.5 && lng > 51 && lng < 56.6;
+
+/** Saves the delivery map pin on the Shopify cart, so it arrives with the order. Null clears it. */
+export async function setDeliveryPin(pin: { lat: number; lng: number } | null): Promise<Cart | null> {
+  const id = await cartId();
+  if (!id || !canOrder) return null;
+  if (!pin) return setCartAttributes(id, []);
+  const { lat, lng } = pin;
+  if (!Number.isFinite(lat) || !Number.isFinite(lng) || !inUae(lat, lng)) throw new Error("Please pin a spot in the UAE");
+  const coords = `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+  return setCartAttributes(id, [
+    { key: PIN_LINK, value: `https://www.google.com/maps?q=${lat.toFixed(6)},${lng.toFixed(6)}` },
+    { key: PIN_COORDS, value: coords },
+  ]);
 }
