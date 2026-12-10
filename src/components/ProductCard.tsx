@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Check, Plus } from "lucide-react";
+import { Check, LoaderCircle, Plus } from "lucide-react";
 import ProductArt from "./ProductArt";
 import { useCart } from "@/context/CartContext";
 import { useCatalog } from "@/context/CatalogContext";
@@ -10,10 +10,11 @@ import type { Product } from "@/data/products";
 import { aed, planPrice } from "@/data/offers";
 
 export default function ProductCard({ product }: { product: Product }) {
-  const { addToCart } = useCart();
+  const { addToCart, cart } = useCart();
   const { products } = useCatalog();
   const best = (product.plans ?? []).reduce((m, p) => Math.max(m, p.off), 0);
-  const [added, setAdded] = useState(false);
+  const [state, setState] = useState<"idle" | "adding" | "added">("idle");
+  const inBasket = cart.filter((i) => i.product.id === product.id).reduce((n, i) => n + i.quantity, 0);
   const no = products.findIndex((p) => p.id === product.id) + 1;
 
   return (
@@ -28,19 +29,36 @@ export default function ProductCard({ product }: { product: Product }) {
       <p className="typed mt-1 pr-12">{aed(product.price)}</p>
       {best > 0 && <p className="pr-12 font-mono text-sm text-green">or {aed(planPrice(product.price, best))} on subscription</p>}
       {product.available === false && <p className="pr-12 font-mono text-sm text-pink-deep">Sold out</p>}
+      {inBasket > 0 && (
+        <p className="pr-12 font-mono text-sm text-green flex items-center gap-1">
+          <Check className="size-4" aria-hidden /> {inBasket} in basket
+        </p>
+      )}
       <button
         type="button"
-        className="absolute right-0 bottom-0 grid place-items-center size-11 rounded-full bg-green text-card hover:bg-green-deep transition-colors"
-        aria-label={`Add ${product.name} to basket`}
-        disabled={product.available === false}
+        className={`absolute right-0 bottom-0 grid place-items-center size-11 rounded-full text-card transition-colors ${
+          state === "added" ? "bg-pink-deep" : "bg-green hover:bg-green-deep"
+        }`}
+        aria-label={state === "added" ? `${product.name} added to basket` : `Add ${product.name} to basket`}
+        aria-busy={state === "adding"}
+        disabled={product.available === false || state === "adding"}
         onClick={async () => {
+          setState("adding");
           if (await addToCart(product)) {
-            setAdded(true);
-            setTimeout(() => setAdded(false), 1500);
+            setState("added");
+            setTimeout(() => setState("idle"), 4000);
+          } else {
+            setState("idle");
           }
         }}
       >
-        {added ? <Check className="size-5" /> : <Plus className="size-5" />}
+        {state === "adding" ? (
+          <LoaderCircle className="size-5 animate-spin" />
+        ) : state === "added" ? (
+          <Check className="size-5" strokeWidth={3} />
+        ) : (
+          <Plus className="size-5" />
+        )}
       </button>
     </article>
   );
