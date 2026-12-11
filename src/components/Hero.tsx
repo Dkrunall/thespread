@@ -297,9 +297,6 @@ export default function Hero() {
             Tidy up
           </button>
         )}
-        <a href="#shop" className="btn btn-line shadow-lift pointer-events-auto whitespace-nowrap">
-          Shop the spreads
-        </a>
       </div>
     </section>
   );

@@ -60,15 +60,25 @@ export default function Header() {
           aria-hidden
           className={`absolute inset-x-0 top-0 h-28 backdrop-blur-md transition-opacity duration-300 [mask-image:linear-gradient(#000_55%,transparent)] ${scrolled ? "opacity-100" : "opacity-0"}`}
         />
-        <div className="relative flex items-center justify-between px-4 md:px-12 pt-4">
-          <button
-            type="button"
-            className="round-btn pointer-events-auto"
-            aria-label="Open menu"
-            onClick={() => setMenuOpen(true)}
-          >
-            <Menu className="size-5" />
-          </button>
+        <div className="relative grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 md:px-12 pt-4">
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              className="round-btn pointer-events-auto shrink-0"
+              aria-label="Open menu"
+              onClick={() => setMenuOpen(true)}
+            >
+              <Menu className="size-5" />
+            </button>
+            <Link
+              href="/#shop"
+              className="typed pointer-events-auto grid h-12 place-items-center whitespace-nowrap rounded-full bg-green px-3.5 text-sm text-card shadow-paper transition-colors hover:bg-green-deep md:px-6 md:text-base"
+            >
+              <span>
+                Shop<span className="max-md:hidden"> the spreads</span>
+              </span>
+            </Link>
+          </div>
           <Link
             href="/"
             aria-label="The Daily Spread, home"
@@ -76,10 +86,10 @@ export default function Header() {
           >
             <Logo
               eager
-              className={`w-auto transition-[height] duration-300 ${scrolled ? "h-16" : "h-20 md:h-28"}`}
+              className={`w-auto transition-[height] duration-300 ${scrolled ? "h-14 md:h-16" : "h-14 md:h-28"}`}
             />
           </Link>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center justify-end gap-2">
             <Link
               href="/account"
               prefetch={false}
