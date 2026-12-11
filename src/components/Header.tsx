@@ -6,6 +6,7 @@ import { Menu, ShoppingBag, UserRound } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { useCatalog } from "@/context/CatalogContext";
 import { FREE_DELIVERY_FROM, pct, SUBSCRIBE_SAVE } from "@/data/offers";
+import AddedNote from "./AddedNote";
 import CartDrawer from "./CartDrawer";
 import Logo from "./Logo";
 import MenuDrawer from "./MenuDrawer";
@@ -105,6 +106,7 @@ export default function Header() {
       </header>
       <MenuDrawer open={menuOpen} onClose={() => setMenuOpen(false)} />
       <CartDrawer />
+      <AddedNote />
     </>
   );
 }

@@ -1,8 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Plus } from "lucide-react";
+import { Check, LoaderCircle, Plus } from "lucide-react";
 import ProductArt from "./ProductArt";
 import Drawer from "./Drawer";
 import { useCart } from "@/context/CartContext";
@@ -19,6 +20,8 @@ const links = [
 
 export default function MenuDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { addToCart } = useCart();
+  const [adding, setAdding] = useState<string | null>(null);
+  const [added, setAdded] = useState<string | null>(null);
   const { products, collections, subscriptions } = useCatalog();
   const menuLinks = subscriptions
     ? [links[0], { href: "/#subscribe", label: `Subscribe & save ${pct(SUBSCRIBE_SAVE)}` }, ...links.slice(1)]
@@ -67,14 +70,28 @@ export default function MenuDrawer({ open, onClose }: { open: boolean; onClose: 
                     </Link>
                     <button
                       type="button"
-                      className="grid place-items-center size-11 rounded-full border-2 border-green text-green hover:bg-green hover:text-card transition-colors"
-                      aria-label={`Add ${p.name} to basket`}
-                      onClick={() => {
-                        onClose();
-                        addToCart(p);
+                      className={`grid place-items-center size-11 rounded-full border-2 transition-colors ${
+                        added === p.id ? "border-pink-deep bg-pink-deep text-card" : "border-green text-green hover:bg-green hover:text-card"
+                      }`}
+                      aria-label={added === p.id ? `${p.name} added to basket` : `Add ${p.name} to basket`}
+                      aria-busy={adding === p.id}
+                      disabled={adding === p.id}
+                      onClick={async () => {
+                        setAdding(p.id);
+                        const ok = await addToCart(p);
+                        setAdding(null);
+                        if (!ok) return;
+                        setAdded(p.id);
+                        setTimeout(() => setAdded((id) => (id === p.id ? null : id)), 2500);
                       }}
                     >
-                      <Plus className="size-5" />
+                      {adding === p.id ? (
+                        <LoaderCircle className="size-5 animate-spin" />
+                      ) : added === p.id ? (
+                        <Check className="size-5" strokeWidth={3} />
+                      ) : (
+                        <Plus className="size-5" />
+                      )}
                     </button>
                   </li>
                 ))}

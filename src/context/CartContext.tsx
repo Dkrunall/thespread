@@ -27,6 +27,9 @@ type CartContextType = {
   savePin: (pin: { lat: number; lng: number } | null) => Promise<boolean>;
   /** A code saved for when the first jar goes in. */
   waitingCode: string | null;
+  /** The last thing added, shown as a short note; the basket stays closed so shopping can go on. */
+  justAdded: { name: string; quantity: number; at: number } | null;
+  clearJustAdded: () => void;
   isCartOpen: boolean;
   setIsCartOpen: (open: boolean) => void;
   cartCount: number;
@@ -41,6 +44,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [shopifyCart, setShopifyCart] = useState<Cart | null>(null);
   const [waitingCode, setWaitingCode] = useState<string | null>(null);
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [justAdded, setJustAdded] = useState<CartContextType["justAdded"]>(null);
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
 
@@ -80,7 +84,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       try {
         setShopifyCart(await addAction(product.variantId, quantity, planId));
         setWaitingCode(null);
-        setIsCartOpen(true);
+        setJustAdded({ name: product.name, quantity, at: Date.now() });
         return true;
       } catch {
         setError("Sorry, we couldn't add that to your basket. Please try again.");
@@ -90,6 +94,12 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     },
     [ordering],
   );
+
+  const clearJustAdded = useCallback(() => setJustAdded(null), []);
+  const openCart = useCallback((open: boolean) => {
+    if (open) setJustAdded(null);
+    setIsCartOpen(open);
+  }, []);
 
   const updateQuantity = useCallback((lineId: string, quantity: number) => {
     setError(null);
@@ -148,8 +158,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         removeCode,
         savePin,
         waitingCode,
+        justAdded,
+        clearJustAdded,
         isCartOpen,
-        setIsCartOpen,
+        setIsCartOpen: openCart,
         cartCount: shopifyCart?.totalQuantity ?? 0,
         pending,
         error,

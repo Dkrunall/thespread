@@ -341,3 +341,10 @@ html:has(dialog[open]) {
     scroll-behavior: auto !important;
   }
 }
+
+@keyframes added-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}

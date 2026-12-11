@@ -5,24 +5,20 @@ import Link from "next/link";
 import { Check, LoaderCircle, Plus } from "lucide-react";
 import ProductArt from "./ProductArt";
 import { useCart } from "@/context/CartContext";
-import { useCatalog } from "@/context/CatalogContext";
 import type { Product } from "@/data/products";
 import { aed, planPrice } from "@/data/offers";
 
 export default function ProductCard({ product }: { product: Product }) {
   const { addToCart, cart } = useCart();
-  const { products } = useCatalog();
   const best = (product.plans ?? []).reduce((m, p) => Math.max(m, p.off), 0);
   const [state, setState] = useState<"idle" | "adding" | "added">("idle");
   const inBasket = cart.filter((i) => i.product.id === product.id).reduce((n, i) => n + i.quantity, 0);
-  const no = products.findIndex((p) => p.id === product.id) + 1;
 
   return (
     <article className="group relative">
       <Link href={`/spreads/${product.id}`} className="block">
         <div className="relative aspect-[4/5] overflow-hidden rounded-sm" style={{ background: product.color }}>
           <ProductArt product={product} sizes="(min-width: 1024px) 22vw, 46vw" hover />
-          <span className="typed absolute left-3 top-3 bg-card px-2 py-0.5 text-sm">No. {String(no).padStart(2, "0")}</span>
         </div>
         <h3 className="mt-3 pr-12 text-lg md:text-xl font-semibold leading-tight group-hover:text-pink-deep">{product.name}</h3>
       </Link>
