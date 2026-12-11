@@ -57,7 +57,7 @@ export default function CartDrawer() {
                 Check out
               </a>
               <Link href="/#shop" onClick={close} className="btn btn-line">
-                Shop more
+                Continue Shopping
               </Link>
             </div>
             {!shopifyCart.pin && (

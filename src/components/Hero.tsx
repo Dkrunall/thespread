@@ -35,9 +35,11 @@ const items: TableItem[] = [
   { name: "art/chai", d: [91, 28.3, 10], m: [21, 330, 22], r: 5 },
   { name: "art/chilli", d: [73, 29, 13], m: [30, 446, 32], r: 24 },
   { name: "art/garlic", d: [33.5, 49, 8.5], m: [10, 353, 17], r: -10 },
+  { name: "art/mascot", d: [58.5, 50, 11], m: [57, 468, 26], r: 4 },
   // along the swoosh
   { name: "art/recipe", d: [11.5, 55.5, 22], m: [31, 540, 56], r: -9 },
   { name: "art/raspberry", d: [36, 64.5, 10], m: [79, 448, 24], r: 12 },
+  { name: "art/lips", d: [23, 67, 10], m: [17, 480, 24], r: -8 },
   { name: "art/butter", d: [85, 55.5, 18], m: [79, 531, 38], r: 6 },
   { name: "art/lime", d: [72, 68.5, 6.5], m: [67, 555, 14], r: 0 },
   { name: "art/stamp", d: [93, 66.5, 8], m: [90, 556, 16], r: 12 },
