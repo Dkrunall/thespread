@@ -16,6 +16,11 @@ const nextConfig: any = {
   async headers() {
     return [
       {
+        // Open pages ask this every minute whether there is a new version; never cache it.
+        source: "/api/site-version",
+        headers: [{ key: "Cache-Control", value: "no-store, max-age=0" }],
+      },
+      {
         // The staff dashboard holds customer details: never cache it anywhere, never index it.
         source: "/dashboard/:path*",
         headers: [

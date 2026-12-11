@@ -1,8 +1,10 @@
 "use server";
 
+import { revalidatePath, updateTag } from "next/cache";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { lockedFor, signIn, signOut } from "@/lib/dashboard/auth";
+import { isSignedIn, lockedFor, signIn, signOut } from "@/lib/dashboard/auth";
+import { bumpContentVersion } from "@/lib/site-version";
 
 async function clientIp() {
   const h = await headers();
@@ -23,4 +25,15 @@ export async function login(_: string | null, form: FormData): Promise<string | 
 export async function logout() {
   await signOut();
   redirect("/dashboard");
+}
+
+/**
+ * "Update site now": drops the cached Shopify data and pages, and tells every open
+ * page to fetch fresh content. Use after changing products, prices or photos in Shopify.
+ */
+export async function refreshSite(): Promise<{ ok: boolean; at?: number }> {
+  if (!(await isSignedIn())) return { ok: false };
+  updateTag("shopify");
+  revalidatePath("/", "layout");
+  return { ok: true, at: bumpContentVersion() };
 }

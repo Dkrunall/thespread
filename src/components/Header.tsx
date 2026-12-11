@@ -8,6 +8,7 @@ import { useCatalog } from "@/context/CatalogContext";
 import { FREE_DELIVERY_FROM, pct, SUBSCRIBE_SAVE } from "@/data/offers";
 import AddedNote from "./AddedNote";
 import CartDrawer from "./CartDrawer";
+import LiveUpdates from "./LiveUpdates";
 import Logo from "./Logo";
 import MenuDrawer from "./MenuDrawer";
 
@@ -117,6 +118,7 @@ export default function Header() {
       <MenuDrawer open={menuOpen} onClose={() => setMenuOpen(false)} />
       <CartDrawer />
       <AddedNote />
+      <LiveUpdates />
     </>
   );
 }
