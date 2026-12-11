@@ -8,8 +8,6 @@ const CHECK_EVERY = 60_000;
 /** Back on a tab after this long, its Shopify data is fetched again anyway. */
 const STALE_AFTER = 2 * 60_000;
 
-const BUILD = process.env.DASHBOARD_BUILD ?? "dev";
-
 /** True while the customer is in the middle of something a reload would lose. */
 function busy() {
   const el = document.activeElement;
@@ -24,6 +22,9 @@ function busy() {
  */
 export default function LiveUpdates() {
   const router = useRouter();
+  // Both are taken from the server's first answer after the page opens, so a page
+  // only reloads when a deploy lands while it is open, and never loops.
+  const build = useRef<string | null>(null);
   const content = useRef<number | null>(null);
   const newBuild = useRef(false);
   const hiddenAt = useRef<number | null>(null);
@@ -41,7 +42,8 @@ export default function LiveUpdates() {
         const res = await fetch("/api/site-version", { cache: "no-store" });
         if (!res.ok) return;
         const v: { build: string; content: number } = await res.json();
-        if (v.build !== BUILD && BUILD !== "dev") {
+        if (build.current === null) build.current = v.build;
+        if (v.build !== build.current) {
           newBuild.current = true;
           if (!busy()) location.reload();
           return;

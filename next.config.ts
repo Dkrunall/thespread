@@ -11,7 +11,8 @@ const nextConfig: any = {
   },
   env: {
     // Changes with every build; an open staff dashboard reloads itself when it sees a new one.
-    DASHBOARD_BUILD: String(Date.now()),
+    // Set once and reused: the build loads this file more than once, and each load must agree.
+    DASHBOARD_BUILD: (process.env.DASHBOARD_BUILD ||= String(Date.now())),
   },
   async headers() {
     return [
