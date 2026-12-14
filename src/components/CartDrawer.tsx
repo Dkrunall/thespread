@@ -29,7 +29,7 @@ export default function CartDrawer() {
         </div>
       ) : (
         <>
-          <ul className="flex-1 overflow-y-auto p-5 grid gap-3 content-start">
+          <ul className="min-h-0 flex-1 overflow-y-auto p-5 grid gap-3 content-start">
             {cart.map((item) => (
               <CartLine key={item.id} item={item} onNavigate={close} />
             ))}

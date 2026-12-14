@@ -246,6 +246,8 @@ dialog.drawer {
   max-width: none;
   height: 100dvh;
   max-height: none;
+  /* Only the list inside scrolls, so there is one scrollbar. */
+  overflow: hidden;
   background: var(--paper) url("/paper.webp") top center / 1100px;
   transform: translateX(-100%);
   transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), overlay 0.35s allow-discrete, display 0.35s allow-discrete;

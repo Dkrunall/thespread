@@ -37,7 +37,7 @@ export default function MenuDrawer({ open, onClose }: { open: boolean; onClose: 
 
   return (
     <Drawer open={open} onClose={onClose} side="left" title="On the menu">
-      <div className="flex-1 overflow-y-auto px-5 pb-8">
+      <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-8">
         <nav aria-label="Main" className="grid gap-1 py-5 border-b-2 border-dashed border-ink/25">
           {menuLinks.map((l) => (
             <Link key={l.href} href={l.href} onClick={onClose} className="typed text-lg py-2 hover:text-pink-deep">
