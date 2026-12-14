@@ -164,6 +164,15 @@ summary {
       repeating-linear-gradient(0deg, var(--g) 0 34px, transparent 34px 68px);
   }
 
+  /* A lined paper note: faint blue rules on a tinted page (set --note for the tint). */
+  .note {
+    background-color: var(--note, var(--card));
+    background-image: repeating-linear-gradient(0deg, transparent 0 27px, rgb(4 174 151 / 0.16) 27px 28px);
+    background-position: 0 14px;
+    border-radius: 2px;
+    box-shadow: var(--shadow-paper);
+  }
+
   .ruled {
     background-color: var(--card);
     background-image: linear-gradient(90deg, transparent 63px, rgb(242 131 174 / 0.75) 63px 65px, transparent 65px),
