@@ -49,11 +49,15 @@ export function gramsOf(v: ShopifyProduct["variants"]["nodes"][number] | undefin
 function fromShopify(p: ShopifyProduct): Product {
   const local = catalogue.find((l) => l.id === p.handle);
   const variant = p.variants.nodes[0];
+  const price = Number(variant?.price.amount ?? p.priceRange.minVariantPrice.amount);
+  // Shopify's compare-at price when it is set above the price, else the site's price list.
+  const compareAt = [Number(variant?.compareAtPrice?.amount), local?.compareAt].find((n) => n && n > price);
   return {
     ...(local ?? { ...DEFAULT_LOOK, tags: p.productType ? [p.productType] : [] }),
     id: p.handle,
     name: p.title,
-    price: Number(variant?.price.amount ?? p.priceRange.minVariantPrice.amount),
+    price,
+    compareAt,
     description: firstParagraph(p.descriptionHtml) || local?.description || "",
     variantId: variant?.id,
     available: p.availableForSale && Boolean(variant?.availableForSale),

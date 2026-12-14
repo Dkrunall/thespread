@@ -6,7 +6,7 @@ import ProductArt, { hasPhoto } from "@/components/ProductArt";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import ProductCard from "@/components/ProductCard";
-import { aed } from "@/data/offers";
+import Price from "@/components/Price";
 import { collectionsFor, flavourOf, pairings, unitOf } from "@/data/products";
 import { getCatalog } from "@/lib/catalog";
 
@@ -72,7 +72,7 @@ export default async function SpreadPage({ params }: { params: Promise<{ id: str
             <h1 className="display text-green mt-3 text-6xl md:text-8xl">{product.name}</h1>
             <p className="mt-5 text-2xl leading-snug">{product.description}</p>
             <p className="typed mt-6 text-2xl">
-              {aed(product.price)} <span className="font-normal text-lg">/ {unitOf(product)}</span>
+              <Price product={product} /> <span className="font-normal text-lg">/ {unitOf(product)}</span>
             </p>
 
             <AddToBasket product={product} />

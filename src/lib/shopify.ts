@@ -53,7 +53,7 @@ export type ShopifyProduct = {
   availableForSale: boolean;
   featuredImage: { url: string } | null;
   priceRange: { minVariantPrice: Amount & { currencyCode: string } };
-  variants: { nodes: { id: string; availableForSale: boolean; price: Amount; weight: number | null; weightUnit: string }[] };
+  variants: { nodes: { id: string; availableForSale: boolean; price: Amount; compareAtPrice: Amount | null; weight: number | null; weightUnit: string }[] };
   sellingPlanGroups: {
     nodes: {
       sellingPlans: {
@@ -83,7 +83,7 @@ export async function fetchBrandProducts() {
               availableForSale
               featuredImage { url }
               priceRange { minVariantPrice { amount currencyCode } }
-              variants(first: 1) { nodes { id availableForSale price { amount } weight weightUnit } }
+              variants(first: 1) { nodes { id availableForSale price { amount } compareAtPrice { amount } weight weightUnit } }
               sellingPlanGroups(first: 5) {
                 nodes {
                   sellingPlans(first: 10) {

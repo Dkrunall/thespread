@@ -2,6 +2,8 @@ export interface Product {
   id: string;
   name: string;
   price: number;
+  /** The usual price before the discount, shown crossed out. Only set when it is above price. */
+  compareAt?: number;
   description: string;
   category: "savory" | "sweet" | "specialty" | "vegan";
   color: string;
@@ -89,7 +91,7 @@ const jars: Product[] = [
   {
     id: "chocolate-hazelnut",
     name: "Chocolate Hazelnut",
-    price: 33,
+    price: 48,
     description: "Decadent, creamy and seriously moreish.",
     category: "sweet",
     color: "#418764", /* Secondary Green */
@@ -129,7 +131,7 @@ const jars: Product[] = [
   {
     id: "karak-chai",
     name: "Karak Chai Butter",
-    price: 35,
+    price: 36,
     description: "Warm, spiced and full of nostalgic comfort.",
     category: "specialty",
     color: "#418764", /* Secondary Green */
@@ -200,8 +202,31 @@ const sticks: Product[] = jars
     base: j.id,
   }));
 
+/**
+ * Original prices, shown crossed out before the sale price (from the price list).
+ * Shopify's "Compare-at price" wins when it is filled in.
+ */
+const originalPrices: Record<string, number> = {
+  "saffron-honey": 42,
+  "spicy-thai": 39,
+  "date-miso": 39,
+  "herb-garlic": 39,
+  "sundried-tomatoes": 39,
+  "karak-chai": 40,
+  "chocolate-hazelnut": 52,
+  "saffron-honey-stick": 24,
+  "spicy-thai-stick": 20,
+  "date-miso-stick": 20,
+  "herb-garlic-stick": 29,
+  "sundried-tomatoes-stick": 20,
+  "karak-chai-stick": 22,
+};
+
 /** Everything we have details for, on sale or not: jars first, then butter sticks. */
-export const catalogue: Product[] = [...jars, ...sticks];
+export const catalogue: Product[] = [...jars, ...sticks].map((p) => ({ ...p, compareAt: originalPrices[p.id] }));
+
+/** The crossed-out price to show before the sale price, if there is one. */
+export const wasPrice = (p: Product) => (p.compareAt && p.compareAt > p.price ? p.compareAt : undefined);
 
 /** The flavour a product belongs to (a stick's jar), for pairings and illustrations. */
 export const flavourOf = (p: Product) => p.base ?? p.id;

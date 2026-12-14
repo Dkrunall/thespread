@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Check, LoaderCircle, Plus } from "lucide-react";
 import ProductArt from "./ProductArt";
+import Price from "./Price";
 import { useCart } from "@/context/CartContext";
 import type { Product } from "@/data/products";
 import { aed, planPrice } from "@/data/offers";
@@ -22,7 +23,9 @@ export default function ProductCard({ product }: { product: Product }) {
         </div>
         <h3 className="mt-3 pr-12 text-lg md:text-xl font-semibold leading-tight group-hover:text-pink-deep">{product.name}</h3>
       </Link>
-      <p className="typed mt-1 pr-12">{aed(product.price)}</p>
+      <p className="typed mt-1 pr-12">
+        <Price product={product} />
+      </p>
       {best > 0 && <p className="pr-12 font-mono text-sm text-green">or {aed(planPrice(product.price, best))} on subscription</p>}
       {product.available === false && <p className="pr-12 font-mono text-sm text-pink-deep">Sold out</p>}
       {inBasket > 0 && (

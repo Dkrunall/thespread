@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Check, LoaderCircle, Plus } from "lucide-react";
 import ProductArt from "./ProductArt";
+import Price from "./Price";
 import Drawer from "./Drawer";
 import { useCart } from "@/context/CartContext";
 import { useCatalog } from "@/context/CatalogContext";
@@ -65,7 +66,9 @@ export default function MenuDrawer({ open, onClose }: { open: boolean; onClose: 
                       </span>
                       <span className="min-w-0">
                         <span className="block font-semibold leading-tight group-hover:text-pink-deep">{p.name}</span>
-                        <span className="typed text-sm">AED {p.price}</span>
+                        <span className="typed text-sm">
+                          <Price product={p} />
+                        </span>
                       </span>
                     </Link>
                     <button
