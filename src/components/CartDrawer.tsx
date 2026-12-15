@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Cutout from "./Cutout";
 import Drawer from "./Drawer";
+import ImpulseBuy, { oneFlavour } from "./ImpulseBuy";
 import CartLine from "./CartLine";
 import { useCart } from "@/context/CartContext";
 import { aed, FREE_DELIVERY_FROM } from "@/data/offers";
@@ -49,6 +50,7 @@ export default function CartDrawer() {
               <span>Subtotal</span>
               <span>{aed(shopifyCart.total)}</span>
             </div>
+            {oneFlavour(cart) && <ImpulseBuy onNavigate={close} />}
             <p className="mt-3 mb-4 rounded-sm bg-butter/60 px-3 py-2 text-center text-sm">
               {toFreeDelivery > 0 ? `Add ${aed(toFreeDelivery)} more for free delivery` : `Free delivery on orders over AED ${FREE_DELIVERY_FROM}`}
             </p>
@@ -56,9 +58,11 @@ export default function CartDrawer() {
               <a href={shopifyCart.checkoutUrl} className="btn">
                 Check out
               </a>
-              <Link href="/#shop" onClick={close} className="btn btn-line">
-                Continue Shopping
-              </Link>
+              {!oneFlavour(cart) && (
+                <Link href="/#shop" onClick={close} className="btn btn-line">
+                  Continue Shopping
+                </Link>
+              )}
             </div>
             {!shopifyCart.pin && (
               <Link href="/cart#pin-title" onClick={close} className="mt-3 block text-center font-mono text-sm underline underline-offset-4 hover:text-pink-deep">

@@ -4,20 +4,18 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Menu, ShoppingBag, UserRound } from "lucide-react";
 import { useCart } from "@/context/CartContext";
-import { useCatalog } from "@/context/CatalogContext";
-import { FREE_DELIVERY_FROM, pct, SUBSCRIBE_SAVE } from "@/data/offers";
 import AddedNote from "./AddedNote";
 import CartDrawer from "./CartDrawer";
 import LiveUpdates from "./LiveUpdates";
 import Logo from "./Logo";
+import Marquee from "./Marquee";
 import MenuDrawer from "./MenuDrawer";
 
-/** Height of the free-delivery bar, in px (h-9). */
+/** Height of the scrolling banner at the top, in px (h-9). */
 const BAR = 36;
 
 export default function Header() {
   const { setIsCartOpen, cartCount } = useCart();
-  const { subscriptions } = useCatalog();
   const [scrolled, setScrolled] = useState(false);
   const [barLeft, setBarLeft] = useState(BAR);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -34,25 +32,7 @@ export default function Header() {
 
   return (
     <>
-      <p className="typed relative z-50 flex h-9 items-center justify-center gap-2 bg-green px-4 text-center text-sm text-card md:text-base">
-        <span>
-          Free delivery on orders over{" "}
-          <span className="text-butter">AED {FREE_DELIVERY_FROM}</span>
-        </span>
-        {subscriptions && (
-          <>
-            <span aria-hidden className="hidden text-pink sm:inline">
-              ✦
-            </span>
-            <Link
-              href="/#subscribe"
-              className="hidden underline decoration-butter underline-offset-4 hover:text-butter sm:inline"
-            >
-              Subscribe &amp; save {pct(SUBSCRIBE_SAVE)}
-            </Link>
-          </>
-        )}
-      </p>
+      <Marquee top />
       <header
         className="fixed inset-x-0 z-40 pointer-events-none"
         style={{ top: barLeft }}

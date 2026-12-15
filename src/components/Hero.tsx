@@ -159,9 +159,9 @@ export default function Hero() {
       <div className="px-[5vw] md:px-[6vw] pt-[30vw] md:pt-[max(170px,15vw)] pb-[56vw] md:pb-40">
         <div className="text-center">
           <h1 className="display text-green text-[18.5vw] md:text-[8.6vw]">
-            Butter, but <br className="md:hidden" />
-            make it <br />
-            <em className="text-pink-deep">cinematic.</em>
+            Life is <br className="md:hidden" />
+            better <br />
+            <em className="text-pink-deep">buttered.</em>
           </h1>
           <p className="mx-auto mt-[6vw] md:mt-8 max-w-[28ch] md:max-w-[38ch] text-[5.4vw] md:text-[clamp(1.15rem,1.75vw,1.9rem)] leading-snug">
             Flavoured butters and sweet spreads, made in small batches in Dubai.
@@ -246,8 +246,10 @@ export default function Hero() {
           const id = it.name.replace("jars/", "");
           const picture =
             it.name.startsWith("jars/") && hasPhoto(id) ? (
-              <span className="relative block bg-white p-[5%] pb-[14%] shadow-paper">
-                <span aria-hidden className="absolute -top-[4%] left-1/2 z-10 h-[7%] w-[46%] -translate-x-1/2 -rotate-3 bg-aqua/80" />
+              <span className="@container relative block bg-white p-[5%] pb-[14%] shadow-paper">
+                <span className="hand absolute -top-[5%] left-1/2 z-10 flex h-[9%] min-w-[56%] -translate-x-1/2 -rotate-3 items-center justify-center whitespace-nowrap bg-aqua/80 px-[4%] text-[15cqw] leading-none text-green-deep">
+                  Best Sellers
+                </span>
                 <Image
                   src={`/photos/${id}.webp`}
                   alt=""

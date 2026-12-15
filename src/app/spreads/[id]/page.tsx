@@ -3,10 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import AddToBasket from "@/components/AddToBasket";
 import ProductArt, { hasPhoto } from "@/components/ProductArt";
+import FlavourNotes from "@/components/FlavourNotes";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import ProductCard from "@/components/ProductCard";
 import Price from "@/components/Price";
+import TrustBadges from "@/components/TrustBadges";
 import { collectionsFor, flavourOf, pairings, unitOf } from "@/data/products";
 import { getCatalog } from "@/lib/catalog";
 
@@ -76,6 +78,9 @@ export default async function SpreadPage({ params }: { params: Promise<{ id: str
             </p>
 
             <AddToBasket product={product} />
+
+            <FlavourNotes flavourId={flavourOf(product)} />
+            <TrustBadges flavourId={flavourOf(product)} />
 
             <dl className="ruled mt-10 grid gap-0 pl-11 pr-5 py-5 text-lg shadow-paper md:pl-[92px]">
               {goesOn.length > 0 && (

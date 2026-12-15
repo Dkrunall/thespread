@@ -14,8 +14,7 @@ import { pct, SUBSCRIBE_SAVE } from "@/data/offers";
 const links = [
   { href: "/#shop", label: "All the spreads" },
   { href: "/#process", label: "How we make it" },
-  { href: "/#use-everywhere", label: "Ways to use it" },
-  { href: "/#stories", label: "Good moments" },
+  { href: "/#butter-club", label: "The Butter Club" },
   { href: "/#secrets", label: "Kitchen notes" },
 ];
 

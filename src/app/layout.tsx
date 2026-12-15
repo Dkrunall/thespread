@@ -29,7 +29,7 @@ const hand = Reenie_Beanie({
 });
 
 const description =
-  "Butter, but make it cinematic. Flavoured butters and sweet spreads, made in small batches in Dubai from local A2 butter.";
+  "Life is better buttered. Flavoured butters and sweet spreads, made in small batches in Dubai from local A2 butter.";
 
 /** The live address, used to build full links in link previews. */
 const siteUrl =
