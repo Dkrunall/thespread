@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Cutout from "./Cutout";
 import Drawer from "./Drawer";
-import ImpulseBuy, { oneFlavour } from "./ImpulseBuy";
+import ImpulseBuy from "./ImpulseBuy";
 import CartLine from "./CartLine";
 import { useCart } from "@/context/CartContext";
 import { aed, FREE_DELIVERY_FROM } from "@/data/offers";
@@ -23,10 +23,20 @@ export default function CartDrawer() {
       {cart.length === 0 || !shopifyCart ? (
         <div className="flex-1 grid place-content-center justify-items-center text-center gap-5 px-8">
           <Cutout name="art/toast" className="w-44 h-auto -rotate-6" sizes="180px" />
-          <p className="hand text-4xl">{enabled ? "Nothing on your toast yet." : "Ordering opens soon."}</p>
-          <button type="button" className="btn" onClick={close}>
-            Keep browsing
-          </button>
+          <p className="hand text-4xl">
+            {enabled ? (
+              <>
+                Your fridge called.
+                <br />
+                It&rsquo;s bored.
+              </>
+            ) : (
+              "Ordering opens soon."
+            )}
+          </p>
+          <Link href="/#shop" className="btn" onClick={close}>
+            Butter me up
+          </Link>
         </div>
       ) : (
         <>
@@ -34,6 +44,9 @@ export default function CartDrawer() {
             {cart.map((item) => (
               <CartLine key={item.id} item={item} onNavigate={close} />
             ))}
+            <li className="mt-3 list-none">
+              <ImpulseBuy onNavigate={close} />
+            </li>
           </ul>
           <div className="p-5 border-t-2 border-dashed border-ink/25 font-mono">
             {shopifyCart.discount > 0 && (
@@ -50,7 +63,6 @@ export default function CartDrawer() {
               <span>Subtotal</span>
               <span>{aed(shopifyCart.total)}</span>
             </div>
-            {oneFlavour(cart) && <ImpulseBuy onNavigate={close} />}
             <p className="mt-3 mb-4 rounded-sm bg-butter/60 px-3 py-2 text-center text-sm">
               {toFreeDelivery > 0 ? `Add ${aed(toFreeDelivery)} more for free delivery` : `Free delivery on orders over AED ${FREE_DELIVERY_FROM}`}
             </p>
@@ -58,11 +70,9 @@ export default function CartDrawer() {
               <a href={shopifyCart.checkoutUrl} className="btn">
                 Check out
               </a>
-              {!oneFlavour(cart) && (
-                <Link href="/#shop" onClick={close} className="btn btn-line">
-                  Continue Shopping
-                </Link>
-              )}
+              <Link href="/#shop" onClick={close} className="btn btn-line">
+                Continue Shopping
+              </Link>
             </div>
             {!shopifyCart.pin && (
               <Link href="/cart#pin-title" onClick={close} className="mt-3 block text-center font-mono text-sm underline underline-offset-4 hover:text-pink-deep">

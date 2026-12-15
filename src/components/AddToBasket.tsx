@@ -28,7 +28,7 @@ export default function AddToBasket({ product }: { product: Product }) {
       ? "Sold out"
       : adding
         ? "Adding…"
-        : `${plan ? "Subscribe" : "Add to basket"}, ${aed(unit * quantity)}`;
+        : plan ? "Subscribe" : "Add to basket";
 
   return (
     <div className="mt-7">

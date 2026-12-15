@@ -1,6 +1,6 @@
 "use client";
 
-import ImpulseBuy, { oneFlavour } from "@/components/ImpulseBuy";
+import ImpulseBuy from "@/components/ImpulseBuy";
 import Link from "next/link";
 import Cutout from "@/components/Cutout";
 import Footer from "@/components/Footer";
@@ -53,19 +53,19 @@ export default function CartPage() {
                 {ideas.length > 0 && (
                   <p className="hand mt-8 text-4xl text-pink-deep">Goes beautifully with {ideas.join(" & ")}.</p>
                 )}
+                <div className="mt-8 max-w-xl">
+                  <ImpulseBuy count={4} />
+                </div>
                 <DeliveryPin />
               </div>
 
               <Receipt>
-                {oneFlavour(cart) && <ImpulseBuy />}
                 <a href={shopifyCart.checkoutUrl} className="btn">
                   Check out
                 </a>
-                {!oneFlavour(cart) && (
-                  <Link href="/#shop" className="btn btn-line">
-                    Keep shopping
-                  </Link>
-                )}
+                <Link href="/#shop" className="btn btn-line">
+                  Keep shopping
+                </Link>
                 <p className="text-center text-sm leading-relaxed">Daily dispatch across Dubai. Order before 2 PM for same-day delivery.</p>
               </Receipt>
             </div>
