@@ -7,10 +7,13 @@ import FlavourNotes from "@/components/FlavourNotes";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import ProductCard from "@/components/ProductCard";
+import ProductReviews from "@/components/ProductReviews";
+import Stars from "@/components/Stars";
 import Price from "@/components/Price";
 import TrustBadges from "@/components/TrustBadges";
 import { collectionsFor, flavourOf, pairings, unitOf } from "@/data/products";
 import { getCatalog } from "@/lib/catalog";
+import { getProductReviews, reviewsEnabled } from "@/lib/reviews";
 
 // Spreads added in Shopify later get a page without a rebuild.
 export const dynamicParams = true;
@@ -46,6 +49,7 @@ export default async function SpreadPage({ params }: { params: Promise<{ id: str
   const product = products.find((p) => p.id === id);
   if (!product) notFound();
 
+  const rated = reviewsEnabled ? await getProductReviews(product.id) : null;
   const collection = collectionsFor(products).find((c) => product.tags.includes(c.tag));
   const goesOn = pairings.filter((p) => p.pairsWith.includes(flavourOf(product))).map((p) => p.label);
   const related = products
@@ -72,6 +76,14 @@ export default async function SpreadPage({ params }: { params: Promise<{ id: str
               </Link>
             )}
             <h1 className="display text-green mt-3 text-6xl md:text-8xl">{product.name}</h1>
+            {rated && rated.count > 0 && (
+              <a href="#reviews" className="mt-3 inline-flex items-center gap-2 font-mono hover:text-pink-deep">
+                <Stars value={rated.average} label={`Rated ${rated.average.toFixed(1)} out of 5`} />
+                <span>
+                  {rated.average.toFixed(1)} ({rated.count} {rated.count === 1 ? "review" : "reviews"})
+                </span>
+              </a>
+            )}
             <p className="mt-5 text-2xl leading-snug">{product.description}</p>
             <p className="typed mt-6 text-2xl">
               <Price product={product} /> <span className="font-normal text-lg">/ {unitOf(product)}</span>
@@ -104,6 +116,10 @@ export default async function SpreadPage({ params }: { params: Promise<{ id: str
             </dl>
           </div>
         </div>
+
+        {rated && (
+          <ProductReviews handle={product.id} productName={product.name} reviews={rated.reviews} average={rated.average} count={rated.count} />
+        )}
 
         <section className="bg-card border-t-2 border-dashed border-ink/20">
           <div className="mx-auto max-w-[1400px] px-5 py-16 md:px-12 md:py-24">

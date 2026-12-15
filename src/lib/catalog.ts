@@ -60,6 +60,7 @@ function fromShopify(p: ShopifyProduct): Product {
     compareAt,
     description: firstParagraph(p.descriptionHtml) || local?.description || "",
     variantId: variant?.id,
+    shopifyId: Number(p.id.split("/").pop()) || undefined,
     available: p.availableForSale && Boolean(variant?.availableForSale),
     image: p.featuredImage?.url,
     plans: plansOf(p),

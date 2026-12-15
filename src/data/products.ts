@@ -13,6 +13,8 @@ export interface Product {
   /* Filled in from Shopify when the store is connected (see src/lib/catalog.ts). */
   /** Shopify variant to put in the cart. */
   variantId?: string;
+  /** Shopify's numeric product ID (used to file reviews in Judge.me). */
+  shopifyId?: number;
   /** False when Shopify says it can't be bought right now. */
   available?: boolean;
   /** Shopify product photo, used when the site has no artwork of its own. */
