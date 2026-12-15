@@ -295,10 +295,7 @@ export default function Hero() {
 
       {/* ---- controls ---- */}
       <div className="sticky bottom-5 z-30 flex justify-center gap-2 md:gap-2.5 px-3 max-md:[&_.btn]:px-4 pb-5 pointer-events-none">
-        <a href="#shop" className="btn shadow-lift pointer-events-auto">
-          Shop<span className="max-md:hidden"> the spreads</span>
-        </a>
-        <button type="button" className="btn btn-line shadow-lift pointer-events-auto" onClick={shuffle}>
+        <button type="button" className="btn shadow-lift pointer-events-auto" onClick={shuffle}>
           Shuffle<span className="max-md:hidden"> the table</span>
         </button>
         {messy && (
