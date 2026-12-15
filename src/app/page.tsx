@@ -8,8 +8,10 @@ import ServingSecrets from "@/components/ServingSecrets";
 import SubscribeSave from "@/components/SubscribeSave";
 import VideoStories from "@/components/VideoStories";
 import WelcomeOffer from "@/components/WelcomeOffer";
+import { getInstagramPosts } from "@/lib/instagram";
 
-export default function Home() {
+export default async function Home() {
+  const posts = await getInstagramPosts();
   return (
     <>
       <Header />
@@ -18,7 +20,7 @@ export default function Home() {
         <ProductGrid />
         <SubscribeSave />
         <ChurnProcess />
-        <VideoStories />
+        <VideoStories posts={posts} />
         <ServingSecrets />
       </main>
       <Footer />
