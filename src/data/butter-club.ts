@@ -11,12 +11,12 @@
  * `url` show the flavour's photo with a "video coming soon" note.
  * `productId` picks the flavour the card links to and the photo it falls back on.
  */
-export const BEHOLD_FEED_URL = "";
+export const BEHOLD_FEED_URL = "https://feeds.behold.so/rKL4Z5gcfc6k1YJj26zP";
 
 /** How many feed posts to show. */
-export const FEED_POSTS = 8;
+export const FEED_POSTS = 6;
 
-export const INSTAGRAM_PROFILE = ""; // e.g. "https://www.instagram.com/thedailyspread/"
+export const INSTAGRAM_PROFILE = "https://www.instagram.com/thedailyspread_dubai/";
 
 export const clubVideos: { url: string; title: string; productId: string }[] = [
   { url: "", title: "Saffron honey drizzle", productId: "saffron-honey" },

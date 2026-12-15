@@ -23,7 +23,7 @@ export default function VideoStories({ posts = [] }: { posts?: InstaPost[] }) {
           <p className="hand text-4xl text-pink-deep md:pb-2">straight from our Instagram</p>
         </div>
         {posts.length > 0 ? (
-          <ul className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          <ul className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10">
             {posts.map((p, i) => (
               <li
                 key={p.id}
@@ -35,7 +35,7 @@ export default function VideoStories({ posts = [] }: { posts?: InstaPost[] }) {
                   style={{ background: tapes[i % tapes.length] }}
                 />
                 <a href={p.permalink} target="_blank" rel="noopener noreferrer" className="group block">
-                  <div className="relative aspect-[4/5] overflow-hidden bg-paper">
+                  <div className="relative aspect-square overflow-hidden bg-paper">
                     <Image
                       src={p.image}
                       alt={p.caption || "Instagram post by The Daily Spread"}
