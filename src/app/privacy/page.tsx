@@ -2,7 +2,13 @@ import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
-export const metadata: Metadata = { title: "Privacy Policy | The Daily Spread" };
+const description = "How The Daily Spread collects, uses and protects your details, how secure payments work, and how we use cookies.";
+export const metadata: Metadata = {
+  title: "Privacy Policy | The Daily Spread",
+  description,
+  alternates: { canonical: "/privacy" },
+  openGraph: { title: "Privacy Policy | The Daily Spread", description, url: "/privacy" },
+};
 
 export default function PrivacyPage() {
   return (

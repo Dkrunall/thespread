@@ -4,6 +4,7 @@ import { CartProvider } from "@/context/CartContext";
 import { CatalogProvider } from "@/context/CatalogContext";
 import { getCatalog } from "@/lib/catalog";
 import { canOrder } from "@/lib/shopify";
+import { CONTACT_EMAIL, home, INSTAGRAM_URL, jsonLd, SITE_URL } from "@/data/seo";
 import "./globals.css";
 
 const serif = Fraunces({
@@ -28,37 +29,55 @@ const hand = Reenie_Beanie({
   weight: "400",
 });
 
-const description =
-  "Life is better buttered. Flavoured butters and sweet spreads, made in small batches in Dubai from local A2 butter.";
-
 /** The live address, used to build full links in link previews. */
-const siteUrl =
-  process.env.SITE_URL ??
-  "https://thedailyspread.ae";
+const siteUrl = SITE_URL;
 
 export const viewport: Viewport = { themeColor: "#f8efcf" };
 
+// Defaults for every page; the homepage uses them as they are. Other pages set their own.
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   applicationName: "The Daily Spread",
-  title: "The Daily Spread | Dubai-Born Gourmet Flavored Butters & Spreads",
-  description,
-  keywords: ["gourmet butter", "flavored butter", "Dubai spreads", "saffron honey butter", "karak chai butter", "artisanal butter", "B2C food brand"],
+  title: home.title,
+  description: home.description,
   authors: [{ name: "The Daily Spread" }],
-  alternates: { canonical: "/" },
   openGraph: {
-    title: "The Daily Spread | Gourmet Flavored Butters & Spreads",
-    description,
-    url: "/",
+    title: home.title,
+    description: home.description,
     siteName: "The Daily Spread",
     type: "website",
     locale: "en_AE",
   },
   twitter: {
     card: "summary_large_image",
-    title: "The Daily Spread | Gourmet Flavored Butters & Spreads",
-    description,
+    title: home.title,
+    description: home.description,
   },
+};
+
+/** Who we are, on every page (schema.org Organization + WebSite). */
+const orgSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: "The Daily Spread",
+      url: `${siteUrl}/`,
+      logo: `${siteUrl}/thesp.webp`,
+      email: CONTACT_EMAIL,
+      description: "Dubai-made flavoured butters and sweet spreads, blended in small batches from local A2 butter.",
+      areaServed: "AE",
+      sameAs: [INSTAGRAM_URL],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      name: "The Daily Spread",
+      url: `${siteUrl}/`,
+      publisher: { "@id": `${siteUrl}/#organization` },
+    },
+  ],
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -70,6 +89,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       className={`${serif.variable} ${type.variable} ${hand.variable} h-full scroll-smooth`}
     >
       <body className="min-h-full flex flex-col selection:bg-pink selection:text-ink">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(orgSchema) }} />
         <CatalogProvider products={products} ordering={canOrder}>
           <CartProvider>{children}</CartProvider>
         </CatalogProvider>

@@ -2,7 +2,13 @@ import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
-export const metadata: Metadata = { title: "Terms of Service | The Daily Spread" };
+const description = "Terms for ordering from The Daily Spread: our gourmet food products, chilled delivery and dispatch, returns and cancellations.";
+export const metadata: Metadata = {
+  title: "Terms of Service | The Daily Spread",
+  description,
+  alternates: { canonical: "/terms" },
+  openGraph: { title: "Terms of Service | The Daily Spread", description, url: "/terms" },
+};
 
 export default function TermsPage() {
   return (

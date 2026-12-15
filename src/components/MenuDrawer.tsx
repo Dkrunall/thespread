@@ -10,12 +10,17 @@ import Drawer from "./Drawer";
 import { useCart } from "@/context/CartContext";
 import { useCatalog } from "@/context/CatalogContext";
 import { pct, SUBSCRIBE_SAVE } from "@/data/offers";
+import { setShopFilter, shopHref } from "@/lib/shop-filter";
 
-const links = [
-  { href: "/#shop", label: "All the spreads" },
+type MenuLink = { href: string; label: string; filter?: string };
+
+const links: MenuLink[] = [
+  { href: shopHref(), label: "All the spreads", filter: "all" },
+  { href: shopHref("jars"), label: "Jars", filter: "jars" },
+  { href: shopHref("sticks"), label: "Butter sticks", filter: "sticks" },
   { href: "/#process", label: "How we make it" },
   { href: "/#butter-club", label: "The Butter Club" },
-  { href: "/#secrets", label: "Kitchen notes" },
+  { href: "/#secrets", label: "Delivery & help" },
 ];
 
 export default function MenuDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -24,7 +29,7 @@ export default function MenuDrawer({ open, onClose }: { open: boolean; onClose: 
   const [added, setAdded] = useState<string | null>(null);
   const { products, collections, subscriptions } = useCatalog();
   const menuLinks = subscriptions
-    ? [links[0], { href: "/#subscribe", label: `Subscribe & save ${pct(SUBSCRIBE_SAVE)}` }, ...links.slice(1)]
+    ? [...links.slice(0, 3), { href: "/#subscribe", label: `Subscribe & save ${pct(SUBSCRIBE_SAVE)}` }, ...links.slice(3)]
     : links;
   const pathname = usePathname();
 
@@ -39,7 +44,19 @@ export default function MenuDrawer({ open, onClose }: { open: boolean; onClose: 
       <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-8">
         <nav aria-label="Main" className="grid gap-1 py-5 border-b-2 border-dashed border-ink/25">
           {menuLinks.map((l) => (
-            <Link key={l.href} href={l.href} onClick={onClose} className="typed text-lg py-2 hover:text-pink-deep">
+            <Link
+              key={l.href}
+              href={l.href}
+              onClick={(e) => {
+                // Already on the homepage: just switch the shop filter and scroll to it.
+                if (l.filter && pathname === "/") {
+                  e.preventDefault();
+                  setShopFilter({ collection: l.filter, pairing: "anything" }, true);
+                }
+                onClose();
+              }}
+              className="typed text-lg py-2 hover:text-pink-deep"
+            >
               {l.label}
             </Link>
           ))}

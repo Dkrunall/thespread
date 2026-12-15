@@ -37,10 +37,25 @@ export default function CartPage() {
           {cart.length === 0 || !shopifyCart ? (
             <div className="grid justify-items-center gap-6 py-20 text-center">
               <Cutout name="art/toast" className="w-56 h-auto -rotate-6" sizes="224px" />
-              <p className="hand text-5xl">{enabled ? "Nothing on your toast yet." : "Ordering opens soon."}</p>
+              <p className="hand text-5xl">
+                {enabled ? (
+                  <>
+                    Your fridge called.
+                    <br />
+                    It&rsquo;s bored.
+                  </>
+                ) : (
+                  "Ordering opens soon."
+                )}
+              </p>
               <Link href="/#shop" className="btn">
-                See the menu
+                Butter me up
               </Link>
+              {enabled && (
+                <div className="mt-6 w-full max-w-md text-left">
+                  <ImpulseBuy title="Good places to start" count={4} />
+                </div>
+              )}
             </div>
           ) : (
             <div className="mt-10 grid items-start gap-10 lg:grid-cols-[1fr_380px]">

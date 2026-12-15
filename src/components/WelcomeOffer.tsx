@@ -7,7 +7,8 @@ import { useCart } from "@/context/CartContext";
 import { pct, WELCOME } from "@/data/offers";
 
 const SEEN_KEY = "thedailyspread_welcome";
-const DELAY_MS = 10_000;
+// Waits a while so it never covers the page on first load (Google penalises pop-ups that do).
+const DELAY_MS = 20_000;
 
 /**
  * First-order offer: shown once per browser, a few seconds into the first visit.

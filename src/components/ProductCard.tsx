@@ -6,7 +6,7 @@ import { Check, LoaderCircle, Plus } from "lucide-react";
 import ProductArt from "./ProductArt";
 import Price from "./Price";
 import { useCart } from "@/context/CartContext";
-import type { Product } from "@/data/products";
+import { unitOf, type Product } from "@/data/products";
 import { aed, planPrice } from "@/data/offers";
 
 export default function ProductCard({ product }: { product: Product }) {
@@ -23,6 +23,7 @@ export default function ProductCard({ product }: { product: Product }) {
         </div>
         <h3 className="mt-3 pr-12 text-lg md:text-xl font-semibold leading-tight group-hover:text-pink-deep">{product.name}</h3>
       </Link>
+      <p className="pr-12 font-mono text-sm text-ink/70">{unitOf(product)}</p>
       <p className="typed mt-1 pr-12">
         <Price product={product} />
       </p>

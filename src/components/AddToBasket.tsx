@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Quantity from "./Quantity";
 import { useCart } from "@/context/CartContext";
 import { aed, pct, planPrice } from "@/data/offers";
@@ -16,11 +16,27 @@ export default function AddToBasket({ product }: { product: Product }) {
   const [quantity, setQuantity] = useState(1);
   const [planId, setPlanId] = useState<string | null>(plans[0]?.id ?? null);
   const [adding, setAdding] = useState(false);
+  // Mobile: once the main button has scrolled away above, show a slim add bar at the bottom.
+  const mainRow = useRef<HTMLDivElement>(null);
+  const [showBar, setShowBar] = useState(false);
+  useEffect(() => {
+    const el = mainRow.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setShowBar(!e.isIntersecting && e.boundingClientRect.top < 0));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   const plan = plans.find((p) => p.id === planId) ?? null;
   const unit = plan ? planPrice(product.price, plan.off) : product.price;
   const best = plans.reduce((m, p) => Math.max(m, p.off), 0);
   const canBuy = enabled && Boolean(product.variantId) && product.available !== false;
+
+  const add = async () => {
+    setAdding(true);
+    if (await addToCart(product, quantity, plan?.id)) setQuantity(1);
+    setAdding(false);
+  };
 
   const label = !enabled || !product.variantId
     ? "Ordering opens soon"
@@ -76,21 +92,29 @@ export default function AddToBasket({ product }: { product: Product }) {
         </fieldset>
       )}
 
-      <div className="flex flex-wrap items-center gap-4">
+      <div ref={mainRow} className="flex flex-wrap items-center gap-4">
         <Quantity name={product.name} value={quantity} onChange={setQuantity} min={1} />
         <button
           type="button"
           className="btn flex-1 min-w-56 disabled:cursor-not-allowed disabled:opacity-60"
           disabled={!canBuy || adding}
-          onClick={async () => {
-            setAdding(true);
-            if (await addToCart(product, quantity, plan?.id)) setQuantity(1);
-            setAdding(false);
-          }}
+          onClick={add}
         >
           {label}
         </button>
       </div>
+
+      {showBar && (
+        <div className="fixed inset-x-0 bottom-0 z-40 flex items-center gap-3 border-t-2 border-dashed border-ink/25 bg-card/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-paper backdrop-blur md:hidden">
+          <div className="min-w-0 flex-1 leading-tight">
+            <p className="truncate font-semibold">{product.name}</p>
+            <p className="typed text-sm">{aed(unit * quantity)}</p>
+          </div>
+          <button type="button" className="btn shrink-0 disabled:cursor-not-allowed disabled:opacity-60" disabled={!canBuy || adding} onClick={add}>
+            {label}
+          </button>
+        </div>
+      )}
     </div>
   );
 }

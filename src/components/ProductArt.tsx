@@ -31,7 +31,7 @@ export default function ProductArt({
     return (
       <Image
         src={`/photos/${product.id}.webp`}
-        alt={`${product.name} jar and box`}
+        alt={`${product.name} jar and box by The Daily Spread`}
         fill
         sizes={sizes}
         loading={loading}
@@ -47,7 +47,7 @@ export default function ProductArt({
     return product.image ? (
       <Image
         src={product.image}
-        alt={product.name}
+        alt={`${product.name} by The Daily Spread`}
         fill
         sizes={sizes}
         loading={loading}
@@ -62,7 +62,7 @@ export default function ProductArt({
   if (variant === "thumb") {
     return (
       <span className="absolute inset-0 grid place-items-center" style={{ background: product.color }}>
-        <Cutout name={`jars/${product.id}`} alt={`Jar of ${product.name}`} className="h-[86%] w-auto" sizes={sizes} eager={eager} />
+        <Cutout name={`jars/${product.id}`} alt={`Jar of ${product.name} by The Daily Spread`} className="h-[86%] w-auto" sizes={sizes} eager={eager} />
       </span>
     );
   }
@@ -84,7 +84,7 @@ export default function ProductArt({
       />
       <Cutout
         name={`jars/${product.id}`}
-        alt={`Jar of ${product.name}`}
+        alt={`Jar of ${product.name} by The Daily Spread`}
         sizes={sizes}
         eager={eager}
         className={`absolute left-1/2 top-1/2 h-[72%] w-auto max-w-none -translate-x-1/2 -translate-y-1/2 ${hover ? "transition-transform duration-500 group-hover:-rotate-3 group-hover:scale-[1.04]" : ""}`}

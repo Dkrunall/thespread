@@ -14,6 +14,17 @@ const nextConfig: any = {
     // Set once and reused: the build loads this file more than once, and each load must agree.
     DASHBOARD_BUILD: (process.env.DASHBOARD_BUILD ||= String(Date.now())),
   },
+  async redirects() {
+    return [
+      {
+        // One address for the whole site: www.thedailyspread.ae -> thedailyspread.ae (keeps the path).
+        source: "/:path*",
+        has: [{ type: "host", value: "www.thedailyspread.ae" }],
+        destination: "https://thedailyspread.ae/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

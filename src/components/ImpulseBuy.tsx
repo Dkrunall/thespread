@@ -50,16 +50,24 @@ function AddButton({ product }: { product: Product }) {
 }
 
 /** "People also bought" add-ons shown in the basket, just before checkout. */
-export default function ImpulseBuy({ onNavigate, count = 3 }: { onNavigate?: () => void; count?: number }) {
+export default function ImpulseBuy({
+  onNavigate,
+  count = 3,
+  title = "People also bought",
+}: {
+  onNavigate?: () => void;
+  count?: number;
+  title?: string;
+}) {
   const { cart } = useCart();
   const { products } = useCatalog();
   const picks = suggestionsFor(cart, products, count);
   if (picks.length === 0) return null;
 
   return (
-    <section aria-label="People also bought" className="note relative mb-4 px-4 pb-4 pt-5 font-sans">
+    <section aria-label={title} className="note relative mb-4 px-4 pb-4 pt-5 font-sans">
       <span aria-hidden className="absolute -top-2.5 left-1/2 h-5 w-20 -translate-x-1/2 rotate-2 bg-aqua opacity-80" />
-      <p className="hand text-3xl leading-none text-pink-deep">People also bought</p>
+      <p className="hand text-3xl leading-none text-pink-deep">{title}</p>
       {oneFlavour(cart) && <p className="mt-1 text-sm leading-snug">One jar? That&rsquo;s cute. Life&rsquo;s too short for just one flavour.</p>}
       <ul className="mt-3 grid gap-2.5">
         {picks.map((p) => (

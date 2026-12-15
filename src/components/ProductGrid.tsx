@@ -1,22 +1,28 @@
 "use client";
 
-import { useState } from "react";
 import ProductCard from "./ProductCard";
 import { useCatalog } from "@/context/CatalogContext";
 import { flavourOf, pairings } from "@/data/products";
+import { setShopFilter, useShopFilter } from "@/lib/shop-filter";
 
 export default function ProductGrid() {
   const { products, collections } = useCatalog();
-  const [collection, setCollection] = useState("all");
-  const [pairing, setPairing] = useState("anything");
+  // Kept in the address, so Back from a product returns to the same filters.
+  const { collection, pairing } = useShopFilter();
+  const setCollection = (c: string) => setShopFilter({ collection: c });
+  const setPairing = (p: string) => setShopFilter({ pairing: p });
 
+  const jarsCount = products.filter((p) => p.format !== "stick").length;
+  const filters = [{ id: "all", label: `All ${products.length}` }, { id: "jars", label: `Jars` }, ...collections];
   const tag = collections.find((c) => c.id === collection)?.tag;
   const pair = pairings.find((p) => p.id === pairing);
-  const shown = products.filter((p) => (!tag || p.tags.includes(tag)) && (!pair || pair.pairsWith.includes(flavourOf(p))));
-  const reset = () => {
-    setCollection("all");
-    setPairing("anything");
-  };
+  const shown = products.filter(
+    (p) =>
+      (collection === "jars" ? p.format !== "stick" : !tag || p.tags.includes(tag)) &&
+      (!pair || pair.pairsWith.includes(flavourOf(p))),
+  );
+  const filtered = collection !== "all" || pairing !== "anything";
+  const reset = () => setShopFilter({ collection: "all", pairing: "anything" });
 
   return (
     <section id="shop" className="bg-card border-y-2 border-dashed border-ink/20">
@@ -25,7 +31,7 @@ export default function ProductGrid() {
 
         <div className="mt-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by collection">
-            {[{ id: "all", label: `All ${products.length}` }, ...collections].map((c) => (
+            {filters.map((c) => (
               <button
                 key={c.id}
                 type="button"
@@ -34,8 +40,14 @@ export default function ProductGrid() {
                 className="typed min-h-11 rounded-full border-2 border-green px-4 text-green transition-colors hover:bg-butter aria-pressed:bg-green aria-pressed:text-card"
               >
                 {c.label}
+                {c.id === "jars" && <span className="sr-only"> ({jarsCount})</span>}
               </button>
             ))}
+            {filtered && (
+              <button type="button" onClick={reset} className="typed min-h-11 px-2 text-pink-deep underline underline-offset-4 hover:text-green">
+                Clear filters
+              </button>
+            )}
           </div>
           <label className="flex flex-wrap items-baseline gap-x-3 text-xl md:text-2xl">
             <span>I’m having it on</span>
@@ -54,11 +66,11 @@ export default function ProductGrid() {
           </label>
         </div>
 
-        <p className="sr-only" aria-live="polite">
-          {shown.length} spreads shown
+        <p className="typed mt-6 text-sm text-ink/70" aria-live="polite">
+          {shown.length} {shown.length === 1 ? "spread" : "spreads"} shown
         </p>
         {shown.length > 0 ? (
-          <div className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10 md:gap-x-7">
+          <div className="mt-4 grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10 md:gap-x-7">
             {shown.map((p) => (
               <ProductCard key={p.id} product={p} />
             ))}

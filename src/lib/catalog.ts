@@ -1,4 +1,5 @@
 import "server-only";
+import { seoName } from "@/data/seo";
 import { canReadCatalog, fetchBrandProducts, type ShopifyProduct } from "@/lib/shopify";
 import { catalogue, products as localProducts, type Product, type SellingPlan } from "@/data/products";
 
@@ -55,7 +56,8 @@ function fromShopify(p: ShopifyProduct): Product {
   return {
     ...(local ?? { ...DEFAULT_LOOK, tags: p.productType ? [p.productType] : [] }),
     id: p.handle,
-    name: p.title,
+    // Search-friendly name ("Garlic Herb Butter"); Shopify keeps its own title for checkout and emails.
+    name: (local && seoName(local)) || p.title,
     price,
     compareAt,
     description: firstParagraph(p.descriptionHtml) || local?.description || "",

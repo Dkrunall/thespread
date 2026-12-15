@@ -6,6 +6,8 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 import Image from "next/image";
 import Cutout from "./Cutout";
 import { hasPhoto } from "./ProductArt";
+import { useCatalog } from "@/context/CatalogContext";
+import { home } from "@/data/seo";
 
 /**
  * Every object on the breakfast table. Positions are the object's centre, as a
@@ -65,6 +67,10 @@ export default function Hero() {
   const table = useRef<HTMLElement>(null);
   const router = useRouter();
   const reduceMotion = useReducedMotion();
+  const { products } = useCatalog();
+  const sticks = products.filter((p) => p.format === "stick").length;
+  const jars = products.length - sticks;
+  const answer = home.answer.replace("{jars}", String(jars)).replace("{sticks}", String(sticks));
   const topZ = useRef(items.length + 1);
   const [messy, setMessy] = useState(false);
 
@@ -158,12 +164,13 @@ export default function Hero() {
       {/* ---- printed on the paper ---- */}
       <div className="px-[5vw] md:px-[6vw] pt-[30vw] md:pt-[max(170px,15vw)] pb-[56vw] md:pb-40">
         <div className="text-center">
-          <h1 className="display text-green text-[18.5vw] md:text-[8.6vw]">
+          <h1 className="typed mb-[2vw] md:mb-5 whitespace-nowrap text-[3.5vw] md:text-[clamp(1rem,1.35vw,1.5rem)] text-green">{home.h1}</h1>
+          <p className="display text-green text-[18.5vw] md:text-[8.6vw]">
             Life is <br className="md:hidden" />
             better <br />
             <em className="text-pink-deep">buttered.</em>
-          </h1>
-          <p className="mx-auto mt-[6vw] md:mt-8 max-w-[28ch] md:max-w-[38ch] text-[5.4vw] md:text-[clamp(1.15rem,1.75vw,1.9rem)] leading-snug">
+          </p>
+          <p className="mx-auto mt-[3.5vw] md:mt-8 max-w-[28ch] md:max-w-[38ch] text-[5.4vw] md:text-[clamp(1.15rem,1.75vw,1.9rem)] leading-snug">
             Flavoured butters and sweet spreads, made in small batches in Dubai.
           </p>
         </div>
@@ -172,10 +179,7 @@ export default function Hero() {
           <div className="md:col-span-4 max-md:pr-[21vw]">
             <h2 className="typed text-[5.4vw] leading-tight md:text-[clamp(1.1rem,1.7vw,1.9rem)]">Made in Dubai. Inspired by everywhere.</h2>
             <div className="mt-[5vw] md:mt-6 grid gap-[4vw] md:gap-5 text-[4.7vw] md:text-[clamp(1rem,1.25vw,1.4rem)] leading-relaxed">
-              <p>
-                We start with locally sourced A2 butter from a UAE farm, blending it in small batches with bold ingredients and unexpected flavours
-                inspired by cuisines around the world.
-              </p>
+              <p>{answer}</p>
               <p>Spread it, melt it, cook with it or enjoy it straight from the jar.</p>
               <p>Because life’s too short for boring butter.</p>
             </div>
@@ -185,7 +189,7 @@ export default function Hero() {
               ["24 jars", "the most we make in one batch"],
               ["82%", "butterfat, and proud of it"],
               ["0", "preservatives"],
-              ["6", "spreads to argue over"],
+              [String(products.length), `spreads to argue over: ${jars} jars, ${sticks} sticks`],
             ].map(([n, t]) => (
               <div
                 key={t}
@@ -291,7 +295,10 @@ export default function Hero() {
 
       {/* ---- controls ---- */}
       <div className="sticky bottom-5 z-30 flex justify-center gap-2 md:gap-2.5 px-3 max-md:[&_.btn]:px-4 pb-5 pointer-events-none">
-        <button type="button" className="btn shadow-lift pointer-events-auto" onClick={shuffle}>
+        <a href="#shop" className="btn shadow-lift pointer-events-auto">
+          Shop<span className="max-md:hidden"> the spreads</span>
+        </a>
+        <button type="button" className="btn btn-line shadow-lift pointer-events-auto" onClick={shuffle}>
           Shuffle<span className="max-md:hidden"> the table</span>
         </button>
         {messy && (
