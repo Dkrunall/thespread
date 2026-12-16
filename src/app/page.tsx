@@ -1,7 +1,7 @@
 import ChurnProcess from "@/components/ChurnProcess";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
-import Hero from "@/components/Hero";
+import Hero, { HeroIntro } from "@/components/Hero";
 import MoodQuiz from "@/components/MoodQuiz";
 import ProductGrid from "@/components/ProductGrid";
 import ServingSecrets from "@/components/ServingSecrets";
@@ -27,8 +27,9 @@ export default async function Home() {
       <Header />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqSchema) }} />
       <main className="flex-1">
-        <Hero />
+        <HeroIntro />
         <ProductGrid />
+        <Hero />
         <SubscribeSave />
         <ChurnProcess />
         <VideoStories posts={posts} />

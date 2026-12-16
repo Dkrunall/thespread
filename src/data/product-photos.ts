@@ -10,8 +10,8 @@ export const productPhotos: Record<string, [number, number]> = {
     1600
   ],
   "herb-garlic": [
-    1200,
-    1600
+    1079,
+    1356
   ],
   "karak-chai": [
     1200,
@@ -22,8 +22,8 @@ export const productPhotos: Record<string, [number, number]> = {
     1600
   ],
   "spicy-thai": [
-    1200,
-    1600
+    1079,
+    1356
   ],
   "sundried-tomatoes": [
     1200,
