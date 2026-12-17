@@ -35,29 +35,29 @@ const introItems: TableItem[] = [
 /** The story table below the shop. */
 const tableItems: TableItem[] = [
   // beside the story
-  { name: "art/knife", d: [48, 11.8, 25], m: [89, 46, 44], r: 62 },
-  { name: "art/postcard", d: [52.5, 20.4, 22], m: [66, 155, 52], r: -7 },
-  { name: "jars/karak-chai", d: [44, 29.6, 11.5], m: [89, 101, 22], r: 7, href: "/spreads/karak-chai", label: "Karak Chai Butter" },
-  { name: "art/chai", d: [91, 5.6, 10], m: [21, 150, 22], r: 5 },
-  { name: "art/chilli", d: [73, 6.5, 13], m: [30, 266, 32], r: 24 },
-  { name: "art/garlic", d: [33.5, 32.9, 8.5], m: [10, 173, 17], r: -10 },
-  { name: "art/mascot", d: [58.5, 34.2, 11], m: [57, 288, 26], r: 4 },
+  { name: "art/knife", d: [48, 14.9, 25], m: [89, 60, 44], r: 62 },
+  { name: "art/postcard", d: [52.5, 23.2, 22], m: [66, 169, 52], r: -7 },
+  { name: "jars/karak-chai", d: [44, 32, 11.5], m: [89, 115, 22], r: 7, href: "/spreads/karak-chai", label: "Karak Chai Butter" },
+  { name: "art/chai", d: [91, 8.9, 10], m: [21, 164, 22], r: 5 },
+  { name: "art/chilli", d: [73, 9.7, 13], m: [30, 280, 32], r: 24 },
+  { name: "art/garlic", d: [33.5, 35.2, 8.5], m: [10, 187, 17], r: -10 },
+  { name: "art/mascot", d: [58.5, 36.5, 11], m: [57, 302, 26], r: 4 },
   // along the swoosh
-  { name: "art/recipe", d: [11.5, 41.4, 22], m: [31, 360, 56], r: -9 },
-  { name: "art/raspberry", d: [36, 53.3, 10], m: [79, 268, 24], r: 12 },
-  { name: "art/lips", d: [23, 56.6, 10], m: [17, 300, 24], r: -8 },
-  { name: "art/butter", d: [85, 41.4, 18], m: [79, 351, 38], r: 6 },
-  { name: "art/lime", d: [72, 58.5, 6.5], m: [67, 375, 14], r: 0 },
-  { name: "art/stamp", d: [93, 55.9, 8], m: [90, 376, 16], r: 12 },
+  { name: "art/recipe", d: [11.5, 43.4, 22], m: [31, 374, 56], r: -9 },
+  { name: "art/raspberry", d: [36, 54.9, 10], m: [79, 282, 24], r: 12 },
+  { name: "art/lips", d: [23, 58.1, 10], m: [17, 314, 24], r: -8 },
+  { name: "art/butter", d: [85, 43.4, 18], m: [79, 365, 38], r: 6 },
+  { name: "art/lime", d: [72, 59.9, 6.5], m: [67, 389, 14], r: 0 },
+  { name: "art/stamp", d: [93, 57.4, 8], m: [90, 390, 16], r: 12 },
   // by the method
-  { name: "art/dipper", d: [43, 65.8, 8.5], m: [82, 452, 15], r: 34 },
-  { name: "art/list", d: [9, 67.7, 14], m: [17, 464, 31], r: -6 },
-  { name: "jars/sundried-tomatoes", d: [26, 75, 11.5], m: [50, 456, 27], r: 9, href: "/spreads/sundried-tomatoes", label: "Sundried Tomatoes" },
-  { name: "art/olive", d: [40, 80.3, 11], m: [26, 503, 20], r: -16 },
-  { name: "art/whisk", d: [93.5, 80.9, 7], m: [92, 494, 14], r: 38 },
-  { name: "art/belief", d: [80.5, 84.2, 13], m: [62, 494, 31], r: 6 },
-  { name: "art/croissant", d: [15, 90.1, 15], m: [30, 561, 38], r: -10 },
-  { name: "art/hazelnut", d: [60, 94.7, 7.5], m: [74, 562, 20], r: 8 },
+  { name: "art/dipper", d: [43, 67, 8.5], m: [82, 466, 15], r: 34 },
+  { name: "art/list", d: [9, 68.8, 14], m: [17, 478, 31], r: -6 },
+  { name: "jars/sundried-tomatoes", d: [26, 75.9, 11.5], m: [50, 470, 27], r: 9, href: "/spreads/sundried-tomatoes", label: "Sundried Tomatoes" },
+  { name: "art/olive", d: [40, 81, 11], m: [26, 517, 20], r: -16 },
+  { name: "art/whisk", d: [93.5, 81.6, 7], m: [92, 508, 14], r: 38 },
+  { name: "art/belief", d: [80.5, 84.7, 13], m: [62, 508, 31], r: 6 },
+  { name: "art/croissant", d: [15, 90.4, 15], m: [30, 575, 38], r: -10 },
+  { name: "art/hazelnut", d: [60, 94.9, 7.5], m: [74, 576, 20], r: 8 },
 ];
 
 /** Butter, from the shadowed underside up to the highlight. */
@@ -103,7 +103,7 @@ export default function Hero() {
 
   return (
     <Table items={tableItems} id="story" label="The breakfast table" controls>
-      <div className="px-[5vw] md:px-[6vw] pt-[5.75vw] md:pt-[11.8vw] pb-[56vw] md:pb-40">
+      <div className="px-[5vw] md:px-[6vw] pt-[19.75vw] md:pt-[16.8vw] pb-[56vw] md:pb-40">
         <div className="grid md:grid-cols-12 gap-y-[74vw] md:gap-y-0 md:gap-x-[2vw]">
           <div className="md:col-span-4 max-md:pr-[21vw]">
             <h2 className="typed text-[5.4vw] leading-tight md:text-[clamp(1.1rem,1.7vw,1.9rem)]">Made in Dubai. Inspired by everywhere.</h2>

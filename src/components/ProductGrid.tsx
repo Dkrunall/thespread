@@ -25,7 +25,7 @@ export default function ProductGrid() {
   const reset = () => setShopFilter({ collection: "all", pairing: "anything" });
 
   return (
-    <section id="shop" className="bg-card border-y-2 border-dashed border-ink/20">
+    <section id="shop" className="relative z-20 mx-3 md:mx-[3vw] rounded-3xl md:rounded-[2.5rem] bg-card shadow-lift border-2 border-dashed border-ink/15">
       <div className="mx-auto max-w-[1400px] px-5 md:px-12 py-16 md:py-24">
         <h2 className="display text-green text-6xl md:text-8xl">The daily menu</h2>
 
