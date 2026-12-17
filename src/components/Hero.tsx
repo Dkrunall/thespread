@@ -30,6 +30,11 @@ const introItems: TableItem[] = [
   { name: "art/toast", d: [92, 35.2, 15], m: [79, 137, 36], r: 14 },
   { name: "art/crocus", d: [24, 81.7, 8.5], m: [90, 178, 17], r: -20 },
   { name: "art/flower", d: [78.5, 79.2, 11], m: [58, 166, 24], r: 10 },
+  { name: "art/lime", d: [19, 60, 5.5], m: [8, 124, 12], r: -6 },
+  { name: "art/croissant", d: [11, 80, 13], m: [22, 194, 32], r: -10 },
+  { name: "art/chilli", d: [89, 67, 11], m: [64, 198, 26], r: 24 },
+  { name: "art/hazelnut", d: [32, 91, 6], m: [88, 204, 15], r: 8 },
+  { name: "art/basil", d: [67, 93, 7], m: [50, 128, 13], r: 14 },
 ];
 
 /** The story table below the shop. */
@@ -71,7 +76,7 @@ const SMEAR = [
 export function HeroIntro() {
   return (
     <Table items={introItems} id="hero" label="Life is better buttered">
-      <div className="px-[5vw] md:px-[6vw] pt-[30vw] md:pt-[max(170px,15vw)] pb-[82vw] md:pb-[10vw]">
+      <div className="px-[5vw] md:px-[6vw] pt-[30vw] md:pt-[max(170px,15vw)] pb-[96vw] md:pb-[10vw]">
         <div className="text-center">
           <h1 className="typed mb-[2vw] md:mb-5 whitespace-nowrap text-[3.5vw] md:text-[clamp(1rem,1.35vw,1.5rem)] text-green">{home.h1}</h1>
           <p className="display text-green text-[18.5vw] md:text-[8.6vw]">
