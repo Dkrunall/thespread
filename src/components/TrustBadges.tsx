@@ -1,7 +1,7 @@
-import { CandyOff, ChefHat, CookingPot, FlaskConicalOff, HeartHandshake, Leaf, MapPin, Milk, Sprout, type LucideIcon } from "lucide-react";
+import { CandyOff, ChefHat, CookingPot, FlaskConicalOff, HeartHandshake, Leaf, MapPin, Milk, Sprout, Vegan, type LucideIcon } from "lucide-react";
 import { badgesFor } from "@/data/trust";
 
-const icons: Record<string, LucideIcon> = { Milk, MapPin, Leaf, CandyOff, CookingPot, FlaskConicalOff, HeartHandshake, ChefHat, Sprout };
+const icons: Record<string, LucideIcon> = { Milk, MapPin, Leaf, CandyOff, CookingPot, FlaskConicalOff, HeartHandshake, ChefHat, Sprout, Vegan };
 
 /** Grid of trust icons for one flavour. */
 export default function TrustBadges({ flavourId }: { flavourId: string }) {
