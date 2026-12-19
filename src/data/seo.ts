@@ -146,6 +146,15 @@ const jars: Record<string, ProductSeo> = {
       "Karak Chai is a sweet specialty butter from The Daily Spread that brings cardamom and chai to warm toast, made in small batches in Dubai from local A2 butter. {price} per {size}.",
     faqs: [{ q: "What is Karak Chai butter?", a: "A sweet butter spread with cardamom and chai flavours, made in Dubai from local A2 butter." }],
   },
+  "spiced-christmas-butter": {
+    name: "Spiced Christmas Butter",
+    title: "Spiced Christmas Butter Dubai | Festive Butter Spread UAE",
+    description:
+      "Spiced Christmas butter, {size}, {price}. Warm, aromatic and festive, made in small batches in Dubai from A2 butter. Chilled UAE delivery.",
+    answer:
+      "Spiced Christmas Butter is a festive specialty butter from The Daily Spread, warm, aromatic and packed with festive goodness, made in small batches in Dubai from local A2 butter.",
+    faqs: [STORAGE_FAQ("Spiced Christmas Butter")],
+  },
 };
 
 /** Flavour names for the stick pattern ("Garlic Herb Butter Stick"). */

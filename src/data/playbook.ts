@@ -63,6 +63,18 @@ export const playbook: PlaybookNote[] = [
     tip: "Swirl into your morning porridge, spread between layers of French toast, blend into a banana smoothie or melt over warm brownies for an extra indulgent chocolate-hazelnut finish.",
     unexpected: "Spread over toasted sourdough with sliced bananas, a sprinkle of flaky sea salt and crushed roasted hazelnuts. Sweet, salty, crunchy and creamy, all in one bite.",
   },
+  {
+    id: "spiced-christmas-butter",
+    name: "Spiced Christmas Butter",
+    tagline: "Warm, aromatic and packed with festive goodness. Christmas in every bite.",
+    pairings: [
+      "Warm croissants & toasted brioche", "Traditional Christmas stollen", "Freshly baked scones", "Pancakes & French toast",
+      "Cinnamon rolls", "Caramelised apples & roasted pears", "Baked Brie & Camembert", "Gingerbread cookies",
+      "Roasted sweet potatoes", "Christmas pudding", "Glazed roast turkey", "Warm banana bread",
+    ],
+    tip: "Melt over warm French toast, brush onto freshly baked cinnamon rolls or use it to caramelise apples for a delicious festive dessert.",
+    unexpected: "Spread over toasted sourdough, top with creamy Brie and finish with toasted pecans for the perfect sweet, savoury and festive bite.",
+  },
 ];
 
 export const playbookFor = (flavourId: string) => playbook.find((n) => n.id === flavourId);
