@@ -35,7 +35,7 @@ export default function ProductGallery({
   ];
   const [current, setCurrent] = useState(0);
   const item = items[current];
-  const caption = (it: Item) => (it.kind === "photo" ? "the jar" : it.kind === "texture" ? "up close" : it.video.sound ? "recipe" : "the swirl");
+  const caption = (it: Item) => (it.kind === "photo" ? "the jar" : it.kind === "texture" ? "up close" : it.video.sound ? "recipe" : "The Texture");
 
   // On big screens the gallery stays pinned while the page scrolls. When it is taller than the window,
   // it pins higher up so the polaroids stay in view.
