@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import AddToBasket from "@/components/AddToBasket";
 import ProductArt, { hasPhoto } from "@/components/ProductArt";
 import FlavourNotes from "@/components/FlavourNotes";
+import ProductGallery from "@/components/ProductGallery";
+import { textures, videos } from "@/data/product-media";
 import FormatSwitch from "@/components/FormatSwitch";
 import TrustStrip from "@/components/TrustStrip";
 import { shopHref } from "@/lib/shop-href";
@@ -116,11 +118,16 @@ export default async function SpreadPage({ params }: { params: Promise<{ id: str
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
       <main className="flex-1">
         <div className="mx-auto grid max-w-[1400px] gap-10 px-5 pt-32 pb-20 md:px-12 md:pt-40 lg:grid-cols-2 lg:gap-16 lg:pb-28">
-          <div
-            className={`relative ${hasPhoto(product.id) ? "aspect-[3/4]" : "aspect-square"} overflow-hidden rounded-sm lg:sticky lg:top-32 lg:self-start`}
-            style={{ background: product.color }}
-          >
-            <ProductArt product={product} eager sizes="(min-width: 1024px) 45vw, 92vw" />
+          <div className="lg:sticky lg:top-32 lg:self-start">
+            <ProductGallery
+              name={product.name}
+              color={product.color}
+              tall={hasPhoto(product.id)}
+              photo={<ProductArt product={product} eager sizes="(min-width: 1024px) 45vw, 92vw" />}
+              thumb={<ProductArt product={product} variant="thumb" sizes="84px" />}
+              texture={textures.has(flavourOf(product)) ? `/textures/${flavourOf(product)}.webp` : undefined}
+              videos={videos[flavourOf(product)]}
+            />
           </div>
 
           <div>

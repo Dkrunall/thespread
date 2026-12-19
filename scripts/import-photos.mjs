@@ -20,6 +20,11 @@ const NAMES = {
   "zesty thai": "spicy-thai",
   "chocolate hazelnut": "chocolate-hazelnut",
   "spiced christmas butter": "spiced-christmas-butter",
+  "garlic herb stick": "herb-garlic-stick",
+  "karak chai stick": "karak-chai-stick",
+  "saffron honey stick": "saffron-honey-stick",
+  "sundried tomatoes stick": "sundried-tomatoes-stick",
+  "zesty thai butter stick": "spicy-thai-stick",
 };
 
 const src = process.argv[2];
