@@ -107,13 +107,13 @@ const jars: Record<string, ProductSeo> = {
     ],
   },
   "chocolate-hazelnut": {
-    name: "Chocolate Hazelnut Butter Spread",
-    title: "Chocolate Hazelnut Spread Dubai | Butter Spread UAE",
+    name: "Chocolate Hazelnut Spread",
+    title: "Chocolate Hazelnut Spread Dubai | Gourmet Spread UAE",
     description:
-      "Chocolate Hazelnut butter spread, {price}. Made in small batches in Dubai from local A2 butter, zero preservatives. Great on toast and pancakes. UAE delivery.",
+      "Chocolate Hazelnut spread, {price}. Made in small batches in Dubai from local A2 butter, zero preservatives. Great on toast and pancakes. UAE delivery.",
     answer:
-      "Chocolate Hazelnut is a sweet butter spread from The Daily Spread, made in small batches in Dubai from local A2 butter with zero preservatives. Spread it on toast, pancakes or croissants. {price} per {size}.",
-    faqs: [{ q: "How much is the Chocolate Hazelnut butter spread?", a: "{price} per {size}." }],
+      "Chocolate Hazelnut is a sweet spread from The Daily Spread, made in small batches in Dubai from local A2 butter with zero preservatives. Spread it on toast, pancakes or croissants. {price} per {size}.",
+    faqs: [{ q: "How much is the Chocolate Hazelnut spread?", a: "{price} per {size}." }],
   },
   "date-miso": {
     name: "Date Miso Butter",
