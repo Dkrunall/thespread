@@ -19,6 +19,7 @@ const NAMES = {
   "sundried tomatoes": "sundried-tomatoes",
   "zesty thai": "spicy-thai",
   "chocolate hazelnut": "chocolate-hazelnut",
+  "spiced christmas butter": "spiced-christmas-butter",
 };
 
 const src = process.argv[2];

@@ -21,6 +21,10 @@ export const productPhotos: Record<string, [number, number]> = {
     1200,
     1600
   ],
+  "spiced-christmas-butter": [
+    1200,
+    1600
+  ],
   "spicy-thai": [
     1079,
     1356
