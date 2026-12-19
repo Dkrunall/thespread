@@ -71,8 +71,8 @@ export default function ProductGrid() {
         </p>
         {shown.length > 0 ? (
           <div className="mt-4 grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10 md:gap-x-7">
-            {shown.map((p) => (
-              <ProductCard key={p.id} product={p} />
+            {shown.map((p, i) => (
+              <ProductCard key={p.id} product={p} index={i} />
             ))}
           </div>
         ) : (

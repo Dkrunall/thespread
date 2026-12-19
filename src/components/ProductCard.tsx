@@ -3,13 +3,15 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Check, LoaderCircle, Plus } from "lucide-react";
+import Image from "next/image";
 import ProductArt from "./ProductArt";
+import { textures } from "@/data/product-media";
 import Price from "./Price";
 import { useCart } from "@/context/CartContext";
-import { unitOf, type Product } from "@/data/products";
+import { flavourOf, unitOf, type Product } from "@/data/products";
 import { aed, planPrice } from "@/data/offers";
 
-export default function ProductCard({ product }: { product: Product }) {
+export default function ProductCard({ product, index = 0 }: { product: Product; index?: number }) {
   const { addToCart, cart } = useCart();
   const best = (product.plans ?? []).reduce((m, p) => Math.max(m, p.off), 0);
   const [state, setState] = useState<"idle" | "adding" | "added">("idle");
@@ -20,6 +22,17 @@ export default function ProductCard({ product }: { product: Product }) {
       <Link href={`/spreads/${product.id}`} className="block">
         <div className="relative aspect-[4/5] overflow-hidden rounded-sm" style={{ background: product.color }}>
           <ProductArt product={product} sizes="(min-width: 1024px) 22vw, 46vw" hover />
+          {textures.has(flavourOf(product)) && (
+            <Image
+              src={`/textures/${flavourOf(product)}.webp`}
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 22vw, 46vw"
+              className="card-swap object-cover"
+              // Each card starts a little later than the one before, so the change ripples along the row.
+              style={{ animationDelay: `${1.5 + (index % 8) * 0.9}s` }}
+            />
+          )}
         </div>
         <h3 className="mt-3 pr-12 text-lg md:text-xl font-semibold leading-tight group-hover:text-pink-deep">{product.name}</h3>
       </Link>

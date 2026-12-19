@@ -359,3 +359,21 @@ html:has(dialog[open]) {
     transform: translateY(12px);
   }
 }
+
+/* Product cards: the butter close-up fades in over the jar photo and back again. */
+@keyframes card-swap {
+  0%, 45% { opacity: 0; }
+  53%, 88% { opacity: 1; }
+  96%, 100% { opacity: 0; }
+}
+.card-swap {
+  opacity: 0;
+  animation: card-swap 9s ease-in-out 1.5s infinite both;
+}
+.group:hover .card-swap {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-swap { animation: none; transition: opacity 0.4s; }
+  .group:hover .card-swap { opacity: 1; }
+}

@@ -208,8 +208,8 @@ export default async function SpreadPage({ params }: { params: Promise<{ id: str
           <div className="mx-auto max-w-[1400px] px-5 py-16 md:px-12 md:py-24">
             <h2 className="display text-green text-5xl md:text-7xl">Also on the table</h2>
             <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 md:gap-x-7 lg:grid-cols-4">
-              {related.map((p) => (
-                <ProductCard key={p.id} product={p} />
+              {related.map((p, i) => (
+                <ProductCard key={p.id} product={p} index={i} />
               ))}
             </div>
           </div>
