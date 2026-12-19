@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Play } from "lucide-react";
 import type { ProductVideo } from "@/data/product-media";
 
@@ -37,11 +37,26 @@ export default function ProductGallery({
   const item = items[current];
   const caption = (it: Item) => (it.kind === "photo" ? "the jar" : it.kind === "texture" ? "up close" : it.video.sound ? "recipe" : "the swirl");
 
-  // On big screens the column stays pinned, so the photo and the polaroids together fit the window.
-  const fit = items.length > 1 ? (tall ? "lg:max-w-[min(100%,calc((100svh-23rem)*3/4))]" : "lg:max-w-[min(100%,calc(100svh-23rem))]") : "";
+  // On big screens the gallery stays pinned while the page scrolls. When it is taller than the window,
+  // it pins higher up so the polaroids stay in view.
+  const box = useRef<HTMLDivElement>(null);
+  const [top, setTop] = useState(128);
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const fit = () => setTop(Math.min(128, window.innerHeight - el.offsetHeight - 24));
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    window.addEventListener("resize", fit);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", fit);
+    };
+  }, []);
 
   return (
-    <div className={`mx-auto ${fit}`}>
+    <div ref={box} className="lg:sticky lg:self-start" style={{ top }}>
       <div className={`relative ${tall ? "aspect-[3/4]" : "aspect-square"} overflow-hidden rounded-sm`} style={{ background: color }}>
         {item.kind === "photo" && photo}
         {item.kind === "texture" && (
