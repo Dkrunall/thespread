@@ -2,7 +2,7 @@
 
 import ProductCard from "./ProductCard";
 import { useCatalog } from "@/context/CatalogContext";
-import { flavourOf, pairings } from "@/data/products";
+import { flavourOf, isJar, pairings } from "@/data/products";
 import { setShopFilter, useShopFilter } from "@/lib/shop-filter";
 
 export default function ProductGrid() {
@@ -12,15 +12,16 @@ export default function ProductGrid() {
   const setCollection = (c: string) => setShopFilter({ collection: c });
   const setPairing = (p: string) => setShopFilter({ pairing: p });
 
-  const jarsCount = products.filter((p) => p.format !== "stick").length;
+  const jarsCount = products.filter(isJar).length;
   const filters = [{ id: "all", label: `All ${products.length}` }, { id: "jars", label: `Jars` }, ...collections];
   const tag = collections.find((c) => c.id === collection)?.tag;
   const pair = pairings.find((p) => p.id === pairing);
   const shown = products.filter(
     (p) =>
-      (collection === "jars" ? p.format !== "stick" : !tag || p.tags.includes(tag)) &&
+      (collection === "jars" ? isJar(p) : !tag || p.tags.includes(tag)) &&
       (!pair || pair.pairsWith.includes(flavourOf(p))),
   );
+  const noun = shown.every((p) => p.format === "bread") ? "bake" : shown.some((p) => p.format === "bread") ? "item" : "spread";
   const filtered = collection !== "all" || pairing !== "anything";
   const reset = () => setShopFilter({ collection: "all", pairing: "anything" });
 
@@ -67,7 +68,8 @@ export default function ProductGrid() {
         </div>
 
         <p className="typed mt-6 text-sm text-ink/70" aria-live="polite">
-          {shown.length} {shown.length === 1 ? "spread" : "spreads"} shown
+          {shown.length} {noun}
+          {shown.length === 1 ? "" : "s"} shown
         </p>
         {shown.length > 0 ? (
           <div className="mt-4 grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10 md:gap-x-7">

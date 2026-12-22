@@ -27,6 +27,21 @@ export default function ProductArt({
 }) {
   const loading = eager ? "eager" : "lazy";
 
+  // Every bread shares one picture.
+  if (product.format === "bread") {
+    return (
+      <Image
+        src="/photos/breads.webp"
+        alt={`${product.name} from The Daily Spread bakery`}
+        fill
+        sizes={sizes}
+        loading={loading}
+        draggable={false}
+        className={`object-cover ${hover ? "transition-transform duration-500 group-hover:scale-[1.04]" : ""}`}
+      />
+    );
+  }
+
   if (hasPhoto(product.id)) {
     return (
       <Image

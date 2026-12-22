@@ -5,7 +5,7 @@ export interface Product {
   /** The usual price before the discount, shown crossed out. Only set when it is above price. */
   compareAt?: number;
   description: string;
-  category: "savory" | "sweet" | "specialty" | "vegan";
+  category: "savory" | "sweet" | "specialty" | "vegan" | "bread";
   color: string;
   tags: string[];
   imageBg: string; // Tailwind class for the brand colour behind the product
@@ -25,8 +25,10 @@ export interface Product {
   /** Weight of one unit in grams, from the variant's weight in Shopify. */
   grams?: number;
 
-  /** "stick" for butter sticks; jars leave it out. */
-  format?: "stick";
+  /** "stick" for butter sticks, "bread" for the bakery; jars leave it out. */
+  format?: "stick" | "bread";
+  /** What one unit is, when it isn't a jar or stick, e.g. "big loaf". */
+  unit?: string;
   /** For a butter stick, the jar flavour it shares its look and pairings with. */
   base?: string;
 }
@@ -205,6 +207,34 @@ const sticks: Product[] = jars
   }));
 
 /**
+ * Sourdough and bakes. Loaves that come small or big are sold big.
+ * They all share one picture, public/photos/breads.webp.
+ */
+const bread = (id: string, name: string, price: number, unit: string, description: string): Product => ({
+  id,
+  name,
+  price,
+  unit,
+  description,
+  category: "bread",
+  color: "#FFDF7E", /* Butter */
+  tags: ["Breads"],
+  imageBg: "bg-butter",
+  format: "bread",
+});
+
+const breads: Product[] = [
+  bread("sourdough-baguette", "Sourdough Baguette", 22, "baguette", "Crisp crust, open crumb, made for butter."),
+  bread("plain-sourdough", "Plain Sourdough", 25, "big loaf", "Our everyday sourdough loaf."),
+  bread("whole-wheat-batard", "Whole Wheat Batard", 27, "big loaf", "Nutty whole wheat sourdough."),
+  bread("cranberry-almond-sourdough", "Cranberry Almond Sourdough", 45, "big loaf", "Sourdough with cranberries and almonds."),
+  bread("italian-herbs-sourdough", "Italian Herbs Sourdough", 38, "big loaf", "Sourdough baked with Italian herbs."),
+  bread("box-of-5-butter-croissants", "Box of 5 Butter Croissants", 75, "box", "A box of five butter croissants."),
+  bread("box-of-10-soft-rolls", "Box of 10 Soft Rolls", 72, "box", "A box of ten soft rolls."),
+  bread("bread-sticks", "Bread Sticks", 85, "400g", "Crunchy bread sticks for dipping."),
+];
+
+/**
  * Original prices, shown crossed out before the sale price (from the price list).
  * Shopify's "Compare-at price" wins when it is filled in.
  */
@@ -224,8 +254,8 @@ const originalPrices: Record<string, number> = {
   "karak-chai-stick": 22,
 };
 
-/** Everything we have details for, on sale or not: jars first, then butter sticks. */
-export const catalogue: Product[] = [...jars, ...sticks].map((p) => ({ ...p, compareAt: originalPrices[p.id] }));
+/** Everything we have details for, on sale or not: jars first, then butter sticks, then breads. */
+export const catalogue: Product[] = [...jars, ...sticks, ...breads].map((p) => ({ ...p, compareAt: originalPrices[p.id] }));
 
 /** The crossed-out price to show before the sale price, if there is one. */
 export const wasPrice = (p: Product) => (p.compareAt && p.compareAt > p.price ? p.compareAt : undefined);
@@ -238,7 +268,11 @@ export const gramsIn = (p: Product) => p.grams ?? 200;
 
 /** What one unit is, e.g. "200g jar". A stick without a weight in Shopify is just "butter stick". */
 export const unitOf = (p: Product) =>
-  p.format === "stick" ? (p.grams ? `${p.grams}g butter stick` : "butter stick") : `${gramsIn(p)}g jar`;
+  p.unit ??
+  (p.format === "stick" ? (p.grams ? `${p.grams}g butter stick` : "butter stick") : `${gramsIn(p)}g jar`);
+
+/** Jars only: not butter sticks, not breads. */
+export const isJar = (p: Product) => !p.format;
 
 /**
  * Flavours that are not on sale yet, used only when Shopify isn't connected.
@@ -250,7 +284,7 @@ export const comingLater = new Set(["raspberry", "peanut-butter", "vegan-butter"
 /** The flavours on sale when Shopify isn't connected. */
 export const products = catalogue.filter((p) => !comingLater.has(p.id));
 
-export type CollectionId = "herb" | "sweet" | "specialty" | "smoke" | "sticks";
+export type CollectionId = "herb" | "sweet" | "specialty" | "smoke" | "sticks" | "breads";
 
 export const allCollections: { id: CollectionId; label: string; tag: string }[] = [
   { id: "herb", label: "Herb & Savory", tag: "Herb & Savory" },
@@ -258,6 +292,7 @@ export const allCollections: { id: CollectionId; label: string; tag: string }[] 
   { id: "specialty", label: "Specialty", tag: "Specialty" },
   { id: "smoke", label: "Salt & Smoke", tag: "Salt & Smoke" },
   { id: "sticks", label: "Butter Sticks", tag: "Butter Sticks" },
+  { id: "breads", label: "Breads", tag: "Breads" },
 ];
 
 /** Collections with at least one of these flavours in them. */

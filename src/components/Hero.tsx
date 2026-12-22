@@ -98,7 +98,7 @@ export default function Hero() {
   const reduceMotion = useReducedMotion();
   const { products } = useCatalog();
   const sticks = products.filter((p) => p.format === "stick").length;
-  const jars = products.length - sticks;
+  const jars = products.filter((p) => !p.format).length;
   const answer = home.answer.replace("{jars}", String(jars)).replace("{sticks}", String(sticks));
 
   // Butter spreads across the page as you scroll past it.
@@ -123,7 +123,7 @@ export default function Hero() {
               ["24 jars", "the most we make in one batch"],
               ["82%", "butterfat, and proud of it"],
               ["0", "preservatives"],
-              [String(products.length), `spreads to argue over: ${jars} jars, ${sticks} sticks`],
+              [String(jars + sticks), `spreads to argue over: ${jars} jars, ${sticks} sticks`],
             ].map(([n, t]) => (
               <div
                 key={t}

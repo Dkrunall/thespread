@@ -8,8 +8,9 @@ export const revalidate = 3600;
 
 export async function GET() {
   const products = await getCatalog();
-  const jars = products.filter((p) => p.format !== "stick");
+  const jars = products.filter((p) => !p.format);
   const sticks = products.filter((p) => p.format === "stick");
+  const breads = products.filter((p) => p.format === "bread");
   const range = (list: typeof products) => {
     const prices = list.map((p) => p.price);
     return prices.length ? `AED ${Math.min(...prices)}–${Math.max(...prices)}` : "";
@@ -40,7 +41,7 @@ ${jars.map(line).join("\n")}
 
 ## Butter sticks
 ${sticks.map(line).join("\n")}
-
+${breads.length ? `\n## Breads\n${breads.map(line).join("\n")}\n` : ""}
 ## Policies
 - [Privacy Policy](${SITE_URL}/privacy)
 - [Terms of Service](${SITE_URL}/terms)

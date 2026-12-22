@@ -61,6 +61,7 @@ export default async function SpreadPage({ params }: { params: Promise<{ id: str
   const rated = reviewsEnabled ? await getProductReviews(product.id) : null;
   const seo = productSeo(product);
   const size = unitOf(product);
+  const isBread = product.format === "bread";
   const answer = seo ? fill(seo.answer, product, size) : product.description;
   const faqs = (seo?.faqs ?? []).map((f) => ({ q: f.q, a: fill(f.a, product, size) }));
   const pageUrl = `${SITE_URL}/spreads/${product.id}`;
@@ -154,7 +155,7 @@ export default async function SpreadPage({ params }: { params: Promise<{ id: str
             <TrustStrip />
 
             <FlavourNotes flavourId={flavourOf(product)} />
-            <TrustBadges flavourId={flavourOf(product)} />
+            {!isBread && <TrustBadges flavourId={flavourOf(product)} />}
 
             {faqs.length > 0 && (
               <section aria-labelledby="faq-title" className="mt-10">
@@ -182,17 +183,30 @@ export default async function SpreadPage({ params }: { params: Promise<{ id: str
                   <dd className="hand text-4xl text-pink-deep">{goesOn.join(", ")}</dd>
                 </div>
               )}
-              <div className="py-3">
-                <dt className="typed">Serve it</dt>
-                <dd>At 21°C. Leave it out for 15 to 20 minutes first.</dd>
-              </div>
-              <div className="py-3">
-                <dt className="typed">Keep it</dt>
-                <dd>Up to 90 days in the fridge sealed, or 6 months frozen. Three weeks once opened.</dd>
-              </div>
+              {isBread ? (
+                <div className="py-3">
+                  <dt className="typed">Best with</dt>
+                  <dd className="hand text-4xl text-pink-deep">
+                    <Link href={shopHref("all")} className="hover:text-green">
+                      any of our butters
+                    </Link>
+                  </dd>
+                </div>
+              ) : (
+                <>
+                  <div className="py-3">
+                    <dt className="typed">Serve it</dt>
+                    <dd>At 21°C. Leave it out for 15 to 20 minutes first.</dd>
+                  </div>
+                  <div className="py-3">
+                    <dt className="typed">Keep it</dt>
+                    <dd>Up to 90 days in the fridge sealed, or 6 months frozen. Three weeks once opened.</dd>
+                  </div>
+                </>
+              )}
               <div className="py-3">
                 <dt className="typed">Delivery</dt>
-                <dd>Chilled, across the UAE. Free on orders over AED 99.</dd>
+                <dd>{isBread ? "Across the UAE." : "Chilled, across the UAE."} Free on orders over AED 99.</dd>
               </div>
             </dl>
           </div>

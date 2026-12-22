@@ -32,7 +32,7 @@ export const homeFaqs: Faq[] = [
   },
   {
     q: "Is The Daily Spread butter made in the UAE?",
-    a: "Yes. Every jar is blended in small batches in Dubai from locally sourced A2 butter from a UAE farm, with zero preservatives. We source local herbs, while specialty items like our saffron are imported directly from artisan growers in Iran.",
+    a: "Yes. Every jar is blended in small batches in Dubai from locally sourced A2 butter from a UAE farm, with zero preservatives. We source local herbs, while specialty items like our saffron are imported directly from artisan growers.",
   },
   {
     q: "How long does flavoured butter last?",
@@ -132,7 +132,7 @@ const jars: Record<string, ProductSeo> = {
     answer:
       "Saffron Honey is a luxurious, floral and delicately sweet flavoured butter from The Daily Spread, made in small batches in Dubai from local A2 butter. A {size} is {price}. Spread it on toast and pancakes or melt it over croissants.",
     faqs: [
-      { q: "Where does the saffron come from?", a: "Specialty items such as saffron are imported directly from artisan growers in Iran." },
+      { q: "Where does the saffron come from?", a: "Specialty items such as saffron are imported directly from artisan growers." },
       { q: "What size is the Saffron Honey jar?", a: "{size}, {price}." },
       { q: "What is Saffron Honey butter good on?", a: "Toast, pancakes and croissants." },
     ],
@@ -201,7 +201,7 @@ export function fill(text: string, p: Pick<Product, "price">, size: string) {
 
 /** Breadcrumb collection for a product page. */
 export const collectionLabel = (p: Pick<Product, "format" | "category">) =>
-  p.format === "stick" ? "Butter Sticks" : p.category === "savory" ? "Savoury Butter" : "Sweet Spreads";
+  p.format === "bread" ? "Breads" : p.format === "stick" ? "Butter Sticks" : p.category === "savory" ? "Savoury Butter" : "Sweet Spreads";
 
 /** Safe JSON-LD for a <script type="application/ld+json">. */
 export const jsonLd = (data: unknown) => JSON.stringify(data).replace(/</g, "\\u003c");
