@@ -40,7 +40,7 @@ export default function PrivacyPage() {
             <section className="grid gap-3">
               <h2 className="typed text-xl">2. How We Use Your Information</h2>
               <p>
-                Your data is collected to process orders, schedule delivery runs across the UAE, provide tailored product recommendations, and keep
+                Your data is collected to process orders, schedule delivery runs across Dubai, provide tailored product recommendations, and keep
                 you informed of fresh batched collections. We do not sell or trade your data to third parties.
               </p>
             </section>

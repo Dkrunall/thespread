@@ -105,7 +105,7 @@ export default function DeliveryPin() {
     if (ok) {
       setStatus(null);
       setOpen(false);
-    } else setStatus({ tone: "error", text: "That pin couldn't be saved. Please pin a spot in the UAE and try again." });
+    } else setStatus({ tone: "error", text: "That pin couldn't be saved. Please pin a spot in Dubai and try again." });
   };
 
   const remove = async () => {

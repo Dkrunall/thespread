@@ -206,7 +206,7 @@ export default async function SpreadPage({ params }: { params: Promise<{ id: str
               )}
               <div className="py-3">
                 <dt className="typed">Delivery</dt>
-                <dd>{isBread ? "Across the UAE." : "Chilled, across the UAE."} Free on orders over AED 99.</dd>
+                <dd>{isBread ? "Across Dubai." : "Chilled, across Dubai."} Free on orders over AED 99.</dd>
               </div>
             </dl>
           </div>

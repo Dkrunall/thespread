@@ -21,7 +21,7 @@ export const trustBadges: TrustBadge[] = [
   { icon: "CandyOff", title: "No Refined Sugar", text: "Sweetness, reimagined.", onlyFor: NO_REFINED_SUGAR },
   { icon: "CookingPot", title: "Small Batch Crafted", text: "Made with a little extra love." },
   { icon: "FlaskConicalOff", title: "No Added Preservatives", text: "Keeping it simple." },
-  { icon: "HeartHandshake", title: "Proudly Made in UAE", text: "Local love in every jar." },
+  { icon: "HeartHandshake", title: "Proudly Made in Dubai", text: "Local love in every jar." },
   { icon: "ChefHat", title: "Chef Crafted", text: "Flavours with a little flair." },
 ];
 

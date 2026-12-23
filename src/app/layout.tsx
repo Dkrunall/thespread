@@ -67,7 +67,7 @@ const orgSchema = {
       logo: `${siteUrl}/thesp.webp`,
       email: CONTACT_EMAIL,
       description: "Dubai-made flavoured butters and sweet spreads, blended in small batches from local A2 butter.",
-      areaServed: "AE",
+      areaServed: { "@type": "City", name: "Dubai" },
       sameAs: [INSTAGRAM_URL],
     },
     {

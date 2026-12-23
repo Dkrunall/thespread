@@ -17,21 +17,21 @@ export type Faq = { q: string; a: string };
 export const home = {
   title: "Flavoured Butter Dubai | Gourmet Spreads | The Daily Spread",
   description:
-    "Small-batch flavoured butters and sweet spreads made in Dubai from local A2 butter. Saffron Honey, Karak Chai, Garlic Herb. Free UAE delivery over AED 99.",
+    "Small-batch flavoured butters and sweet spreads made in Dubai from local A2 butter. Saffron Honey, Karak Chai, Garlic Herb. Free Dubai delivery over AED 99.",
   h1: "Gourmet Flavoured Butter, Made in Dubai",
   /** {jars} and {sticks} are counted from the live catalogue. */
   answer:
-    "The Daily Spread makes small-batch flavoured butters and sweet spreads in Dubai from locally sourced A2 butter. The range has {jars} jars, including Saffron Honey, Karak Chai and Garlic Herb, and {sticks} butter sticks, all with zero preservatives. Orders ship chilled across the UAE, free over AED 99.",
+    "The Daily Spread makes small-batch flavoured butters and sweet spreads in Dubai from locally sourced A2 butter. The range has {jars} jars, including Saffron Honey, Karak Chai and Garlic Herb, and {sticks} butter sticks, all with zero preservatives. Orders ship chilled across Dubai, free over AED 99.",
 };
 
 /** Kitchen notes on the homepage (shown on the page and as FAQ data). */
 export const homeFaqs: Faq[] = [
   {
     q: "Where can I buy flavoured butter in Dubai?",
-    a: "The Daily Spread sells flavoured butters and sweet spreads online, made in small batches in Dubai. Orders ship chilled across the UAE, free over AED 99.",
+    a: "The Daily Spread sells flavoured butters and sweet spreads online, made in small batches in Dubai. Orders ship chilled across Dubai, free over AED 99.",
   },
   {
-    q: "Is The Daily Spread butter made in the UAE?",
+    q: "Is The Daily Spread butter made in Dubai?",
     a: "Yes. Every jar is blended in small batches in Dubai from locally sourced A2 butter from a UAE farm, with zero preservatives. We source local herbs, while specialty items like our saffron are imported directly from artisan growers.",
   },
   {
@@ -47,7 +47,7 @@ export const homeFaqs: Faq[] = [
     a: "Our vegan butter will be launching soon.",
   },
   {
-    q: "How is butter delivered in UAE heat?",
+    q: "How is butter delivered in Dubai heat?",
     a: "Orders are packed in insulated thermal bags with cold gel packs and sent by temperature-controlled courier vehicles, so your jars arrive chilled.",
   },
 ];
@@ -74,7 +74,7 @@ const jars: Record<string, ProductSeo> = {
     name: "Garlic Herb Butter",
     title: "Garlic Herb Butter Dubai | Gourmet Butter | The Daily Spread",
     description:
-      "Garlic Herb butter, {price}. Small-batch in Dubai from local A2 butter with zero preservatives. Melt over pasta and eggs or finish steak. Chilled UAE delivery.",
+      "Garlic Herb butter, {price}. Small-batch in Dubai from local A2 butter with zero preservatives. Melt over pasta and eggs or finish steak. Chilled Dubai delivery.",
     answer:
       "Garlic Herb is a savoury flavoured butter from The Daily Spread, blended in small batches in Dubai from local A2 butter with zero preservatives. Melt it over pasta, noodles, eggs or rice, or finish steak, salmon, chicken and roasted vegetables. {price} per {size}.",
     faqs: [
@@ -86,7 +86,7 @@ const jars: Record<string, ProductSeo> = {
     name: "Zesty Thai Butter",
     title: "Zesty Thai Butter Dubai | Flavoured Butter for Noodles",
     description:
-      "Zesty Thai butter, {price}: a bold flavoured butter for eggs and noodles, made in small batches in Dubai from local A2 butter. Chilled UAE delivery.",
+      "Zesty Thai butter, {price}: a bold flavoured butter for eggs and noodles, made in small batches in Dubai from local A2 butter. Chilled Dubai delivery.",
     answer:
       "Zesty Thai is a bold savoury flavoured butter from The Daily Spread, made in small batches in Dubai from local A2 butter. It is made for eggs and noodles, and also melts well over rice and corn. {price} per {size}.",
     faqs: [
@@ -98,7 +98,7 @@ const jars: Record<string, ProductSeo> = {
     name: "Sundried Tomato Butter",
     title: "Sundried Tomato Butter Dubai | Gourmet Pasta Butter",
     description:
-      "Sundried Tomato butter, {price}. A savoury flavoured butter made in small batches in Dubai from A2 butter. Melt over pasta, eggs and vegetables. UAE delivery.",
+      "Sundried Tomato butter, {price}. A savoury flavoured butter made in small batches in Dubai from A2 butter. Melt over pasta, eggs and vegetables. Dubai delivery.",
     answer:
       "Sundried Tomato is a savoury flavoured butter from The Daily Spread, made in small batches in Dubai from local A2 butter. Melt it over pasta, rice, eggs and roasted vegetables. {price} per {size}.",
     faqs: [
@@ -108,27 +108,27 @@ const jars: Record<string, ProductSeo> = {
   },
   "chocolate-hazelnut": {
     name: "Chocolate Hazelnut Spread",
-    title: "Chocolate Hazelnut Spread Dubai | Gourmet Spread UAE",
+    title: "Chocolate Hazelnut Spread Dubai | Gourmet Spread",
     description:
-      "Chocolate Hazelnut spread, {price}. Made in small batches in Dubai from local A2 butter, zero preservatives. Great on toast and pancakes. UAE delivery.",
+      "Chocolate Hazelnut spread, {price}. Made in small batches in Dubai from local A2 butter, zero preservatives. Great on toast and pancakes. Dubai delivery.",
     answer:
       "Chocolate Hazelnut is a sweet spread from The Daily Spread, made in small batches in Dubai from local A2 butter with zero preservatives. Spread it on toast, pancakes or croissants. {price} per {size}.",
     faqs: [{ q: "How much is the Chocolate Hazelnut spread?", a: "{price} per {size}." }],
   },
   "date-miso": {
     name: "Date Miso Butter",
-    title: "Date Miso Butter Dubai | Sweet & Savoury Butter UAE",
+    title: "Date Miso Butter Dubai | Sweet & Savoury Butter",
     description:
-      "Date Miso butter, {price}. A sweet and savoury flavoured butter made in small batches in Dubai from A2 butter. Chilled UAE delivery, free over AED 99.",
+      "Date Miso butter, {price}. A sweet and savoury flavoured butter made in small batches in Dubai from A2 butter. Chilled Dubai delivery, free over AED 99.",
     answer:
       "Date Miso is a flavoured butter from The Daily Spread that blends sweet dates with savoury miso, made in small batches in Dubai from local A2 butter. {price} per {size}.",
     faqs: [STORAGE_FAQ("Date Miso butter")],
   },
   "saffron-honey": {
     name: "Saffron Honey Butter",
-    title: "Saffron Honey Butter Dubai | Gourmet Butter Spread UAE",
+    title: "Saffron Honey Butter Dubai | Gourmet Butter Spread",
     description:
-      "Saffron Honey butter, {size}, {price}. Luxurious, floral and delicately sweet, made in small batches in Dubai from A2 butter. Chilled UAE delivery.",
+      "Saffron Honey butter, {size}, {price}. Luxurious, floral and delicately sweet, made in small batches in Dubai from A2 butter. Chilled Dubai delivery.",
     answer:
       "Saffron Honey is a luxurious, floral and delicately sweet flavoured butter from The Daily Spread, made in small batches in Dubai from local A2 butter. A {size} is {price}. Spread it on toast and pancakes or melt it over croissants.",
     faqs: [
@@ -139,18 +139,18 @@ const jars: Record<string, ProductSeo> = {
   },
   "karak-chai": {
     name: "Karak Chai Butter",
-    title: "Karak Chai Butter Dubai | Sweet Spiced Chai Spread UAE",
+    title: "Karak Chai Butter Dubai | Sweet Spiced Chai Spread",
     description:
-      "Karak Chai butter, {price}: cardamom, chai and warm toast in a jar. Made in small batches in Dubai from local A2 butter. Chilled UAE delivery.",
+      "Karak Chai butter, {price}: cardamom, chai and warm toast in a jar. Made in small batches in Dubai from local A2 butter. Chilled Dubai delivery.",
     answer:
       "Karak Chai is a sweet specialty butter from The Daily Spread that brings cardamom and chai to warm toast, made in small batches in Dubai from local A2 butter. {price} per {size}.",
     faqs: [{ q: "What is Karak Chai butter?", a: "A sweet butter spread with cardamom and chai flavours, made in Dubai from local A2 butter." }],
   },
   "spiced-christmas-butter": {
     name: "Spiced Christmas Butter",
-    title: "Spiced Christmas Butter Dubai | Festive Butter Spread UAE",
+    title: "Spiced Christmas Butter Dubai | Festive Butter Spread",
     description:
-      "Spiced Christmas butter, {size}, {price}. Warm, aromatic and festive, made in small batches in Dubai from A2 butter. Chilled UAE delivery.",
+      "Spiced Christmas butter, {size}, {price}. Warm, aromatic and festive, made in small batches in Dubai from A2 butter. Chilled Dubai delivery.",
     answer:
       "Spiced Christmas Butter is a festive specialty butter from The Daily Spread, warm, aromatic and packed with festive goodness, made in small batches in Dubai from local A2 butter.",
     faqs: [STORAGE_FAQ("Spiced Christmas Butter")],
@@ -177,8 +177,8 @@ function stickSeo(base: string): ProductSeo | undefined {
   const short = sweetSticks.has(base) ? "toast, pancakes and croissants" : "steak, pasta and eggs";
   return {
     name: `${f} Butter Stick`,
-    title: `${f} Butter Stick Dubai | Compound Butter UAE`,
-    description: `${f} butter stick, {price}. Flavoured compound butter made in Dubai from local A2 butter. Slice or melt onto ${short}. Chilled UAE delivery.`,
+    title: `${f} Butter Stick Dubai | Compound Butter`,
+    description: `${f} butter stick, {price}. Flavoured compound butter made in Dubai from local A2 butter. Slice or melt onto ${short}. Chilled Dubai delivery.`,
     answer: `The ${f} Butter Stick is a flavoured compound butter from The Daily Spread, made in Dubai from local A2 butter. Slice or melt it onto ${uses}. {price} per {size}.`,
     faqs: [
       { q: "How do I use a butter stick?", a: `Slice or melt it onto ${uses}.` },

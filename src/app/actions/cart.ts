@@ -106,8 +106,9 @@ export async function pendingCode(): Promise<string | null> {
   return (await cookies()).get(CODE_COOKIE)?.value ?? null;
 }
 
-/** Rough box around the UAE, so a stray tap in the sea or abroad is refused. */
-const inUae = (lat: number, lng: number) => lat > 22 && lat < 26.5 && lng > 51 && lng < 56.6;
+/** Rough box around Dubai (Hatta included), since we only deliver in Dubai. */
+const inDubai = (lat: number, lng: number) =>
+  (lat > 24.6 && lat < 25.4 && lng > 54.85 && lng < 55.7) || (lat > 24.7 && lat < 24.9 && lng > 56 && lng < 56.25);
 
 /** Saves the delivery map pin on the Shopify cart, so it arrives with the order. Null clears it. */
 export async function setDeliveryPin(pin: { lat: number; lng: number } | null): Promise<Cart | null> {
@@ -115,7 +116,7 @@ export async function setDeliveryPin(pin: { lat: number; lng: number } | null): 
   if (!id || !canOrder) return null;
   if (!pin) return setCartAttributes(id, []);
   const { lat, lng } = pin;
-  if (!Number.isFinite(lat) || !Number.isFinite(lng) || !inUae(lat, lng)) throw new Error("Please pin a spot in the UAE");
+  if (!Number.isFinite(lat) || !Number.isFinite(lng) || !inDubai(lat, lng)) throw new Error("Please pin a spot in Dubai");
   const coords = `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
   return setCartAttributes(id, [
     { key: PIN_LINK, value: `https://www.google.com/maps?q=${lat.toFixed(6)},${lng.toFixed(6)}` },
