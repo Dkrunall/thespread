@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Quantity from "./Quantity";
 import { useCart } from "@/context/CartContext";
+import { addToCart as addAction } from "@/app/actions/cart";
 import { aed, pct, planPrice } from "@/data/offers";
 import type { Product } from "@/data/products";
 
@@ -16,6 +17,8 @@ export default function AddToBasket({ product }: { product: Product }) {
   const [quantity, setQuantity] = useState(1);
   const [planId, setPlanId] = useState<string | null>(plans[0]?.id ?? null);
   const [adding, setAdding] = useState(false);
+  const [buying, setBuying] = useState(false);
+  const [buyError, setBuyError] = useState(false);
   // Mobile: once the main button has scrolled away above, show a slim add bar at the bottom.
   const mainRow = useRef<HTMLDivElement>(null);
   const [showBar, setShowBar] = useState(false);
@@ -36,6 +39,20 @@ export default function AddToBasket({ product }: { product: Product }) {
     setAdding(true);
     if (await addToCart(product, quantity, plan?.id)) setQuantity(1);
     setAdding(false);
+  };
+
+  // Buy now: add to the basket, then go straight to Shopify checkout.
+  const buyNow = async () => {
+    if (!product.variantId) return;
+    setBuying(true);
+    setBuyError(false);
+    try {
+      const cart = await addAction(product.variantId, quantity, plan?.id);
+      window.location.href = cart.checkoutUrl;
+    } catch {
+      setBuyError(true);
+      setBuying(false);
+    }
   };
 
   const label = !enabled || !product.variantId
@@ -97,12 +114,19 @@ export default function AddToBasket({ product }: { product: Product }) {
         <button
           type="button"
           className="btn flex-1 min-w-56 disabled:cursor-not-allowed disabled:opacity-60"
-          disabled={!canBuy || adding}
+          disabled={!canBuy || adding || buying}
           onClick={add}
         >
           {label}
         </button>
       </div>
+
+      {canBuy && (
+        <button type="button" className="btn btn-line mt-3 w-full disabled:cursor-not-allowed disabled:opacity-60" disabled={adding || buying} onClick={buyNow}>
+          {buying ? "Going to checkout…" : "Buy now"}
+        </button>
+      )}
+      {buyError && <p role="alert" className="mt-2 text-sm text-pink-deep">Sorry, we couldn&apos;t start checkout. Please try again.</p>}
 
       {showBar && (
         <div className="fixed inset-x-0 bottom-0 z-40 flex items-center gap-3 border-t-2 border-dashed border-ink/25 bg-card/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-paper backdrop-blur md:hidden">
