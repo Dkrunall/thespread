@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Courier_Prime, Fraunces, Reenie_Beanie } from "next/font/google";
+import Analytics from "@/components/Analytics";
 import { CartProvider } from "@/context/CartContext";
 import { CatalogProvider } from "@/context/CatalogContext";
 import { getCatalog } from "@/lib/catalog";
@@ -91,6 +92,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       <body className="min-h-full flex flex-col selection:bg-pink selection:text-ink">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(orgSchema) }} />
         <CatalogProvider products={products} ordering={canOrder}>
+        <Analytics />
           <CartProvider>{children}</CartProvider>
         </CatalogProvider>
       </body>
