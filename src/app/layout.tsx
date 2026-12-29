@@ -91,8 +91,8 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     >
       <body className="min-h-full flex flex-col selection:bg-pink selection:text-ink">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(orgSchema) }} />
-        <CatalogProvider products={products} ordering={canOrder}>
         <Analytics />
+        <CatalogProvider products={products} ordering={canOrder}>
           <CartProvider>{children}</CartProvider>
         </CatalogProvider>
       </body>
